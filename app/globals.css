@@ -956,10 +956,10 @@ body:has(.player-shell){background:radial-gradient(circle at 50% 0%,#261d0b 0%,#
 /* Luxury Obsidian Header + Pill Wallet */
 .player-shell:not(.admin-shell) .player-header{
   height:66px;
-  background:rgba(13,13,17,.94);
-  backdrop-filter:blur(12px);
-  border-bottom:1.5px solid rgba(245,183,39,.34);
-  box-shadow:0 6px 24px rgba(0,0,0,.55);
+  background:#111116;
+  backdrop-filter:none;
+  border-bottom:1px solid rgba(245,183,39,.34);
+  box-shadow:0 4px 16px rgba(0,0,0,.5);
   color:#fff;
   padding:8px 12px;
 }
@@ -1009,7 +1009,7 @@ body:has(.player-shell){background:radial-gradient(circle at 50% 0%,#261d0b 0%,#
 }
 
 /* Cards, Headings & Surfaces in Obsidian + Gold */
-.player-shell:not(.admin-shell) main.player-main{padding:80px 12px 24px}
+.player-shell:not(.admin-shell) main.player-main{padding:80px 12px calc(92px + env(safe-area-inset-bottom,0px)) !important}
 .player-shell:not(.admin-shell) .player-main h3{color:#fff4cc}
 .player-shell:not(.admin-shell) .card,
 .player-shell:not(.admin-shell) .account-section,
@@ -1083,47 +1083,70 @@ body:has(.player-shell){background:radial-gradient(circle at 50% 0%,#261d0b 0%,#
 .auth-phone input,.auth-password input{background:transparent !important;color:#fff !important}
 .auth-footnote button{color:#ffd04d !important}
 
-/* Rearranged Floating 5-Tab Bottom Navigation Dock */
+/* Solid, Native-Feel Docked 5-Tab Bottom Navigation Bar (no content bleeding behind/below) */
 .player-nav.sm-floating-nav{
   display:grid;
   grid-template-columns:repeat(5,1fr);
-  width:min(calc(100% - 16px),504px);
-  bottom:calc(8px + env(safe-area-inset-bottom,0px));
-  height:66px;
-  padding:6px 6px;
-  border-radius:20px;
-  border:1.5px solid rgba(245,183,39,.38);
-  background:rgba(16,16,22,.94);
-  backdrop-filter:blur(14px);
-  box-shadow:0 10px 32px rgba(0,0,0,.75);
+  left:50%;
+  right:auto;
+  bottom:0;
+  width:min(100%,520px);
+  height:calc(76px + env(safe-area-inset-bottom,0px));
+  padding:7px 8px env(safe-area-inset-bottom,0px);
+  transform:translateX(-50%);
+  border-radius:0;
+  border-top:1px solid rgba(245,183,39,.34);
+  background:#111116;
+  backdrop-filter:none;
+  box-shadow:0 -6px 20px rgba(0,0,0,.6);
+  z-index:120;
 }
 .player-nav.sm-floating-nav button{
-  color:#9ca3af;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
   gap:2px;
-  border-radius:14px;
-  padding:4px 2px;
-  transition:all .18s ease;
+  padding:3px;
+  border-radius:10px;
+  background:transparent;
+  color:#9aa3b1;
+  transition:color .16s ease,background .16s ease;
 }
-.player-nav.sm-floating-nav button>span>svg{width:22px;height:22px}
-.player-nav.sm-floating-nav button>small{font-size:10px;font-weight:700}
+.player-nav.sm-floating-nav button>span{font-size:27px;line-height:1.1}
+.player-nav.sm-floating-nav button>span>svg{width:26px;height:26px}
+.player-nav.sm-floating-nav button>small{font-size:12px;font-weight:600;line-height:1.1}
 .player-nav.sm-floating-nav button.active{
-  color:#ffd86b;
-  background:rgba(245,183,39,.14);
+  color:#f5b727;
+  background:transparent;
 }
 .player-nav.sm-floating-nav button.nav-center-home{
-  transform:translateY(-14px);
-  background:linear-gradient(180deg,#ffe580 0%,#f5b727 65%,#b46b00 100%);
+  transform:none;
+  height:auto;
+  border:0;
+  border-radius:12px;
+  background:transparent;
+  color:#9aa3b1;
+  box-shadow:none;
+}
+.player-nav.sm-floating-nav button.nav-center-home>span{
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:32px;
+  border-radius:10px;
+  background:rgba(245,183,39,.14);
+  color:#f5b727;
+}
+.player-nav.sm-floating-nav button.nav-center-home.active>span{
+  background:linear-gradient(180deg,#ffe07a,#f5b727);
   color:#1f1200;
-  border:3px solid #0d0d11;
-  border-radius:18px;
-  box-shadow:0 8px 20px rgba(245,183,39,.45);
-  height:62px;
 }
 .player-nav.sm-floating-nav button.nav-center-home.active{
-  color:#1f1200;
-  background:linear-gradient(180deg,#fff3a8 0%,#f5b727 65%,#c47800 100%);
+  color:#f5b727;
+  background:transparent;
 }
-.player-nav.sm-floating-nav button.nav-center-home>small{font-weight:900}
+.player-nav.sm-floating-nav button.nav-center-home>small{font-size:12px;font-weight:600}
 
 /* Dedicated Home Slots Showcase Section */
 .slots-showcase-section{
