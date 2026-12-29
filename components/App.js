@@ -930,7 +930,24 @@ function Main() {
   useEffect(() => {
     const iv1 = setInterval(tick, 200)
     const iv2 = setInterval(refreshUser, 3000)
-    return () => { clearInterval(iv1); clearInterval(iv2) }
+    const onKicked = (e) => {
+      const msg = e?.detail || 'Your account was logged in from another device or browser.'
+      fetch('/api/auth/session?role=player', { method: 'DELETE' }).catch(() => {})
+      setMe(null)
+      setM(null)
+      if (typeof window !== 'undefined') {
+        sessionStorage.removeItem('rs-view')
+        sessionStorage.removeItem('rs-game')
+      }
+      setView('home')
+      toast(msg)
+    }
+    window.addEventListener('rs-session-kicked', onKicked)
+    return () => {
+      clearInterval(iv1)
+      clearInterval(iv2)
+      window.removeEventListener('rs-session-kicked', onKicked)
+    }
   }, [])
 
   // Instant Realtime balance sync upon admin deposit/withdrawal approval
@@ -947,6 +964,15 @@ function Main() {
       }, (payload) => {
         if (payload?.new) {
           const freshUser = payload.new
+          if (typeof window !== 'undefined') {
+            const localToken = sessionStorage.getItem('rs-session-token')
+            if (localToken && freshUser.session_token && freshUser.session_token !== localToken) {
+              window.dispatchEvent(new CustomEvent('rs-session-kicked', {
+                detail: 'Your account was logged in from another device or browser.'
+              }))
+              return
+            }
+          }
           const cur = user()
           if (cur) {
             cur.balance = Number(freshUser.balance)

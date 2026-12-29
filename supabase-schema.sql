@@ -24,6 +24,7 @@ CREATE TABLE users (
   is_banned BOOLEAN DEFAULT FALSE,
   hide_balance BOOLEAN DEFAULT FALSE,
   welcome_claimed BOOLEAN DEFAULT FALSE,
+  session_token VARCHAR(128),
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );

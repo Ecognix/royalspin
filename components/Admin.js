@@ -597,7 +597,7 @@ function CrashRoundsAdmin() {
 export default function Admin() {
   const [ok, setOk] = useState(false), [authed, setAuthed] = useState(false)
   useEffect(() => { setOk(true); setAuthed(sessionStorage.getItem('rs-admin') === '1') }, [])
-  const logout = async () => {
+  const logout = async (reason = null) => {
     try {
       const response = await fetch('/api/auth/session?role=admin', { method: 'DELETE' })
       if (!response.ok) throw new Error(`Session logout failed (${response.status})`)
@@ -606,9 +606,29 @@ export default function Admin() {
     } finally {
       sessionStorage.removeItem('rs-admin')
       setAuthed(false)
+      if (reason) toast(reason)
     }
   }
-  return <>{ok && (authed ? <Panel onOut={logout} /> : <Login onIn={() => { sessionStorage.setItem('rs-admin', '1'); setAuthed(true) }} />)}<Notifications /></>
+  useEffect(() => {
+    if (!authed) return
+    let active = true
+    const check = async () => {
+      try {
+        const res = await fetch('/api/auth/session?role=admin', { cache: 'no-store' })
+        if (!active) return
+        if (res.status === 401 || res.status === 403) {
+          const data = await res.json().catch(() => ({}))
+          const msg = data.reason === 'session_replaced'
+            ? 'This admin ID was logged in from another device or browser.'
+            : 'Session expired. Please sign in again.'
+          logout(msg)
+        }
+      } catch {}
+    }
+    const iv = setInterval(check, 4000)
+    return () => { active = false; clearInterval(iv) }
+  }, [authed])
+  return <>{ok && (authed ? <Panel onOut={() => logout()} /> : <Login onIn={() => { sessionStorage.setItem('rs-admin', '1'); setAuthed(true) }} />)}<Notifications /></>
 }
 
 function Login({ onIn }) {
