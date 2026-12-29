@@ -932,3 +932,296 @@ canvas{width:100%;height:auto;aspect-ratio:16/9;background:radial-gradient(circl
 .mc-special-reel{background:linear-gradient(180deg,#5c1d0a 0%,#f59e0b 50%,#5c1d0a 100%);border-color:#fff3a0}
 .mc-spec-ghost{font-size:14px;font-weight:900;color:rgba(255,255,255,.45)}
 .mc-spec-main{font-family:Georgia,serif;font-size:28px;font-weight:900;color:#fff;text-shadow:0 2px 6px #000;line-height:1}
+
+/* =========================================================================
+   SPINMASTER 123 — FULL GOLDEN / WHITE / BLACK LUXURY THEME REDESIGN
+   ========================================================================= */
+body:has(.player-shell){background:radial-gradient(circle at 50% 0%,#261d0b 0%,#0b0b0e 65%)}
+.player-shell:not(.admin-shell){
+  --bg:#0d0d11;
+  --c1:#17171e;
+  --c2:#23232d;
+  --tx:#f9fafb;
+  --mut:#a1a1aa;
+  --ac:#f5b727;
+  --bad:#ef4444;
+  --win:#22c55e;
+  --ln:rgba(255,212,77,.24);
+  background:#0d0d11;
+  color:#f9fafb;
+  box-shadow:0 0 60px rgba(0,0,0,.85),0 0 0 1px rgba(255,212,77,.12);
+  padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));
+}
+
+/* Luxury Obsidian Header + Pill Wallet */
+.player-shell:not(.admin-shell) .player-header{
+  height:66px;
+  background:rgba(13,13,17,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1.5px solid rgba(245,183,39,.34);
+  box-shadow:0 6px 24px rgba(0,0,0,.55);
+  color:#fff;
+  padding:8px 12px;
+}
+.player-shell:not(.admin-shell) .player-header .logo{color:#fff}
+.player-shell:not(.admin-shell) .player-balance{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:5px 6px 5px 7px;
+  border:1.5px solid rgba(245,183,39,.65);
+  border-radius:999px;
+  background:linear-gradient(135deg,#1d1912,#0e0d11);
+  color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 14px rgba(0,0,0,.4);
+}
+.wallet-pill-icon{
+  display:grid;
+  place-items:center;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#fff099,#f5b727,#b46b00);
+  color:#261200;
+  font-size:15px;
+  font-weight:900;
+  flex-shrink:0;
+}
+.wallet-pill-copy{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05;padding-right:2px}
+.wallet-pill-copy small{font-size:9px;color:#d4b66a;letter-spacing:.6px;text-transform:uppercase;font-weight:700}
+.wallet-pill-copy b{font-size:13px;color:#fff;font-weight:900}
+.wallet-pill-plus{
+  display:grid;
+  place-items:center;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:linear-gradient(180deg,#ffd86b,#d98a00);
+  color:#261200;
+  font-size:17px;
+  font-weight:900;
+  line-height:1;
+}
+.player-shell:not(.admin-shell) .player-account-button{
+  background:linear-gradient(180deg,#26241f,#17161a);
+  border:1.5px solid rgba(245,183,39,.38);
+  color:#ffd86b;
+}
+
+/* Cards, Headings & Surfaces in Obsidian + Gold */
+.player-shell:not(.admin-shell) main.player-main{padding:80px 12px 24px}
+.player-shell:not(.admin-shell) .player-main h3{color:#fff4cc}
+.player-shell:not(.admin-shell) .card,
+.player-shell:not(.admin-shell) .account-section,
+.player-shell:not(.admin-shell) .account-shortcuts,
+.player-shell:not(.admin-shell) .account-history-grid button,
+.player-shell:not(.admin-shell) .account-systems button,
+.player-shell:not(.admin-shell) .activity-tabs,
+.player-shell:not(.admin-shell) .history-record,
+.player-shell:not(.admin-shell) .wallet-section{
+  background:#17171e !important;
+  color:#f9fafb !important;
+  border:1px solid rgba(255,212,77,.18) !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.35) !important;
+}
+.player-shell:not(.admin-shell) .card .small,
+.player-shell:not(.admin-shell) .page-title p,
+.player-shell:not(.admin-shell) .account-list-row small,
+.player-shell:not(.admin-shell) .account-history-grid button small{color:#a1a1aa !important}
+.player-shell:not(.admin-shell) .account-hero,
+.player-shell:not(.admin-shell) .wallet-balance-card,
+.player-shell:not(.admin-shell) .history-record-heading,
+.player-shell:not(.admin-shell) .home-welcome{
+  background:linear-gradient(135deg,#2b200a 0%,#18140d 55%,#f5b727 160%) !important;
+  border:1.5px solid rgba(245,183,39,.48) !important;
+  color:#fff !important;
+}
+.player-shell:not(.admin-shell) .account-balance{
+  background:#0d0d11 !important;
+  border:1px solid rgba(245,183,39,.35) !important;
+  color:#fff !important;
+}
+.player-shell:not(.admin-shell) .account-balance strong{color:#ffd86b !important}
+.player-shell:not(.admin-shell) .account-balance button,
+.player-shell:not(.admin-shell) .wallet-submit,
+.player-shell:not(.admin-shell) .auth-submit,
+.player-shell:not(.admin-shell) button.p{
+  background:linear-gradient(180deg,#ffe07a 0%,#f5b727 60%,#c98200 100%) !important;
+  color:#1f1200 !important;
+  font-weight:900 !important;
+  border:0 !important;
+  box-shadow:0 6px 18px rgba(245,183,39,.28) !important;
+}
+.player-shell:not(.admin-shell) .account-shortcuts button,
+.player-shell:not(.admin-shell) .account-list-row,
+.player-shell:not(.admin-shell) .account-service button{color:#f3f4f6 !important;border-color:rgba(255,255,255,.08) !important}
+.player-shell:not(.admin-shell) .account-shortcuts button span,
+.player-shell:not(.admin-shell) .account-option-icon,
+.player-shell:not(.admin-shell) .account-service button span,
+.player-shell:not(.admin-shell) .activity-tabs button.selected{
+  background:rgba(245,183,39,.14) !important;
+  color:#ffd04d !important;
+}
+.player-shell:not(.admin-shell) .account-systems button strong{color:#ffd04d !important}
+.player-shell:not(.admin-shell) .account-admin,
+.player-shell:not(.admin-shell) .account-logout{border-color:rgba(245,183,39,.55) !important;color:#ffd86b !important}
+.player-shell:not(.admin-shell) .home-view-more,
+.player-shell:not(.admin-shell) .home-scroll-button{
+  background:#1f1f27 !important;
+  color:#ffd86b !important;
+  border:1px solid rgba(245,183,39,.32) !important;
+}
+
+/* Auth Screen — Gold / White / Black */
+.auth-screen{background:radial-gradient(ellipse at 50% 0%,#3a280a 0%,#0d0d11 55%,#070709 100%) !important}
+.auth-panel{background:#15151b !important;border:1.5px solid rgba(245,183,39,.38) !important;color:#fff !important;box-shadow:0 20px 60px rgba(0,0,0,.7) !important}
+.auth-intro h1{color:#fff !important}
+.auth-intro p,.auth-label,.auth-footnote{color:#a1a1aa !important}
+.auth-switch{background:#0d0d11 !important;border:1px solid rgba(255,255,255,.1) !important}
+.auth-switch button.selected{background:linear-gradient(180deg,#ffe07a,#f5b727) !important;color:#1f1200 !important;font-weight:800 !important}
+.auth-phone,.auth-input,.auth-password{background:#0d0d11 !important;border:1px solid rgba(245,183,39,.28) !important;color:#fff !important}
+.auth-phone input,.auth-password input{background:transparent !important;color:#fff !important}
+.auth-footnote button{color:#ffd04d !important}
+
+/* Rearranged Floating 5-Tab Bottom Navigation Dock */
+.player-nav.sm-floating-nav{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  width:min(calc(100% - 16px),504px);
+  bottom:calc(8px + env(safe-area-inset-bottom,0px));
+  height:66px;
+  padding:6px 6px;
+  border-radius:20px;
+  border:1.5px solid rgba(245,183,39,.38);
+  background:rgba(16,16,22,.94);
+  backdrop-filter:blur(14px);
+  box-shadow:0 10px 32px rgba(0,0,0,.75);
+}
+.player-nav.sm-floating-nav button{
+  color:#9ca3af;
+  gap:2px;
+  border-radius:14px;
+  padding:4px 2px;
+  transition:all .18s ease;
+}
+.player-nav.sm-floating-nav button>span>svg{width:22px;height:22px}
+.player-nav.sm-floating-nav button>small{font-size:10px;font-weight:700}
+.player-nav.sm-floating-nav button.active{
+  color:#ffd86b;
+  background:rgba(245,183,39,.14);
+}
+.player-nav.sm-floating-nav button.nav-center-home{
+  transform:translateY(-14px);
+  background:linear-gradient(180deg,#ffe580 0%,#f5b727 65%,#b46b00 100%);
+  color:#1f1200;
+  border:3px solid #0d0d11;
+  border-radius:18px;
+  box-shadow:0 8px 20px rgba(245,183,39,.45);
+  height:62px;
+}
+.player-nav.sm-floating-nav button.nav-center-home.active{
+  color:#1f1200;
+  background:linear-gradient(180deg,#fff3a8 0%,#f5b727 65%,#c47800 100%);
+}
+.player-nav.sm-floating-nav button.nav-center-home>small{font-weight:900}
+
+/* Dedicated Home Slots Showcase Section */
+.slots-showcase-section{
+  padding:12px;
+  border-radius:18px;
+  background:linear-gradient(160deg,#1d170c 0%,#121217 100%);
+  border:1.5px solid rgba(245,183,39,.35);
+  box-shadow:0 10px 28px rgba(0,0,0,.4);
+}
+.slots-section-title{display:inline-flex;align-items:center;gap:8px;margin:0 !important;color:#fff !important;font-size:18px}
+.slots-crown-pill{
+  padding:2px 8px;
+  border-radius:8px;
+  background:linear-gradient(135deg,#fff099,#f5b727);
+  color:#261200;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.6px;
+}
+.slots-section-badge{
+  padding:3px 9px;
+  border-radius:999px;
+  background:rgba(245,183,39,.16);
+  border:1px solid rgba(245,183,39,.48);
+  color:#ffd86b;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.8px;
+}
+.slots-home-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin-top:10px;
+}
+.home-game-card.slot-home-card{
+  aspect-ratio:3/4;
+  border-radius:14px;
+  border:1.5px solid rgba(245,183,39,.32);
+  box-shadow:0 6px 16px rgba(0,0,0,.45);
+  background:#0a0a0d;
+  overflow:hidden;
+}
+.home-game-card.slot-home-card:hover{border-color:#ffe580;transform:translateY(-2px)}
+
+/* Upgraded miniature 123 slot cabinet SVG in logo */
+.sm-slot-svg{display:block;height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
+
+/* =========================================================================
+   DISTINCT PER-SLOT REEL ANIMATIONS (Unique feel for each game!)
+   ========================================================================= */
+/* 1. Fortune Gems: crisp vertical gem drop + golden zoom settle on 4th reel */
+@keyframes fgDropRoll{
+  0%{transform:translateY(-18%) scaleY(1.05);filter:blur(1.6px) brightness(1.05)}
+  50%{transform:translateY(18%) scaleY(.96);filter:blur(2px) brightness(1.16)}
+  100%{transform:translateY(-18%) scaleY(1.05);filter:blur(1.6px) brightness(1.05)}
+}
+@keyframes fgMultPulseZoom{
+  0%{transform:translateY(-12%) scale(1.02);filter:blur(1px) brightness(1.1)}
+  50%{transform:translateY(12%) scale(1.08);filter:blur(1.4px) brightness(1.28)}
+  100%{transform:translateY(-12%) scale(1.02);filter:blur(1px) brightness(1.1)}
+}
+.fg-col-strip.is-rolling{animation:fgDropRoll .22s linear infinite}
+.fg-mult-reel.is-rolling{animation:fgMultPulseZoom .24s ease-in-out infinite}
+
+/* 2. Super Ace Deluxe: dynamic card-deal tilt cascade */
+@keyframes saCardDeal{
+  0%{transform:translateY(-20%) rotate(-1.6deg);filter:blur(1px)}
+  50%{transform:translateY(20%) rotate(1.6deg);filter:blur(1.4px) brightness(1.12)}
+  100%{transform:translateY(-20%) rotate(-1.6deg);filter:blur(1px)}
+}
+.sa-col-strip.is-rolling{animation:saCardDeal .26s ease-in-out infinite}
+
+/* 3. Vegas Vegas / 777 Strike: TRUE separate continuous vertical drum strips! */
+.s777-col-viewport{position:relative;overflow:hidden;border-radius:6px;background:linear-gradient(180deg,#cbd5e1 0%,#ffffff 18%,#f8fafc 50%,#e2e8f0 82%,#94a3b8 100%)}
+.s777-col-static{display:grid;grid-template-rows:repeat(3,1fr);height:100%;gap:2px;padding:2px}
+.s777-drum-track{display:flex;flex-direction:column;width:100%;height:400%;will-change:transform;animation:s777StripScroll .42s linear infinite}
+.s777-drum-cell{flex:1;display:grid;place-items:center;padding:4px;filter:blur(1px)}
+@keyframes s777StripScroll{
+  from{transform:translateY(-75%)}
+  to{transform:translateY(0%)}
+}
+@keyframes s777BrakeSettle{
+  0%{transform:translateY(-9%)}
+  60%{transform:translateY(3%)}
+  84%{transform:translateY(-1%)}
+  100%{transform:translateY(0)}
+}
+.s777-col-viewport.is-landed .s777-col-static{animation:s777BrakeSettle .28s cubic-bezier(.22,1.35,.36,1) both}
+
+/* 4. Money Coming: mechanical vertical number cylinder drum spin */
+@keyframes mcCylinderSpin{
+  0%{transform:translateY(-16%) scaleY(1.06);filter:blur(1.5px)}
+  50%{transform:translateY(16%) scaleY(.94);filter:blur(2px) brightness(1.18)}
+  100%{transform:translateY(-16%) scaleY(1.06);filter:blur(1.5px)}
+}
+.mc-num-reel.is-rolling,.mc-special-reel.is-rolling{animation:mcCylinderSpin .2s linear infinite}
+
+@media(prefers-reduced-motion:reduce){
+  .s777-drum-track,.fg-col-strip.is-rolling,.fg-mult-reel.is-rolling,.sa-col-strip.is-rolling,.mc-num-reel.is-rolling,.mc-special-reel.is-rolling{animation:none}
+}

@@ -847,18 +847,21 @@ function Strike777Game({ meta, sound, onOpenInfo, onWinBanner }) {
     ['green77', 'king', 'king', 'cherry', 'blue7']
   ])
   const [rollingCols, setRollingCols] = useState([false, false, false, false, false])
+  const [landedCols, setLandedCols] = useState([false, false, false, false, false])
+  const [drumStrips, setDrumStrips] = useState(() => {
+    const ids = S777_SYMBOLS.map(s => s.id)
+    return Array.from({ length: 5 }, () => Array.from({ length: 12 }, () => randItem(ids)))
+  })
   const [spinning, setSpinning] = useState(false)
   const [turbo, setTurbo] = useState(false)
   const [autoLeft, setAutoLeft] = useState(0)
   const [winAmount, setWinAmount] = useState(0)
   const [winCells, setWinCells] = useState(new Set())
-  const ivRefs = useRef([])
   const timersRef = useRef([])
 
   const curUser = user()
 
   useEffect(() => () => {
-    ivRefs.current.forEach(clearInterval)
     timersRef.current.forEach(clearTimeout)
   }, [])
 
@@ -871,26 +874,29 @@ function Strike777Game({ meta, sound, onOpenInfo, onWinBanner }) {
     const finalGrid = makeStrike777Spin(outcome.won)
     const scored = evaluateStrike777(finalGrid, amount, E('strike_777'))
 
+    const ids = S777_SYMBOLS.map(s => s.id)
+    // Pre-build a smooth 12-symbol vertical strip per column ending cleanly on finalGrid
+    setDrumStrips(Array.from({ length: 5 }, () =>
+      Array.from({ length: 12 }, () => randItem(ids))
+    ))
+
     setSpinning(true)
     setWinAmount(0)
     setWinCells(new Set())
+    setLandedCols([false, false, false, false, false])
     setRollingCols([true, true, true, true, true])
     playSlotSfx('spin', sound)
 
-    const ids = S777_SYMBOLS.map(s => s.id)
-    ivRefs.current.forEach(clearInterval)
     timersRef.current.forEach(clearTimeout)
     timersRef.current = []
 
-    const stops = turbo ? [200, 300, 400, 500, 620] : [420, 620, 820, 1020, 1240]
+    // Separate stop time per vertical column (left -> right)
+    const stops = turbo ? [280, 420, 560, 700, 840] : [580, 840, 1100, 1360, 1640]
     for (let c = 0; c < 5; c++) {
-      ivRefs.current[c] = setInterval(() => {
-        setGrid(prev => prev.map(row => row.map((v, colIdx) => (colIdx === c ? randItem(ids) : v))))
-      }, 60)
       timersRef.current.push(setTimeout(() => {
-        clearInterval(ivRefs.current[c])
         setGrid(prev => prev.map((row, r) => row.map((v, colIdx) => (colIdx === c ? finalGrid[r][c] : v))))
         setRollingCols(prev => prev.map((v, i) => (i === c ? false : v)))
+        setLandedCols(prev => prev.map((v, i) => (i === c ? true : v)))
         playSlotSfx('stop', sound)
         if (c === 4) {
           setSpinning(false)
@@ -942,12 +948,24 @@ function Strike777Game({ meta, sound, onOpenInfo, onWinBanner }) {
 
       <div className="s777-reels">
         {Array.from({ length: 5 }, (_, c) => (
-          <div className={`s777-col${rollingCols[c] ? ' is-rolling' : ''}`} key={c}>
-            {[0, 1, 2].map(r => (
-              <div key={`${r}:${c}`} className={`s777-cell${winCells.has(`${r}:${c}`) ? ' is-win' : ''}`}>
-                <Strike777Symbol id={grid[r][c]} />
+          <div className={`s777-col-viewport${landedCols[c] ? ' is-landed' : ''}`} key={c}>
+            {rollingCols[c] ? (
+              <div className="s777-drum-track" style={{ animationDuration: `${0.38 + c * 0.04}s` }}>
+                {drumStrips[c].map((symId, idx) => (
+                  <div key={idx} className="s777-drum-cell">
+                    <Strike777Symbol id={symId} />
+                  </div>
+                ))}
               </div>
-            ))}
+            ) : (
+              <div className="s777-col-static">
+                {[0, 1, 2].map(r => (
+                  <div key={`${r}:${c}`} className={`s777-cell${winCells.has(`${r}:${c}`) ? ' is-win' : ''}`}>
+                    <Strike777Symbol id={grid[r][c]} />
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         ))}
       </div>

@@ -1009,13 +1009,15 @@ function Main() {
   const recentGames = GAMES.map(([gameKey, label]) => ({
     gameKey, label, image: GAME_ART[gameKey]
   }))
-  const workingMainGames = [
-    ...GAMES
-      .filter(([gameKey]) => gameKey !== 'color')
-      .map(([gameKey, label]) => ({ gameKey, label, image: GAME_ART[gameKey] })),
-  ]
+  const slotGames = GAMES
+    .filter(([gameKey]) => isSlotGame(gameKey))
+    .map(([gameKey, label]) => ({ gameKey, label, image: GAME_ART[gameKey] }))
+  const workingMainGames = GAMES
+    .filter(([gameKey]) => gameKey !== 'color' && !isSlotGame(gameKey))
+    .map(([gameKey, label]) => ({ gameKey, label, image: GAME_ART[gameKey] }))
   const mainGames = [...workingMainGames, ...OTHER_HOME_GAMES.slice(0, 4)]
   const allGames = [
+    ...slotGames,
     ...workingMainGames,
     ...OTHER_HOME_GAMES
   ]
@@ -1034,7 +1036,12 @@ function Main() {
 
         <div className="player-header-actions">
           <button className="player-balance" type="button" onClick={() => openWallet('d')}>
-            <span>Total balance</span><b>{u.hide_balance ? '••••' : `₹${f(u.balance)}`}</b>
+            <span className="wallet-pill-icon" aria-hidden="true">₹</span>
+            <span className="wallet-pill-copy">
+              <small>Wallet</small>
+              <b>{u.hide_balance ? '••••' : `₹${f(u.balance)}`}</b>
+            </span>
+            <span className="wallet-pill-plus" aria-hidden="true">+</span>
           </button>
           <button className="player-account-button" type="button" onClick={() => openMessages('notifications')} aria-label="Notifications and announcements"><HubIcon name="notifications" /></button>
         </div>
@@ -1057,9 +1064,21 @@ function Main() {
             </div>
           </section>
 
+          <section className="home-section slots-showcase-section">
+            <div className="home-section-heading home-section-heading-with-actions">
+              <h3 className="slots-section-title"><span className="slots-crown-pill">777</span>Slots</h3>
+              <span className="slots-section-badge">5 HOT GAMES</span>
+            </div>
+            <div className="slots-home-grid">
+              {slotGames.map(item => (
+                <HomeGameCard key={item.gameKey} item={item} cfg={cfg} onOpen={gameKey => go('game', gameKey)} variant="slot-home-card" />
+              ))}
+            </div>
+          </section>
+
           <section className="home-section">
             <div className="home-section-heading home-section-heading-with-actions">
-              <h3>Main</h3>
+              <h3>Originals</h3>
               <button type="button" className="home-view-more" onClick={() => go('all-games')}>View more <span aria-hidden="true">→</span></button>
             </div>
             <div className="home-game-grid">
@@ -1171,22 +1190,29 @@ function Main() {
       )}
 
       {view !== 'admin' && view !== 'support' && (
-        <nav className="player-nav" aria-label="Main navigation">
+        <nav className="player-nav sm-floating-nav" aria-label="Main navigation">
           {[
-            ['home', 'home', 'Home'],
             ['activity', 'activity', 'Activity'],
-            ['promotion', 'promotion', 'Promotion'],
-            ['account', 'account', 'Account']
+            ['wallet', 'wallet', 'Wallet'],
+            ['home', 'home', 'Home'],
+            ['promotion', 'promotion', 'Bonus'],
+            ['account', 'account', 'Profile']
           ].map(([destination, icon, label]) => {
             const active = destination === 'home'
-              ? ['home', 'game'].includes(view)
-              : destination === 'activity'
-                ? view === 'activity'
-                : destination === 'promotion'
-                  ? ['promotion', 'referral'].includes(view)
-                  : ['account', 'wallet', 'vault', 'wager', 'bonus', 'profile', 'settings', 'history', 'gameStats', 'messages', 'support'].includes(view)
+              ? ['home', 'game', 'all-games'].includes(view)
+              : destination === 'wallet'
+                ? ['wallet', 'vault'].includes(view)
+                : destination === 'activity'
+                  ? ['activity', 'history'].includes(view)
+                  : destination === 'promotion'
+                    ? ['promotion', 'referral', 'bonus'].includes(view)
+                    : ['account', 'wager', 'profile', 'settings', 'gameStats', 'messages', 'support'].includes(view)
             return (
-              <button key={destination} className={active ? 'active' : ''} onClick={() => go(destination)}>
+              <button
+                key={destination}
+                className={`${active ? 'active' : ''}${destination === 'home' ? ' nav-center-home' : ''}`}
+                onClick={() => destination === 'wallet' ? openWallet('d') : go(destination)}
+              >
                 <span><HubIcon name={icon} /></span><small>{label}</small>
               </button>
             )

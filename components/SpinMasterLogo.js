@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 
 export function SpinMasterLogo({ size = 'md', centered = false }) {
-  const scale = size === 'lg' ? 1 : size === 'sm' ? 0.56 : 0.72
+  const scale = size === 'lg' ? 1 : size === 'sm' ? 0.56 : 0.74
   return (
     <div
       className={`sm-logo${centered ? ' is-centered' : ''}`}
@@ -14,11 +14,73 @@ export function SpinMasterLogo({ size = 'md', centered = false }) {
         <span className="sm-word-spin">SPIN</span>
         <span className="sm-word-master">MASTER</span>
       </div>
-      <div className="sm-reel-badge" aria-hidden="true">
-        <span className="sm-reel-box r1">1</span>
-        <span className="sm-reel-box r2">2</span>
-        <span className="sm-reel-box r3">3</span>
-      </div>
+
+      {/* Miniature luxury golden slot-machine 1-2-3 graphic */}
+      <svg
+        className="sm-slot-svg"
+        viewBox="0 0 180 48"
+        width="148"
+        height="40"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="smGoldFrame" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#fff7bd" />
+            <stop offset="40%" stopColor="#f5b727" />
+            <stop offset="78%" stopColor="#a66300" />
+            <stop offset="100%" stopColor="#ffe27a" />
+          </linearGradient>
+          <linearGradient id="smDrumBg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#94a3b8" />
+            <stop offset="22%" stopColor="#ffffff" />
+            <stop offset="50%" stopColor="#ffffff" />
+            <stop offset="78%" stopColor="#e2e8f0" />
+            <stop offset="100%" stopColor="#64748b" />
+          </linearGradient>
+          <linearGradient id="smLever" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#cbd5e1" />
+            <stop offset="50%" stopColor="#ffffff" />
+            <stop offset="100%" stopColor="#94a3b8" />
+          </linearGradient>
+          <radialGradient id="smKnob" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stopColor="#ff9aa2" />
+            <stop offset="45%" stopColor="#e11d48" />
+            <stop offset="100%" stopColor="#7f001d" />
+          </radialGradient>
+        </defs>
+
+        {/* Slot lever on the right */}
+        <path d="M150 26 L160 26 L164 13" fill="none" stroke="url(#smLever)" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="164" cy="10" r="6" fill="url(#smKnob)" stroke="#ffd66b" strokeWidth="1.5" />
+
+        {/* Outer metallic gold cabinet */}
+        <rect x="14" y="4" width="138" height="40" rx="11" fill="url(#smGoldFrame)" stroke="#3d1e00" strokeWidth="2.5" />
+        {/* Inner dark obsidian recess */}
+        <rect x="20" y="9" width="126" height="30" rx="7" fill="#0d0d12" stroke="#ffe580" strokeWidth="1.2" />
+
+        {/* Top LED indicator studs */}
+        <circle cx="32" cy="6.5" r="1.4" fill="#fff9c4" />
+        <circle cx="58" cy="6.5" r="1.4" fill="#fff9c4" />
+        <circle cx="83" cy="6.5" r="1.4" fill="#fff9c4" />
+        <circle cx="108" cy="6.5" r="1.4" fill="#fff9c4" />
+        <circle cx="134" cy="6.5" r="1.4" fill="#fff9c4" />
+
+        {/* 3 cylindrical curved white reels */}
+        <rect x="25" y="12" width="36" height="24" rx="4" fill="url(#smDrumBg)" stroke="#334155" strokeWidth="1" />
+        <rect x="65" y="12" width="36" height="24" rx="4" fill="url(#smDrumBg)" stroke="#334155" strokeWidth="1" />
+        <rect x="105" y="12" width="36" height="24" rx="4" fill="url(#smDrumBg)" stroke="#334155" strokeWidth="1" />
+
+        {/* Reel numbers 1 · 2 · 3 */}
+        <text x="43" y="31" textAnchor="middle" fontFamily="Georgia,serif" fontSize="22" fontWeight="900" fill="#e11d48" stroke="#4c0519" strokeWidth="1" paintOrder="stroke">1</text>
+        <text x="83" y="31" textAnchor="middle" fontFamily="Georgia,serif" fontSize="22" fontWeight="900" fill="#15803d" stroke="#052e16" strokeWidth="1" paintOrder="stroke">2</text>
+        <text x="123" y="31" textAnchor="middle" fontFamily="Georgia,serif" fontSize="22" fontWeight="900" fill="#1d4ed8" stroke="#1e3a8a" strokeWidth="1" paintOrder="stroke">3</text>
+
+        {/* Glass shine bar */}
+        <rect x="25" y="13" width="116" height="5" rx="2.5" fill="#ffffff" opacity="0.4" />
+        {/* Thin golden payline indicator */}
+        <line x1="20" y1="24" x2="25" y2="24" stroke="#ffd04d" strokeWidth="2.5" />
+        <line x1="141" y1="24" x2="146" y2="24" stroke="#ffd04d" strokeWidth="2.5" />
+      </svg>
     </div>
   )
 }
@@ -28,7 +90,7 @@ export function SiteSplashLoader({ onDone }) {
 
   useEffect(() => {
     const start = Date.now()
-    const duration = 1200
+    const duration = 1150
     const iv = setInterval(() => {
       const pct = Math.min(100, ((Date.now() - start) / duration) * 100)
       setProgress(pct)
