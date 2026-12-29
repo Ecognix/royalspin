@@ -96,15 +96,23 @@ function BigWinOverlay({ win, bet, onClose }) {
 function SlotInfoModal({ gameKey, meta, onClose }) {
   return (
     <div className="slot-modal-overlay" onClick={onClose}>
-      <div className="slot-modal" onClick={(e) => e.stopPropagation()}>
+      <div className="slot-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={`${meta.title} rules and paytable`}>
         <div className="slot-modal-head">
-          <h3>{meta.title} — Paytable</h3>
+          <h3>{meta.title} — Rules &amp; Paytable</h3>
           <button type="button" onClick={onClose} aria-label="Close">×</button>
         </div>
         <div className="slot-modal-body">
           {gameKey === 'fortune_gems' && (
             <>
-              <p>3×3 jewel grid with <b>5 fixed paylines</b> + a dedicated <b>4th Win Multiplier Reel</b> (1× to 25×). Turn on <b>EX Extra Bets</b> (+50% stake) to boost high multipliers and remove 1×.</p>
+              <div className="slot-rules-box">
+                <b>How to Play &amp; Rules</b>
+                <ul>
+                  <li>3×3 main jewel grid with <b>5 fixed paylines</b> (3 horizontal + 2 diagonals).</li>
+                  <li>The <b>4th Win Multiplier Reel</b> multiplies every winning line by <b>1× to 25×</b>.</li>
+                  <li><b>Garuda Wild</b> substitutes for all jewel &amp; letter symbols to complete winning lines.</li>
+                  <li>Toggle <b>EX Extra Bets</b> (+50% stake) to remove <b>1×</b> and boost high multipliers.</li>
+                </ul>
+              </div>
               <div className="slot-modal-grid">
                 {FG_SYMBOLS.map(s => (
                   <div key={s.id} className="slot-modal-item">
@@ -118,11 +126,19 @@ function SlotInfoModal({ gameKey, meta, onClose }) {
           )}
           {gameKey === 'super_ace' && (
             <>
-              <p><b>1,024 Ways to Win</b> across a 5×4 card grid. Winning cards vanish and trigger <b>cascading tumbles</b> with multipliers <b>×1 → ×2 → ×3 → ×5 → ×10</b>. <b>Gold cards</b> transform into <b>Wild Joker</b> when cleared!</p>
+              <div className="slot-rules-box">
+                <b>How to Play &amp; Rules</b>
+                <ul>
+                  <li><b>1,024 Ways to Win</b> on a 5×4 playing card grid — match 3+ cards left-to-right on adjacent reels.</li>
+                  <li>Winning cards clear and trigger <b>cascading tumbles</b> with combo multipliers <b>×1 → ×2 → ×3 → ×5 → ×10</b>.</li>
+                  <li><b>Gold cards</b> transform into <b>Wild Joker</b> when cleared in a winning combination!</li>
+                  <li>Use <b>Buy Bonus</b> to trigger a boosted multiplier ladder (<b>×2 → ×20</b>).</li>
+                </ul>
+              </div>
               <div className="slot-modal-grid">
                 {SA_SYMBOLS.filter(s => s.pays && Object.keys(s.pays).length).map(s => (
                   <div key={s.id} className="slot-modal-item">
-                    <div className="slot-modal-card-label">{s.rank}</div>
+                    <div className="slot-modal-card-svg"><SuperAceCard id={s.id} /></div>
                     <b>{s.label}</b>
                     <span>3: {s.pays[3]}× · 5: {s.pays[5]}×</span>
                   </div>
@@ -132,7 +148,15 @@ function SlotInfoModal({ gameKey, meta, onClose }) {
           )}
           {gameKey === 'fruit_mania' && (
             <>
-              <p>Tap any of the <b>8 symbol boxes</b> below to place your bet. Press <b>START</b> to chase the 24-tile marquee track! Landing on a <b>×2 bonus tile</b> doubles that symbol&apos;s multiplier.</p>
+              <div className="slot-rules-box">
+                <b>How to Play &amp; Rules</b>
+                <ul>
+                  <li>Tap any of the <b>8 symbol bet boxes</b> below to stack chips on multiple fruits at once.</li>
+                  <li>Press <b>START</b> to chase the <b>24-tile marquee track</b> around the board.</li>
+                  <li>If the light stops on a symbol you bet on, you win <b>Chip × Multiplier</b>.</li>
+                  <li>Landing on a <b>×2 bonus tile</b> doubles that symbol&apos;s payout multiplier!</li>
+                </ul>
+              </div>
               <div className="slot-modal-grid">
                 {FRUIT_BET_BOXES.map(b => (
                   <div key={b.id} className="slot-modal-item">
@@ -146,7 +170,15 @@ function SlotInfoModal({ gameKey, meta, onClose }) {
           )}
           {gameKey === 'strike_777' && (
             <>
-              <p>5×3 classic chrome slot with <b>10 fixed paylines</b> paying left-to-right (3, 4, or 5 matching symbols). <b>Wild</b> substitutes all symbols and pays <b>77×</b> for 5 of a kind.</p>
+              <div className="slot-rules-box">
+                <b>How to Play &amp; Rules</b>
+                <ul>
+                  <li>5×3 brushed-chrome slot with <b>10 fixed paylines</b> paying left-to-right.</li>
+                  <li>Match <b>3, 4, or 5 identical symbols</b> starting from the leftmost reel.</li>
+                  <li><b>Crown Wild</b> substitutes for all symbols and pays <b>77×</b> for 5 of a kind.</li>
+                  <li>Use <b>Auto Spin</b> (10–100) or <b>Turbo</b> lightning mode for faster spins.</li>
+                </ul>
+              </div>
               <div className="slot-modal-grid">
                 {S777_SYMBOLS.map(s => (
                   <div key={s.id} className="slot-modal-item">
@@ -160,7 +192,15 @@ function SlotInfoModal({ gameKey, meta, onClose }) {
           )}
           {gameKey === 'money_coming' && (
             <>
-              <p>5×3 Vegas-style cash slot with <b>20 fixed paylines</b> paying left-to-right. Every winning spin can trigger a random <b>Cash Boost (×1 · ×2 · ×3 · ×5)</b>! <b>Vault Wild</b> substitutes all symbols and pays <b>100×</b> for 5 of a kind.</p>
+              <div className="slot-rules-box">
+                <b>How to Play &amp; Rules</b>
+                <ul>
+                  <li>5×3 cash slot with <b>20 fixed paylines</b> paying left-to-right (3, 4, or 5 matching symbols).</li>
+                  <li><b>Wild Star</b> substitutes for every symbol and pays <b>100×</b> for 5 of a kind.</li>
+                  <li><b>Free Respin Fever:</b> Land 2+ <b>Wild Star</b> or <b>Cash Roll</b> symbols to trigger an instant bonus respin!</li>
+                  <li>Jackpot tiers: <b>MINI 15×</b> · <b>MAJOR 40×</b> · <b>GRAND 100×</b>.</li>
+                </ul>
+              </div>
               <div className="slot-modal-grid">
                 {MC_SYMBOLS.map(s => (
                   <div key={s.id} className="slot-modal-item">
@@ -1110,34 +1150,22 @@ function MoneyComingGame({ meta, sound, onOpenInfo, onWinBanner }) {
 
   return (
     <div className="mc-vegas-stage">
-      {/* Inline Paytable Strip above the chrome reels */}
-      <div className="s777-top-paytable">
-        <div className="s777-brand-emblem mc-brand-emblem">
-          <img src={meta.logo} alt={meta.title} className="slot-header-logo-img" />
-        </div>
-        <div className="s777-pay-grid">
-          {MC_SYMBOLS.map(sym => (
-            <div key={sym.id} className="s777-pay-item">
-              <div className="s777-pay-icon"><MoneyComingSymbol id={sym.id} /></div>
-              <div className="s777-pay-nums">
-                {sym.pays[5] && <span>×{sym.pays[5]}</span>}
-                {sym.pays[4] && <span>×{sym.pays[4]}</span>}
-                {sym.pays[3] && <span>×{sym.pays[3]}</span>}
-              </div>
-            </div>
-          ))}
-        </div>
+      {/* Unique Money Coming Top: Centered bare logo + 3-tier Jackpot Ribbon (no Vegas paytable box) */}
+      <div className="mc-hero-header">
+        <img src={meta.logo} alt={meta.title} className="mc-hero-logo" />
+        <button type="button" className="slot-mini-info" onClick={onOpenInfo} aria-label="Game rules">i</button>
       </div>
 
-      {/* Golden Vault Star Collector Meter (collect 3 Stars for Vault Bonus) */}
-      <div className={`mc-vault-meter${vaultBurst ? ' is-burst' : ''}`}>
-        <span className="mc-boost-label">★ VAULT METER</span>
-        <div className="mc-vault-pips" aria-label={`Vault meter ${vaultPips} of 3`}>
-          {[0, 1, 2].map(idx => (
-            <span key={idx} className={`mc-vault-pip${idx < vaultPips || vaultBurst ? ' is-lit' : ''}`}>★</span>
-          ))}
-        </div>
-        <span className="mc-lines-pill">{vaultBurst ? 'BURST!' : '20 LINES'}</span>
+      <div className="mc-jackpot-ribbon" aria-label="Jackpot tiers">
+        <div className="mc-jp-card is-mini"><small>MINI</small><b>15×</b></div>
+        <div className="mc-jp-card is-major"><small>MAJOR</small><b>40×</b></div>
+        <div className="mc-jp-card is-grand"><small>GRAND</small><b>100×</b></div>
+      </div>
+
+      {/* Free Respin Status Strip (replaces old Star Meter) */}
+      <div className={`mc-respin-strip${vaultBurst ? ' is-burst' : ''}`}>
+        <span>{vaultBurst ? 'FREE RESPIN BONUS!' : '2+ WILD / CASH = BONUS'}</span>
+        <span className="mc-lines-pill">20 LINES</span>
       </div>
 
       {/* 5 Independent Vertical Drum Reels */}

@@ -371,120 +371,126 @@ export function Strike777Symbol({ id }) {
 }
 
 // =========================================================================
-// 5. Money Coming (Fortune Gems × Super Ace × Vegas Fusion Symbols)
+// 5. Money Coming (Bright Glossy Casino Symbols — Zero Black Boxes!)
 // =========================================================================
 export function MoneyComingSymbol({ id }) {
   switch (id) {
     case 'vault':
       return (
-        <svg viewBox="0 0 100 100" className="s777-sym-svg" aria-label="Wild Ace Gem">
+        <svg viewBox="0 0 100 100" className="s777-sym-svg" aria-label="Wild Star">
           <defs>
-            <linearGradient id="mcWildBg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#fff3a8" />
-              <stop offset="45%" stopColor="#f59e0b" />
-              <stop offset="100%" stopColor="#7c2d12" />
+            <linearGradient id="mcWildStarG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#fff7b2" />
+              <stop offset="48%" stopColor="#fbbf24" />
+              <stop offset="100%" stopColor="#d97706" />
             </linearGradient>
           </defs>
-          <rect x="8" y="8" width="84" height="84" rx="14" fill="url(#mcWildBg)" stroke="#fff7c2" strokeWidth="4" />
-          <polygon points="50,15 74,39 50,65 26,39" fill="#e11d48" stroke="#ffe580" strokeWidth="3" />
-          <polygon points="50,24 63,39 50,54 37,39" fill="#ff8fa3" opacity="0.7" />
-          <rect x="14" y="66" width="72" height="20" rx="10" fill="#1b0f05" stroke="#ffe066" strokeWidth="2.5" />
-          <text x="50" y="80" textAnchor="middle" fontSize="13" fontWeight="900" fill="#ffe580" letterSpacing="1.6">WILD</text>
+          <polygon points="50,6 62,32 91,36 70,56 75,85 50,71 25,85 30,56 9,36 38,32" fill="url(#mcWildStarG)" stroke="#92400e" strokeWidth="4" strokeLinejoin="round" />
+          <circle cx="50" cy="48" r="17" fill="#e11d48" stroke="#fef08a" strokeWidth="3" />
+          <rect x="16" y="64" width="68" height="22" rx="11" fill="#b91c1c" stroke="#fff3a0" strokeWidth="3" />
+          <text x="50" y="79.5" textAnchor="middle" fontFamily="'Arial Black',sans-serif" fontSize="13.5" fontWeight="900" fill="#fff9c4" letterSpacing="1.4">WILD</text>
         </svg>
       )
     case 'cash':
       return (
-        <svg viewBox="0 0 100 100" className="s777-sym-svg" aria-label="Royal Ace">
+        <svg viewBox="0 0 100 100" className="s777-sym-svg" aria-label="Cash Roll">
           <defs>
-            <linearGradient id="mcCardG" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#ffffff" />
-              <stop offset="100%" stopColor="#e2e8f0" />
+            <linearGradient id="mcRollG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#86efac" />
+              <stop offset="50%" stopColor="#16a34a" />
+              <stop offset="100%" stopColor="#14532d" />
             </linearGradient>
           </defs>
-          <rect x="16" y="10" width="68" height="80" rx="10" fill="url(#mcCardG)" stroke="#f5b727" strokeWidth="4" />
-          <text x="27" y="30" fontFamily="Georgia,serif" fontSize="18" fontWeight="900" fill="#0f172a">A</text>
-          <path d="M50 32 C34 48 26 56 36 66 C42 72 48 66 50 62 C52 66 58 72 64 66 C74 56 66 48 50 32 Z" fill="#111827" stroke="#f5b727" strokeWidth="2" />
-          <rect x="46" y="62" width="8" height="12" rx="2" fill="#111827" />
-          <text x="50" y="83" textAnchor="middle" fontSize="9.5" fontWeight="900" fill="#b45309" letterSpacing="1.8">SUPER</text>
+          <g transform="rotate(-18 50 50)">
+            <rect x="12" y="28" width="76" height="44" rx="12" fill="url(#mcRollG)" stroke="#052e16" strokeWidth="4" />
+            <ellipse cx="22" cy="50" rx="8" ry="20" fill="#dcfce7" stroke="#166534" strokeWidth="3" />
+            <rect x="42" y="26" width="16" height="48" rx="3" fill="#ef4444" stroke="#7f1d1d" strokeWidth="2.5" />
+            <text x="50" y="57" textAnchor="middle" fontFamily="Georgia,serif" fontSize="21" fontWeight="900" fill="#fef08a">$</text>
+          </g>
         </svg>
       )
     case 'bars':
       return (
-        <svg viewBox="0 0 100 100" className="s777-sym-svg" aria-label="Ruby Crown Gem">
+        <svg viewBox="0 0 100 100" className="s777-sym-svg" aria-label="Blue Diamond">
           <defs>
-            <radialGradient id="mcRubyR" cx="35%" cy="30%" r="68%">
-              <stop offset="0%" stopColor="#ffc2d4" />
-              <stop offset="40%" stopColor="#e11d48" />
-              <stop offset="100%" stopColor="#4c0519" />
-            </radialGradient>
+            <linearGradient id="mcDiaG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#e0f2fe" />
+              <stop offset="40%" stopColor="#38bdf8" />
+              <stop offset="100%" stopColor="#0369a1" />
+            </linearGradient>
           </defs>
-          <polygon points="50,8 84,32 72,82 28,82 16,32" fill="url(#mcRubyR)" stroke="#ffe066" strokeWidth="4" />
-          <polygon points="50,22 68,36 60,68 40,68 32,36" fill="#ff4d6d" stroke="#ffe5ec" strokeWidth="2" opacity="0.75" />
-          <polygon points="32,36 50,22 68,36 50,48" fill="#fff" opacity="0.45" />
+          <polygon points="28,16 72,16 90,40 50,88 10,40" fill="url(#mcDiaG)" stroke="#0c4a6e" strokeWidth="4" strokeLinejoin="round" />
+          <polygon points="28,16 50,40 10,40" fill="#bae6fd" opacity="0.85" />
+          <polygon points="72,16 90,40 50,40" fill="#0ea5e9" opacity="0.8" />
+          <polygon points="50,40 90,40 50,88" fill="#0284c7" opacity="0.6" />
+          <line x1="28" y1="16" x2="50" y2="88" stroke="#e0f2fe" strokeWidth="2" opacity="0.7" />
+          <line x1="72" y1="16" x2="50" y2="88" stroke="#e0f2fe" strokeWidth="2" opacity="0.7" />
+          <line x1="10" y1="40" x2="90" y2="40" stroke="#fff" strokeWidth="2.5" opacity="0.8" />
         </svg>
       )
     case 'bag':
       return (
-        <svg viewBox="0 0 100 100" className="s777-sym-svg" aria-label="Emerald Vault Gem">
+        <svg viewBox="0 0 100 100" className="s777-sym-svg" aria-label="Golden Horseshoe">
           <defs>
-            <linearGradient id="mcEm" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#bbf7d0" />
-              <stop offset="45%" stopColor="#16a34a" />
-              <stop offset="100%" stopColor="#052e16" />
+            <linearGradient id="mcShoeG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#fff3a8" />
+              <stop offset="50%" stopColor="#f59e0b" />
+              <stop offset="100%" stopColor="#b45309" />
             </linearGradient>
           </defs>
-          <polygon points="30,12 70,12 88,32 88,68 70,88 30,88 12,68 12,32" fill="url(#mcEm)" stroke="#ffe066" strokeWidth="4" />
-          <polygon points="36,26 64,26 74,38 74,62 64,74 36,74 26,62 26,38" fill="#4ade80" stroke="#dcfce7" strokeWidth="2" opacity="0.7" />
-          <text x="50" y="61" textAnchor="middle" fontFamily="Georgia,serif" fontSize="32" fontWeight="900" fill="#fef08a" stroke="#052e16" strokeWidth="2.5" paintOrder="stroke">$</text>
+          <path d="M22 22 C14 58 22 86 50 86 C78 86 86 58 78 22 L62 22 C66 48 64 68 50 68 C36 68 34 48 38 22 Z" fill="url(#mcShoeG)" stroke="#78350f" strokeWidth="4" strokeLinejoin="round" />
+          <circle cx="28" cy="36" r="3.5" fill="#e11d48" />
+          <circle cx="72" cy="36" r="3.5" fill="#e11d48" />
+          <circle cx="29" cy="56" r="3.5" fill="#e11d48" />
+          <circle cx="71" cy="56" r="3.5" fill="#e11d48" />
+          <circle cx="50" cy="77" r="3.5" fill="#e11d48" />
         </svg>
       )
     case 'coin':
       return (
-        <svg viewBox="0 0 100 100" className="s777-sym-svg" aria-label="Golden Star">
+        <svg viewBox="0 0 100 100" className="s777-sym-svg" aria-label="Golden Bell">
           <defs>
-            <radialGradient id="mcStarG" cx="40%" cy="35%" r="65%">
-              <stop offset="0%" stopColor="#fff9cc" />
-              <stop offset="50%" stopColor="#f59e0b" />
-              <stop offset="100%" stopColor="#92400e" />
-            </radialGradient>
+            <linearGradient id="mcBellG" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#d97706" />
+              <stop offset="35%" stopColor="#fef08a" />
+              <stop offset="70%" stopColor="#f59e0b" />
+              <stop offset="100%" stopColor="#b45309" />
+            </linearGradient>
           </defs>
-          <polygon points="50,8 61,35 90,37 68,56 75,85 50,69 25,85 32,56 10,37 39,35" fill="url(#mcStarG)" stroke="#fff3a0" strokeWidth="3.5" strokeLinejoin="round" />
-          <circle cx="50" cy="50" r="10" fill="#fff9cc" opacity="0.65" />
+          <circle cx="50" cy="18" r="6" fill="#f59e0b" stroke="#78350f" strokeWidth="3" />
+          <path d="M50 20 C28 20 24 38 22 56 L12 72 L88 72 L78 56 C76 38 72 20 50 20 Z" fill="url(#mcBellG)" stroke="#78350f" strokeWidth="4" strokeLinejoin="round" />
+          <circle cx="50" cy="78" r="9" fill="#eab308" stroke="#78350f" strokeWidth="3.5" />
+          <path d="M35 34 Q36 28 42 27" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" opacity="0.8" />
         </svg>
       )
     case 'crown':
       return (
-        <svg viewBox="0 0 100 100" className="s777-sym-svg" aria-label="Sapphire Crown">
-          <defs>
-            <linearGradient id="mcSapC" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#93c5fd" />
-              <stop offset="45%" stopColor="#2563eb" />
-              <stop offset="100%" stopColor="#1e3a8a" />
-            </linearGradient>
-          </defs>
-          <path d="M12 72 L20 28 L38 48 L50 18 L62 48 L80 28 L88 72 Z" fill="url(#mcSapC)" stroke="#ffe066" strokeWidth="4" strokeLinejoin="round" />
-          <rect x="12" y="72" width="76" height="13" rx="5" fill="#f5b727" stroke="#451a03" strokeWidth="3" />
-          <circle cx="50" cy="54" r="6" fill="#fef08a" />
+        <svg viewBox="0 0 100 100" className="s777-sym-svg" aria-label="VIP Poker Chip">
+          <circle cx="50" cy="50" r="38" fill="#e11d48" stroke="#4c0519" strokeWidth="4" />
+          <circle cx="50" cy="50" r="38" fill="none" stroke="#fff" strokeWidth="7" strokeDasharray="11 18.8" />
+          <circle cx="50" cy="50" r="24" fill="#fff1f2" stroke="#f5b727" strokeWidth="4" />
+          <text x="50" y="57" textAnchor="middle" fontFamily="'Arial Black',sans-serif" fontSize="20" fontWeight="900" fill="#be123c">VIP</text>
         </svg>
       )
     default: {
       const map = {
-        ace: ['A', '#e11d48', '#ff8fa3'],
-        king: ['K', '#16a34a', '#86efac'],
-        queen: ['Q', '#9333ea', '#d8b4fe'],
-        jack: ['J', '#0284c7', '#7dd3fc']
+        ace: ['A', '#e11d48', '#ff8fa3', '#4c0519'],
+        king: ['K', '#16a34a', '#86efac', '#052e16'],
+        queen: ['Q', '#9333ea', '#e9d5ff', '#3b0764'],
+        jack: ['J', '#0284c7', '#bae6fd', '#0c4a6e']
       }
-      const [ch, c1, c2] = map[id] || ['A', '#e11d48', '#ff8fa3']
+      const [ch, c1, c2, strokeCol] = map[id] || ['A', '#e11d48', '#ff8fa3', '#4c0519']
       return (
         <svg viewBox="0 0 100 100" className="s777-sym-svg" aria-label={ch}>
           <defs>
             <linearGradient id={`mcR_${id}`} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={c2} />
-              <stop offset="100%" stopColor={c1} />
+              <stop offset="52%" stopColor={c1} />
+              <stop offset="100%" stopColor={strokeCol} />
             </linearGradient>
           </defs>
-          <rect x="18" y="14" width="64" height="72" rx="11" fill="#111827" stroke="#f5b727" strokeWidth="3.5" />
-          <text x="50" y="68" textAnchor="middle" fontFamily="Georgia,serif" fontSize="54" fontWeight="900" fill={`url(#mcR_${id})`} stroke="#fff3a0" strokeWidth="2.5" paintOrder="stroke">{ch}</text>
+          <text x="50" y="80" textAnchor="middle" fontFamily="Georgia,serif" fontSize="82" fontWeight="900" fill={`url(#mcR_${id})`} stroke="#fff7c2" strokeWidth="8" paintOrder="stroke">{ch}</text>
+          <text x="50" y="80" textAnchor="middle" fontFamily="Georgia,serif" fontSize="82" fontWeight="900" fill="none" stroke={strokeCol} strokeWidth="2.5">{ch}</text>
         </svg>
       )
     }

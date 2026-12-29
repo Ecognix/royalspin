@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { SpinMasterLogo, GameWordmark, GAME_LOGO_SRC } from './SpinMasterLogo'
+import { playSlotSfx } from './SlotArt'
 
 const ARCADE_META = {
   crash: { title: 'Aviator', maxWin: '300×', subtitle: 'Live Multiplier Flight · Cash Out Anytime', theme: 'crash' },
@@ -19,6 +20,28 @@ export function ArcadeGameShell({ game, balance, onBack, onWallet, children }) {
   const logoSrc = GAME_LOGO_SRC[game]
   const [progress, setProgress] = useState(0)
   const [ready, setReady] = useState(false)
+  const [soundOn, setSoundOn] = useState(true)
+
+  useEffect(() => {
+    const onNotif = (e) => {
+      if (!soundOn) return
+      const type = e?.detail?.type
+      if (type === 'win') playSlotSfx('win', true)
+      else if (type === 'loss') playSlotSfx('stop', true)
+      else if (type === 'bet') playSlotSfx('tick', true)
+    }
+    const onClick = (e) => {
+      if (!soundOn) return
+      const btn = e.target?.closest?.('button')
+      if (btn && !btn.disabled) playSlotSfx('tick', true)
+    }
+    window.addEventListener('rs-notify', onNotif)
+    document.addEventListener('pointerdown', onClick, { passive: true })
+    return () => {
+      window.removeEventListener('rs-notify', onNotif)
+      document.removeEventListener('pointerdown', onClick)
+    }
+  }, [soundOn])
 
   useEffect(() => {
     setProgress(0)
@@ -75,10 +98,15 @@ export function ArcadeGameShell({ game, balance, onBack, onWallet, children }) {
             <div className="arcade-top-center">
               <GameWordmark gameKey={game} fallbackLabel={meta.title} height={24} />
             </div>
-            <button type="button" className="arcade-top-wallet" onClick={onWallet}>
-              <span className="arcade-coin">₹</span>
-              <b>{balance}</b>
-            </button>
+            <div className="arcade-top-right">
+              <button type="button" className="slot-top-icon" onClick={() => setSoundOn(s => !s)} aria-label="Toggle sound">
+                {soundOn ? '🔊' : '🔇'}
+              </button>
+              <button type="button" className="arcade-top-wallet" onClick={onWallet}>
+                <span className="arcade-coin">₹</span>
+                <b>{balance}</b>
+              </button>
+            </div>
           </header>
           <div className="arcade-body">
             {children}

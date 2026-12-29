@@ -9,6 +9,7 @@ import {
   colorPeriodDetails, colorPeriodId, colorPeriodInfo, colorResult, colorResultCache, ballClass
 } from '../lib/fair'
 import { reserveDemoOutcome, rollbackDemoOutcome } from '../lib/demo-outcomes'
+import { playSlotSfx } from './SlotArt'
 
 const FULL = { width: '100%' }
 const comb = (n, k) => { if (k < 0 || k > n) return 0; let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return r }
