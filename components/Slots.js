@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { f, notify, pay, toast, user } from '../lib/supabase-db'
 import { E } from '../lib/fair'
+import { applySlotProfitCap } from '../lib/demo-outcomes'
 import { placeDemoBet } from './Games'
 import {
   FG_MULT_EXTRA,
@@ -338,7 +339,9 @@ function FortuneGemsGame({ meta, sound, onOpenInfo, onWinBanner }) {
     if (!placed) { setAutoLeft(0); return }
     const { amount, outcome } = placed
     const next = makeFortuneGemsSpin(outcome.won, extraBet)
-    const scored = evaluateFortuneGems(next.grid, next.reelMult, amount, extraBet, E('fortune_gems'))
+    const rawScored = evaluateFortuneGems(next.grid, next.reelMult, amount, extraBet, E('fortune_gems'))
+    const cappedPayout = applySlotProfitCap(amount, rawScored.payout, curUser?.balance)
+    const scored = { ...rawScored, payout: cappedPayout, won: cappedPayout > 0 }
 
     setSpinning(true)
     setWinAmount(0)
@@ -520,7 +523,9 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
     const placed = placeDemoBet('super_ace', stake)
     if (!placed) { setAutoLeft(0); return }
     const { amount, outcome } = placed
-    const result = makeSuperAceSpin(outcome.won, amount, isFree || buyBonus, E('super_ace'))
+    const rawResult = makeSuperAceSpin(outcome.won, amount, isFree || buyBonus, E('super_ace'))
+    const cappedPayout = applySlotProfitCap(amount, rawResult.payout, curUser?.balance)
+    const result = { ...rawResult, payout: cappedPayout, won: cappedPayout > 0 }
 
     setSpinning(true)
     setWinAmount(0)
@@ -708,7 +713,9 @@ function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
     if (!placed) { setAutoRunning(false); return }
     const { amount, outcome } = placed
     const targetIdx = makeFruitBoardTarget(outcome.won, bets)
-    const scored = evaluateFruitBoardSpin(targetIdx, bets, E('fruit_mania'))
+    const rawScored = evaluateFruitBoardSpin(targetIdx, bets, E('fruit_mania'))
+    const cappedPayout = applySlotProfitCap(amount, rawScored.payout, curUser?.balance)
+    const scored = { ...rawScored, payout: cappedPayout, won: cappedPayout > 0 }
 
     setSpinning(true)
     setLastWin(0)
@@ -872,7 +879,9 @@ function Strike777Game({ meta, sound, onOpenInfo, onWinBanner }) {
     if (!placed) { setAutoLeft(0); return }
     const { amount, outcome } = placed
     const finalGrid = makeStrike777Spin(outcome.won)
-    const scored = evaluateStrike777(finalGrid, amount, E('strike_777'))
+    const rawScored = evaluateStrike777(finalGrid, amount, E('strike_777'))
+    const cappedPayout = applySlotProfitCap(amount, rawScored.payout, curUser?.balance)
+    const scored = { ...rawScored, payout: cappedPayout, won: cappedPayout > 0 }
 
     const ids = S777_SYMBOLS.map(s => s.id)
     // Pre-build a smooth 12-symbol vertical strip per column ending cleanly on finalGrid
@@ -1006,7 +1015,8 @@ function MoneyComingGame({ meta, sound, onOpenInfo, onWinBanner }) {
     const ids = MC_SYMBOLS.map(s => s.id)
     return Array.from({ length: 5 }, () => Array.from({ length: 12 }, () => randItem(ids)))
   })
-  const [activeBoost, setActiveBoost] = useState(1)
+  const [vaultPips, setVaultPips] = useState(0)
+  const [vaultBurst, setVaultBurst] = useState(false)
   const [spinning, setSpinning] = useState(false)
   const [turbo, setTurbo] = useState(false)
   const [autoLeft, setAutoLeft] = useState(0)
@@ -1027,7 +1037,13 @@ function MoneyComingGame({ meta, sound, onOpenInfo, onWinBanner }) {
     if (!placed) { setAutoLeft(0); return }
     const { amount, outcome } = placed
     const next = makeMoneyComingSpin(outcome.won)
-    const scored = evaluateMoneyComing(next.grid, amount, next.boostMult, E('money_coming'))
+    const rawScored = evaluateMoneyComing(next.grid, amount, next.boostMult, E('money_coming'))
+    // 3-pip Golden Vault Meter: star hits charge the vault; at 3 pips trigger bonus burst
+    const starHits = next.grid.flat().filter(id => id === 'coin').length
+    const willBurst = starHits > 0 && vaultPips + 1 >= 3
+    const bonusAdd = willBurst ? amount * 3 : 0
+    const cappedPayout = applySlotProfitCap(amount, rawScored.payout + bonusAdd, curUser?.balance)
+    const scored = { ...rawScored, payout: cappedPayout, won: cappedPayout > 0, willBurst, starHits }
 
     const ids = MC_SYMBOLS.map(s => s.id)
     setDrumStrips(Array.from({ length: 5 }, () =>
@@ -1037,7 +1053,7 @@ function MoneyComingGame({ meta, sound, onOpenInfo, onWinBanner }) {
     setSpinning(true)
     setWinAmount(0)
     setWinCells(new Set())
-    setActiveBoost(1)
+    setVaultBurst(false)
     setLandedCols([false, false, false, false, false])
     setRollingCols([true, true, true, true, true])
     playSlotSfx('spin', sound)
@@ -1054,17 +1070,22 @@ function MoneyComingGame({ meta, sound, onOpenInfo, onWinBanner }) {
         playSlotSfx('stop', sound)
         if (c === 4) {
           setSpinning(false)
-          setActiveBoost(next.boostMult)
+          if (scored.willBurst) {
+            setVaultPips(0)
+            setVaultBurst(true)
+          } else if (scored.starHits > 0) {
+            setVaultPips(p => Math.min(2, p + 1))
+          }
           if (scored.won) {
             setWinCells(new Set(scored.lines.flatMap(l => l.cells)))
             setWinAmount(scored.payout)
-            playSlotSfx(scored.payout >= amount * 10 ? 'bigwin' : 'win', sound)
-            if (scored.payout >= amount * 5) onWinBanner(scored.payout, amount)
+            playSlotSfx(scored.payout >= amount * 10 || scored.willBurst ? 'bigwin' : 'win', sound)
+            if (scored.payout >= amount * 5 || scored.willBurst) onWinBanner(scored.payout, amount)
             notify({
               type: 'win',
               title: meta.title,
               message: `Win ₹${f(scored.payout)}`,
-              details: `${scored.lines.length} line(s) · Boost ×${next.boostMult}`
+              details: scored.willBurst ? 'Golden Vault Bonus!' : `${scored.lines.length} line(s) · 20 lines`
             })
           }
           setAutoLeft(prev => (prev > 0 ? prev - 1 : 0))
@@ -1108,13 +1129,15 @@ function MoneyComingGame({ meta, sound, onOpenInfo, onWinBanner }) {
         </div>
       </div>
 
-      {/* Cash Boost Multiplier Bar */}
-      <div className="mc-boost-bar">
-        <span className="mc-boost-label">CASH BOOST</span>
-        {MC_BOOST_MULTS.map(m => (
-          <span key={m} className={`mc-boost-chip${activeBoost === m ? ' is-active' : ''}`}>×{m}</span>
-        ))}
-        <span className="mc-lines-pill">20 LINES</span>
+      {/* Golden Vault Star Collector Meter (collect 3 Stars for Vault Bonus) */}
+      <div className={`mc-vault-meter${vaultBurst ? ' is-burst' : ''}`}>
+        <span className="mc-boost-label">★ VAULT METER</span>
+        <div className="mc-vault-pips" aria-label={`Vault meter ${vaultPips} of 3`}>
+          {[0, 1, 2].map(idx => (
+            <span key={idx} className={`mc-vault-pip${idx < vaultPips || vaultBurst ? ' is-lit' : ''}`}>★</span>
+          ))}
+        </div>
+        <span className="mc-lines-pill">{vaultBurst ? 'BURST!' : '20 LINES'}</span>
       </div>
 
       {/* 5 Independent Vertical Drum Reels */}

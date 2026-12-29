@@ -2809,3 +2809,39 @@ button,a,input,select,textarea{
 .slot-dock-bet b{
   font-weight:600 !important;
 }
+
+/* Money Coming Golden Vault Star Collector Meter */
+.mc-vault-meter{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:2px 8px 4px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:linear-gradient(90deg,rgba(26,10,12,.88),rgba(46,24,8,.88));
+  border:1.5px solid rgba(255,208,77,.5);
+}
+.mc-vault-meter.is-burst{
+  border-color:#fff3a0;
+  box-shadow:0 0 18px rgba(245,183,39,.75);
+}
+.mc-vault-pips{display:flex;align-items:center;gap:8px}
+.mc-vault-pip{
+  display:grid;
+  place-items:center;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:#1f1612;
+  border:1.5px solid rgba(255,208,77,.3);
+  color:#57534e;
+  font-size:13px;
+  transition:all .22s ease;
+}
+.mc-vault-pip.is-lit{
+  background:linear-gradient(180deg,#fff3a8,#f5b727);
+  border-color:#fff;
+  color:#261200;
+  box-shadow:0 0 12px rgba(245,183,39,.85);
+}

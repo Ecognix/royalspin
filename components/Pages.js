@@ -213,7 +213,7 @@ export function Wallet({ u, me, initialTab = 'd' }) {
           <button className="wallet-submit" onClick={dsub}>Submit deposit request</button>
           <div className="wallet-instructions">
             <b>Deposit instructions</b>
-            Scan the QR code with a UPI app, then submit the 12-digit UTR. Your request will appear in history while the team verifies it. Approved deposits receive the configured 50% wallet bonus; a 2× deposit wager is required before withdrawal.
+            Scan the QR code with a UPI app, then submit the 12-digit UTR. Your request will appear in history while the team verifies it. A 2× deposit wager is required before withdrawal.
           </div>
         </div>
       ) : (
