@@ -3963,3 +3963,181 @@ b.negative{
   font-weight:600 !important;
   color:#ffe07a !important;
 }
+
+/* =========================================================================
+   DEPOSIT BARE BIG UPI LOGO, PORTAL QR PAGE, BRIGHT GOLD & CENTERED WARN
+   ========================================================================= */
+
+/* 1. Bare, bigger UPI logo on Deposit page (zero box/border/background) */
+.wallet-upi-bare{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:auto !important;
+  height:auto !important;
+  padding:0 !important;
+  margin:0 !important;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  flex-shrink:0 !important;
+}
+
+/* 2. Fullscreen Portal QR Page — responsive, smooth scroll, zero white box glitches */
+.wallet-pay-fullscreen{
+  position:fixed !important;
+  inset:0 !important;
+  width:100vw !important;
+  height:100dvh !important;
+  max-height:100dvh !important;
+  z-index:900 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  background:#0d0d11 !important;
+  color:#f9fafb !important;
+  overflow:hidden !important;
+  overscroll-behavior:contain;
+}
+.wallet-pay-scroll{
+  flex:1 1 0% !important;
+  min-height:0 !important;
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+  -webkit-overflow-scrolling:touch !important;
+  width:min(100%,520px) !important;
+  margin:0 auto !important;
+  padding:14px 14px calc(32px + env(safe-area-inset-bottom,0px)) !important;
+  display:flex !important;
+  flex-direction:column !important;
+  gap:12px !important;
+}
+.wallet-pay-qr-only{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  gap:12px !important;
+  padding:18px 16px !important;
+  border-radius:16px !important;
+  background:#17171e !important;
+  border:1.5px solid rgba(245,183,39,.34) !important;
+  margin:0 !important;
+}
+.wallet-pay-upi-head{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:10px !important;
+  background:transparent !important;
+  padding:0 !important;
+  margin:0 !important;
+  color:#f3f4f6 !important;
+  font-size:13px !important;
+}
+.wallet-qr-white-frame{
+  background:#ffffff !important;
+  padding:12px !important;
+  border-radius:14px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+
+/* 3. Clean instructions with bright gold words & natural bullet wrapping */
+.wallet-pay-instructions{
+  margin:0 !important;
+  padding:14px 14px !important;
+  border-radius:14px !important;
+  background:#17171e !important;
+  border:1px solid rgba(245,183,39,.28) !important;
+  color:#f3f4f6 !important;
+  font-size:12.5px !important;
+  line-height:1.5 !important;
+}
+.wallet-gold-heading{
+  display:block !important;
+  color:#ffd04d !important;
+  font-size:13.5px !important;
+  font-weight:600 !important;
+  margin-bottom:6px !important;
+}
+.wallet-gold-inline{
+  color:#ffd04d !important;
+  font-weight:600 !important;
+}
+.wallet-pay-list{
+  margin:0 !important;
+  padding-left:18px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  gap:6px !important;
+  font-size:12.5px !important;
+  line-height:1.45 !important;
+  color:#f3f4f6 !important;
+}
+.wallet-pay-list li{
+  word-break:normal !important;
+  overflow-wrap:break-word !important;
+}
+.wallet-pay-list li b,.wallet-pay-list li strong{
+  color:#ffd04d !important;
+  font-weight:600 !important;
+}
+
+/* 4. Fixed viewport-centered non-scrollable Back warning modal */
+.wallet-warn-fixed-overlay{
+  position:fixed !important;
+  inset:0 !important;
+  width:100vw !important;
+  height:100dvh !important;
+  z-index:960 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:16px !important;
+  background:rgba(0,0,0,.78) !important;
+  backdrop-filter:blur(4px) !important;
+  overflow:hidden !important;
+  touch-action:none !important;
+}
+.wallet-pay-utr-box input{
+  width:100%;
+  background:#0d0d11 !important;
+  color:#ffffff !important;
+  border:1px solid rgba(245,183,39,.34) !important;
+  border-radius:10px;
+  padding:11px 12px;
+  font-size:16px;
+}
+.wallet-pay-fullscreen .wallet-submit{
+  width:100%;
+  min-height:48px;
+  margin-top:4px;
+  border-radius:12px;
+  background:linear-gradient(180deg,#ffe07a,#f5b727) !important;
+  color:#141008 !important;
+  font-weight:600 !important;
+  box-shadow:0 2px 6px rgba(0,0,0,.28) !important;
+}
+
+/* Bigger bold REWARDS word + Agency word LEFT / bold & Logo RIGHT */
+.rewards-brand-sub{
+  font-size:16px !important;
+  font-weight:800 !important;
+  letter-spacing:2px !important;
+  color:#ffe07a !important;
+}
+.agency-eyebrow.agency-logo-split{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  width:100% !important;
+}
+.agency-eyebrow.agency-logo-split .sm-logo{
+  transform-origin:right center !important;
+}
+.agency-white-word{
+  font-size:19px !important;
+  font-weight:800 !important;
+  letter-spacing:2px !important;
+  color:#ffffff !important;
+}

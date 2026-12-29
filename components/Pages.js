@@ -1,5 +1,6 @@
 'use client'
 import { useState, useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { QRCodeSVG } from 'qrcode.react'
 import { 
   db, toast, f, createRequest, refreshUser, changePassword,
@@ -79,19 +80,30 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
     return () => clearInterval(iv)
   }, [depositStep])
 
+  useEffect(() => {
+    if (depositStep !== 'pay' || typeof document === 'undefined') return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = prevOverflow }
+  }, [depositStep])
+
   const formatTimer = (sec) => {
     const m = Math.floor(sec / 60)
     const s = sec % 60
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
   }
 
-  const UpiBrandLogo = () => (
-    <svg viewBox="0 0 88 28" width="54" height="18" aria-label="UPI" style={{ display: 'block' }}>
-      <text x="2" y="21" fontFamily="'Arial Black',system-ui,sans-serif" fontSize="22" fontWeight="900" fontStyle="italic" fill="#ffffff" letterSpacing="1">UPI</text>
-      <polygon points="56,3 70,14 56,25 62,14" fill="#ff7a00" />
-      <polygon points="68,3 82,14 68,25 74,14" fill="#138808" />
-    </svg>
-  )
+  const UpiBrandLogo = ({ size = 'md' }) => {
+    const w = size === 'lg' ? 76 : size === 'sm' ? 54 : 66
+    const h = size === 'lg' ? 24 : size === 'sm' ? 18 : 22
+    return (
+      <svg viewBox="0 0 88 28" width={w} height={h} aria-label="UPI" style={{ display: 'block', flexShrink: 0 }}>
+        <text x="2" y="22" fontFamily="'Arial Black',system-ui,sans-serif" fontSize="23" fontWeight="900" fontStyle="italic" fill="#ffffff" letterSpacing="1">UPI</text>
+        <polygon points="56,3 70,14 56,25 62,14" fill="#ff7a00" />
+        <polygon points="68,3 82,14 68,25 74,14" fill="#138808" />
+      </svg>
+    )
+  }
 
   const parseUpiPool = (raw) => String(raw || '')
     .split(/[\n,]+/)
@@ -241,7 +253,7 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
             <p>Choose an available payment method and enter your deposit amount.</p>
             <div className="wallet-channel-grid">
               <div className="wallet-channel selected">
-                <span className="wallet-channel-icon wallet-upi-logo-chip"><UpiBrandLogo /></span>
+                <span className="wallet-upi-bare"><UpiBrandLogo size="lg" /></span>
                 <span><b>UPI QR</b><small>Available now</small></span>
               </div>
               <button type="button" className="wallet-channel" onClick={() => toast('Other payment methods coming soon')}>
@@ -264,6 +276,7 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
             </div>
           </div>
         ) : (
+          typeof document !== 'undefined' ? createPortal(
           <div className="wallet-pay-fullscreen" role="dialog" aria-modal="true" aria-label="Complete UPI deposit payment">
             <header className="wallet-pay-topbar">
               <button type="button" className="wallet-pay-back" onClick={() => setShowBackWarn(true)}>← Back</button>
@@ -271,7 +284,7 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
               <button type="button" className="wallet-pay-help" onClick={() => { setDepositStep('form'); onSupport?.() }}>Support</button>
             </header>
 
-            <div className="wallet-pay-scroll">
+            <div className="wallet-pay-scroll" style={{ overflowY: showBackWarn ? 'hidden' : 'auto' }}>
               <div className="wallet-pay-amount-card">
                 <small>Amount to pay</small>
                 <strong>₹{f(Number(dq) || 0)}</strong>
@@ -282,9 +295,9 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
                 <b>{formatTimer(secondsLeft)}</b>
               </div>
 
-              <div className="wallet-qr-box wallet-pay-qr-only">
-                <div className="wallet-pay-upi-head"><UpiBrandLogo /><span>Scan with any UPI app</span></div>
-                <div className="wallet-qr-white-frame"><QRCodeSVG value={link} size={212} /></div>
+              <div className="wallet-pay-qr-only">
+                <div className="wallet-pay-upi-head"><UpiBrandLogo size="md" /><span>Scan with any UPI app</span></div>
+                <div className="wallet-qr-white-frame"><QRCodeSVG value={link} size={204} /></div>
                 {secondsLeft === 0 && (
                   <button type="button" className="wallet-timer-refresh" onClick={() => { setActiveUpiId(pickRandomUpi(upiPoolRaw)); setSecondsLeft(300) }}>
                     QR Expired — Refresh QR
@@ -306,13 +319,13 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
                 </button>
               </div>
 
-              <div className="wallet-instructions">
-                <b>Payment Instructions</b>
+              <div className="wallet-instructions wallet-pay-instructions">
+                <b className="wallet-gold-heading">Payment Instructions</b>
                 <ul className="wallet-pay-list">
-                  <li>Open PhonePe, GPay, Paytm, or any UPI app and scan the QR code above.</li>
-                  <li>Pay the exact amount shown (<b>₹{f(Number(dq) || 0)}</b>).</li>
-                  <li>Copy the <b>12-digit UTR / Transaction ID</b> from your receipt and submit it above.</li>
-                  <li>Your deposit is verified and added shortly after submission.</li>
+                  <li>Scan QR with PhonePe, GPay, Paytm, or any UPI app.</li>
+                  <li>Pay the exact amount: <strong className="wallet-gold-inline">₹{f(Number(dq) || 0)}</strong>.</li>
+                  <li>Enter the <strong className="wallet-gold-inline">12-digit UTR</strong> from your receipt above.</li>
+                  <li>Deposits are verified and credited shortly.</li>
                 </ul>
               </div>
 
@@ -338,7 +351,7 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
             </div>
 
             {showBackWarn && (
-              <div className="slot-modal-overlay" onClick={() => setShowBackWarn(false)}>
+              <div className="wallet-warn-fixed-overlay" onClick={() => setShowBackWarn(false)}>
                 <div className="slot-modal wallet-warn-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Confirm leaving payment">
                   <div className="slot-modal-head">
                     <h3>Wait — Did you pay?</h3>
@@ -346,7 +359,7 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
                   </div>
                   <div className="slot-modal-body">
                     <p style={{ marginTop: 0, color: '#f3f4f6' }}>
-                      You have not submitted your <b>12-digit UTR</b> yet. If you already completed the UPI payment, please stay and enter the UTR so your deposit is not delayed.
+                      You have not submitted your <b className="wallet-gold-inline">12-digit UTR</b> yet. If you already completed the UPI payment, please stay and enter the UTR so your deposit is not delayed.
                     </p>
                     <div className="wallet-warn-actions">
                       <button type="button" className="p" onClick={() => setShowBackWarn(false)}>Stay &amp; Enter UTR</button>
@@ -356,7 +369,9 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
                 </div>
               </div>
             )}
-          </div>
+          </div>,
+          document.body
+          ) : null
         )
       ) : (
         <div className="wallet-section">
@@ -1161,8 +1176,8 @@ export function PromotionHub({ u, onNavigate, onSupport }) {
     <div className="promotion-page agency-page">
       <div className="agency-hero">
         <div className="agency-eyebrow agency-logo-split">
-          <SpinMasterLogo size="sm" />
           <span className="agency-white-word">AGENCY</span>
+          <SpinMasterLogo size="sm" />
         </div>
         <p>Invite players and track your referral activity.</p>
         <div className="agency-yesterday">
