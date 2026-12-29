@@ -1741,3 +1741,99 @@ html,body{
   min-height:44px !important;
   padding:0 16px !important;
 }
+
+/* =========================================================================
+   HIGH-CONTRAST READABLE TEXT ON DARK BG + NO-ZOOM + BIGGER GOLDEN HOME
+   ========================================================================= */
+
+/* 1. Fix all dim grey text on dark/black backgrounds */
+.player-shell:not(.admin-shell){
+  --mut:#d4d4dc;
+}
+.player-shell:not(.admin-shell) .card .small,
+.player-shell:not(.admin-shell) .small,
+.player-shell:not(.admin-shell) label,
+.player-shell:not(.admin-shell) .page-title p,
+.player-shell:not(.admin-shell) .account-list-row small,
+.player-shell:not(.admin-shell) .account-history-grid button small,
+.player-shell:not(.admin-shell) .account-user small,
+.player-shell:not(.admin-shell) .account-balance span,
+.player-shell:not(.admin-shell) .account-chevron,
+.player-shell:not(.admin-shell) .wallet-section p,
+.player-shell:not(.admin-shell) .wallet-field-label,
+.player-shell:not(.admin-shell) .wallet-channel small,
+.player-shell:not(.admin-shell) .wallet-instructions,
+.player-shell:not(.admin-shell) .activity-tabs button:not(.selected),
+.player-shell:not(.admin-shell) .history-record-details>div,
+.player-shell:not(.admin-shell) .history-record-details span,
+.player-shell:not(.admin-shell) .notification-card p,
+.player-shell:not(.admin-shell) .notification-card small,
+.player-shell:not(.admin-shell) .support-header-copy small,
+.player-shell:not(.admin-shell) .statistics-game small,
+.player-shell:not(.admin-shell) .statistics-total span,
+.player-shell:not(.admin-shell) .agency-stat span,
+.player-shell:not(.admin-shell) .agency-invite small,
+.player-shell:not(.admin-shell) .lottery-section-heading p,
+.player-shell:not(.admin-shell) .slot-disclaimer,
+.auth-intro p,
+.auth-label,
+.auth-footnote,
+.auth-label span{
+  color:#d8d8e2 !important;
+}
+.player-shell:not(.admin-shell) input::placeholder,
+.player-shell:not(.admin-shell) textarea::placeholder,
+.auth-screen input::placeholder{
+  color:#b4b4c2 !important;
+  opacity:1;
+}
+.player-shell:not(.admin-shell) .account-service button{
+  color:#e5e7eb !important;
+}
+.player-shell:not(.admin-shell) .player-nav.sm-floating-nav button:not(.active):not(.nav-center-home){
+  color:#d4d4dc !important;
+}
+.player-shell:not(.admin-shell) table th{
+  color:#e5e7eb !important;
+}
+.player-shell:not(.admin-shell) table td{
+  color:#f3f4f6 !important;
+}
+
+/* 2. Strict anti-zoom on mobile & desktop */
+html,body,.player-shell{
+  touch-action:pan-y !important;
+  -webkit-text-size-adjust:100% !important;
+  text-size-adjust:100% !important;
+  overscroll-behavior:none;
+}
+button,a,input,select,textarea{
+  touch-action:manipulation;
+}
+
+/* 3. Bigger Golden Center Home Box (no "Home" text, taller & wider than sides) */
+.player-nav.sm-floating-nav button.nav-center-home{
+  gap:0 !important;
+  padding:4px 2px !important;
+  justify-content:center !important;
+  align-items:center !important;
+}
+.player-nav.sm-floating-nav button.nav-center-home>span{
+  width:60px !important;
+  height:56px !important;
+  border-radius:14px !important;
+  background:linear-gradient(180deg,#ffe68a 0%,#f5b727 65%,#d98e00 100%) !important;
+  color:#0a0a0d !important;
+  border:1.5px solid rgba(255,248,200,.65) !important;
+  box-shadow:0 4px 16px rgba(245,183,39,.42) !important;
+}
+.player-nav.sm-floating-nav button.nav-center-home.active>span{
+  background:linear-gradient(180deg,#fff3a8 0%,#f5b727 70%,#c47a00 100%) !important;
+  color:#0a0a0d !important;
+  box-shadow:0 4px 20px rgba(245,183,39,.55) !important;
+}
+.player-nav.sm-floating-nav button.nav-center-home>span>svg{
+  width:30px !important;
+  height:30px !important;
+  stroke-width:2.2 !important;
+}

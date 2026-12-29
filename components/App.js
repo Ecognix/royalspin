@@ -698,7 +698,36 @@ export default function App() {
   const [ok, setOk] = useState(false)
   const [bootDone, setBootDone] = useState(false)
 
-  useEffect(() => setOk(true), [])
+  useEffect(() => {
+    setOk(true)
+    const blockGesture = (e) => e.preventDefault()
+    const blockPinchTouch = (e) => {
+      if (e.touches && e.touches.length > 1) e.preventDefault()
+    }
+    const blockCtrlWheel = (e) => {
+      if (e.ctrlKey || e.metaKey) e.preventDefault()
+    }
+    let lastTouchEnd = 0
+    const blockDoubleTap = (e) => {
+      const now = Date.now()
+      if (now - lastTouchEnd <= 280 && !['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName)) {
+        e.preventDefault()
+      }
+      lastTouchEnd = now
+    }
+    document.addEventListener('gesturestart', blockGesture, { passive: false })
+    document.addEventListener('gesturechange', blockGesture, { passive: false })
+    document.addEventListener('touchmove', blockPinchTouch, { passive: false })
+    document.addEventListener('touchend', blockDoubleTap, { passive: false })
+    document.addEventListener('wheel', blockCtrlWheel, { passive: false })
+    return () => {
+      document.removeEventListener('gesturestart', blockGesture)
+      document.removeEventListener('gesturechange', blockGesture)
+      document.removeEventListener('touchmove', blockPinchTouch)
+      document.removeEventListener('touchend', blockDoubleTap)
+      document.removeEventListener('wheel', blockCtrlWheel)
+    }
+  }, [])
 
   if (!ok || !bootDone) {
     return <><SiteSplashLoader onDone={() => setBootDone(true)} /><Notifications /></>
@@ -1207,10 +1236,12 @@ function Main() {
             return (
               <button
                 key={destination}
+                aria-label={label}
                 className={`${active ? 'active' : ''}${destination === 'home' ? ' nav-center-home' : ''}`}
                 onClick={() => destination === 'wallet' ? openWallet('d') : go(destination)}
               >
-                <span><HubIcon name={icon} /></span><small>{label}</small>
+                <span><HubIcon name={icon} /></span>
+                {destination !== 'home' && <small>{label}</small>}
               </button>
             )
           })}
