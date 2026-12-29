@@ -1046,6 +1046,8 @@ function Main() {
         onWallet={() => openWallet('d')}
       >
         <div className="arcade-stage-card">
+          {game === 'color' && <ColorPeriodTabs value={colorPeriodKey} onChange={setColorPeriodKey} />}
+          {game !== 'color' && (
           <div className="arcade-bet-panel">
             <div className="arcade-bet-head">
               <label>Bet amount</label>
@@ -1063,10 +1065,11 @@ function Main() {
               <button type="button" onClick={() => setAmt(Math.min(100000, Math.floor(u?.balance || 10)))}>Max</button>
             </div>
           </div>
+          )}
           <div className="arcade-game-mount">
             <Game key={game} amt={amt} periodKey={colorPeriodKey} />
           </div>
-          <GameHistory game={game} />
+          {game !== 'color' && <GameHistory game={game} />}
         </div>
       </ArcadeGameShell>
     )

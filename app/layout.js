@@ -17,7 +17,8 @@ const PRELOAD_LOGOS = [
   '/games/logos/mines-logo.svg',
   '/games/logos/limbo-logo.svg',
   '/games/logos/keno-logo.svg',
-  '/games/logos/flip-logo.svg'
+  '/games/logos/flip-logo.svg',
+  '/games/logos/color-logo.svg'
 ]
 
 export default function RootLayout({ children }) {

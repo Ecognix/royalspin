@@ -130,7 +130,8 @@ export const GAME_LOGO_SRC = {
   mines: '/games/logos/mines-logo.svg',
   limbo: '/games/logos/limbo-logo.svg',
   keno: '/games/logos/keno-logo.svg',
-  flip: '/games/logos/flip-logo.svg'
+  flip: '/games/logos/flip-logo.svg',
+  color: '/games/logos/color-logo.svg'
 }
 
 export function GameWordmark({ gameKey, fallbackLabel, height = 22 }) {

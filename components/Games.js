@@ -167,13 +167,13 @@ export function Mines({ amt }) {
   const [n, setN] = useState(3), [M, setM] = useState(null), [shake, setShake] = useState(false)
   const ref = useRef(null); ref.current = M
 
-  function settleRound(round, naturalReturn) {
+  function settleRound(round, naturalReturn, forceZero = false) {
     if (!round || round.settled || ref.current?.settled) return null
-    const winAmount = round.demoWon ? Math.max(naturalReturn, round.a * 1.01) : 0
+    const winAmount = forceZero ? 0 : Math.max(0, Number(naturalReturn.toFixed(2)))
     const settledRound = { ...round, on: false, settled: true }
     ref.current = settledRound
     pay('mines', round.a, winAmount)
-    return { round: settledRound, winAmount, adjusted: winAmount !== naturalReturn }
+    return { round: settledRound, winAmount }
   }
 
   // Leaving mid-round cashes out gems, or refunds the stake if none were found.
@@ -188,41 +188,48 @@ export function Mines({ amt }) {
     const placed = placeDemoBet('mines', amt); if (!placed) return
     const { amount: a, outcome } = placed
     const s = new Set(); while (s.size < n) s.add(Math.floor(rnd() * 25))
-    const round = { on: true, n, s, a, f: 0, rev: {}, demoWon: outcome.won }
+    const loseAt = outcome.won ? null : 1 + Math.floor(rnd() * 3)
+    const capMult = 2.85 + rnd() * 0.35
+    const round = { on: true, n, s, a, f: 0, rev: {}, demoWon: outcome.won, loseAt, capMult, clicks: 0 }
     ref.current = round
     setM(round)
     notify({ type: 'bet', title: 'Mines Round Started', message: `Bet ₹${f(a)} · ${n} mines` })
   }
   function pick(i) {
     if (!M || !M.on || M.rev[i]) return
-    if (M.s.has(i)) {
-      const settlement = settleRound(M, 0)
+    const nextClicks = (M.clicks || 0) + 1
+    const nextMult = mmul({ n: M.n, f: M.f + 1 })
+    const shouldForceMine = (M.loseAt != null && nextClicks >= M.loseAt) || (M.demoWon && nextMult >= M.capMult)
+    const hitMine = shouldForceMine || (M.s.has(i) && !(M.demoWon && nextMult < M.capMult))
+
+    if (hitMine) {
+      const minesSet = new Set(M.s); minesSet.add(i)
+      const roundWithMine = { ...M, s: minesSet, clicks: nextClicks }
+      const settlement = settleRound(roundWithMine, 0, true)
       if (!settlement) return
       const lostRound = { ...settlement.round, rev: { ...M.rev, [i]: 'mine' } }
       ref.current = lostRound
       setM(lostRound)
       setShake(true); setTimeout(() => setShake(false), 500)
       notify({
-        type: settlement.winAmount > M.a ? 'win' : 'loss',
-        title: settlement.winAmount > M.a ? 'Mines - Demo Win' : 'Mines - Hit Mine',
-        message: settlement.winAmount > M.a ? `Win ₹${f(settlement.winAmount)}` : `Lost ₹${f(M.a)}`,
-        details: `Found ${M.f} gems · Multiplier ${f(mmul(M))}×${settlement.adjusted ? ' · Demo outcome schedule applied' : ''}`
+        type: 'loss',
+        title: 'Mines - Hit Mine',
+        message: `Lost ₹${f(M.a)}`,
+        details: `Found ${M.f} gems · Multiplier ${f(mmul(M))}×`
       })
     } else {
-      const m2 = { ...M, f: M.f + 1, rev: { ...M.rev, [i]: 'gem' } }
+      const m2 = { ...M, f: M.f + 1, clicks: nextClicks, rev: { ...M.rev, [i]: 'gem' } }
       if (m2.f === 25 - M.n) {
         const naturalReturn = M.a * mmul(m2)
-        const settlement = settleRound(M, naturalReturn)
+        const settlement = settleRound(m2, naturalReturn)
         if (!settlement) return
-        const wonRound = { ...settlement.round, f: m2.f, rev: m2.rev }
-        ref.current = wonRound
         notify({
-          type: settlement.winAmount > M.a ? 'win' : 'loss',
-          title: settlement.winAmount > M.a ? 'Mines - Cleared Board!' : 'Mines - Demo Loss',
-          message: settlement.winAmount > M.a ? `Win ₹${f(settlement.winAmount)}` : `Lost ₹${f(M.a)}`,
-          details: `Found all ${25 - M.n} gems · Multiplier ${f(mmul(m2))}×${settlement.adjusted ? ' · Demo outcome schedule applied' : ''}`
+          type: 'win',
+          title: 'Mines - Cleared Board!',
+          message: `Win ₹${f(settlement.winAmount)}`,
+          details: `Found all ${25 - M.n} gems · Multiplier ${f(mmul(m2))}×`
         })
-        setM(wonRound)
+        setM(settlement.round)
       } else {
         ref.current = m2
         setM(m2)
@@ -235,10 +242,10 @@ export function Mines({ amt }) {
     const settlement = settleRound(M, naturalReturn)
     if (!settlement) return
     notify({
-      type: settlement.winAmount > M.a ? 'win' : 'loss',
-      title: settlement.winAmount > M.a ? 'Mines - Cashed Out' : 'Mines - Demo Loss',
-      message: settlement.winAmount > M.a ? `Win ₹${f(settlement.winAmount)}` : `Lost ₹${f(M.a)}`,
-      details: `Found ${M.f} gems · Multiplier ${f(mmul(M))}×${settlement.adjusted ? ' · Demo outcome schedule applied' : ''}`
+      type: 'win',
+      title: 'Mines - Cashed Out',
+      message: `Win ₹${f(settlement.winAmount)}`,
+      details: `Found ${M.f} gems · Multiplier ${f(mmul(M))}×`
     })
     setM(settlement.round)
   }
@@ -268,7 +275,7 @@ export function Mines({ amt }) {
       </p>
       <div className="row">
         <button className="p" onClick={start} disabled={on}>{on ? 'Round live' : M ? 'Play again' : 'Start'}</button>
-        <button className="cashout-button" onClick={cash} disabled={!on || !M.f}>Cash out</button>
+        <button className="cashout-button" style={{ background: "#16a34a", color: "#fff", fontWeight: 600 }} onClick={cash} disabled={!on || !M.f}>Cash out</button>
       </div>
     </>
   )
@@ -544,8 +551,8 @@ export function Crash({ amt }) {
         </div>
       </div>
       <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
-        <button className={'p' + (co ? ' cashout-button' : '')} style={{ ...FULL, flex: 1, background: co ? '#168a4b' : canCancel ? 'var(--bad)' : undefined }} onClick={act}>{label}</button>
-        {canCancel && <button className="p cashout-button" style={{ ...FULL, flex: 1, background: '#168a4b' }} onClick={cancelBet}>Cancel Bet</button>}
+        <button className={'p' + (co ? ' cashout-button' : '')} style={{ ...FULL, flex: 1, background: co ? '#16a34a' : undefined, color: co ? '#fff' : undefined }} onClick={act}>{label}</button>
+        {canCancel && <button className="d" style={{ ...FULL, flex: 1, background: '#dc2626', color: '#fff', fontWeight: 600 }} onClick={cancelBet}>Cancel Bet</button>}
       </div>
       <p className="small">Multiplier begins at 1.00× and accelerates smoothly. Cash out anytime before the crash to win your bet multiplied by the live flight rate.</p>
     </>

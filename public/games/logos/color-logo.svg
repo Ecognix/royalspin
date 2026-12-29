@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 100">
+  <defs>
+    <linearGradient id="wgG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="50%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+  <text x="190" y="72" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="68" font-weight="900" letter-spacing="3" fill="url(#wgG)" stroke="#ffffff" stroke-width="5" paint-order="stroke">WIN GO</text>
+</svg>

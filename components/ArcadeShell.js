@@ -75,6 +75,18 @@ const ARCADE_META = {
       'Tap Flip to watch the coin spin in mid-air.',
       'Match the winning side to receive an instant ~2× payout.'
     ]
+  },
+  color: {
+    title: 'WIN GO',
+    maxWin: '8.8×',
+    subtitle: '30s · 1m · 3m Color & Number Draw',
+    theme: 'mines',
+    rules: [
+      'Select a round timer: 30 sec, 1 min, or 3 min.',
+      'Bet on Color (Green/Red 1.96×, Violet 4.4×), Size (Big/Small 1.96×), or Exact Number (8.8×).',
+      'Betting locks during the final 5 seconds of each period.',
+      'Results settle automatically when the timer reaches 00:00.'
+    ]
   }
 }
 
