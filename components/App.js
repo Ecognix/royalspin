@@ -991,6 +991,9 @@ function Main() {
       sessionStorage.setItem('rs-view', v)
       if (g) sessionStorage.setItem('rs-game', g)
       else if (v !== 'game') sessionStorage.removeItem('rs-game')
+      window.scrollTo(0, 0)
+      document.documentElement.scrollTop = 0
+      document.body.scrollTop = 0
     }
   }
 

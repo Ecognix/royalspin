@@ -1152,9 +1152,11 @@ export function Support({ u, onBack }) {
     if (typeof window === 'undefined' || !window.visualViewport) return
     const vv = window.visualViewport
     const update = () => {
+      const h = Math.max(260, Math.round(vv.height))
       setViewportStyle({
-        height: `${Math.round(vv.height)}px`,
-        top: `${Math.round(vv.offsetTop)}px`
+        height: `${h}px`,
+        top: '0px',
+        bottom: 'auto'
       })
     }
     update()
@@ -1388,6 +1390,7 @@ export function Support({ u, onBack }) {
           <textarea
             value={draft}
             onChange={event => setDraft(event.target.value)}
+            onFocus={() => setTimeout(() => messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' }), 180)}
             onKeyDown={event => {
               if (event.key === 'Enter' && !event.shiftKey) {
                 event.preventDefault()
@@ -1401,7 +1404,12 @@ export function Support({ u, onBack }) {
             aria-label="Type a support message"
           />
           <button type="submit" className="support-send" disabled={!u?.id || creating || sending || loadingMessages || !draft.trim()} aria-label="Send message">
-            {sending ? '…' : '➤'}
+            {sending ? '…' : (
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M22 2L11 13" />
+                <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+              </svg>
+            )}
           </button>
         </form>
       </section>
@@ -1429,13 +1437,30 @@ export function Vault({ u }) {
     setA('')
   }
   return (
-    <div className="card"><b>Vault</b><div className="big">₹{f(u.vault_balance)}</div>
-      <p className="small">Safely store funds away from betting balance</p>
-      <input type="number" placeholder="Amount" value={a} onChange={(e) => setA(e.target.value)} />
-      <div className="row" style={{ marginTop: 10 }}>
-        <button className="p" onClick={() => move(true)}>Lock into Vault</button>
-        <button onClick={() => move(false)}>Withdraw from Vault</button>
-      </div></div>
+    <div className="vault-page">
+      <div className="page-title"><div><h2>Vault</h2><p>Safely store funds away from your betting balance.</p></div></div>
+      <section className="vault-hero">
+        <small>Vault balance</small>
+        <strong>₹{f(u.vault_balance)}</strong>
+        <div className="vault-wallet-row">
+          <span>Wallet available</span>
+          <b>₹{f(u.balance)}</b>
+        </div>
+      </section>
+      <section className="card vault-form-card">
+        <label className="wallet-field-label">Transfer amount (₹)</label>
+        <div className="wallet-amount-grid" style={{ marginBottom: 10 }}>
+          {[100, 500, 1000, 5000].map(v => (
+            <button type="button" key={v} className={Number(a) === v ? 'selected' : ''} onClick={() => setA(String(v))}>₹{v >= 1000 ? `${v / 1000}k` : v}</button>
+          ))}
+        </div>
+        <input type="number" placeholder="Enter amount" value={a} onChange={(e) => setA(e.target.value)} />
+        <div className="vault-actions">
+          <button type="button" className="p" onClick={() => move(true)}>Lock into Vault</button>
+          <button type="button" className="vault-withdraw-btn" onClick={() => move(false)}>Withdraw</button>
+        </div>
+      </section>
+    </div>
   )
 }
 
