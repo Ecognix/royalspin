@@ -673,7 +673,7 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
     timersRef.current.forEach(clearTimeout)
     timersRef.current = []
 
-    const stops = turbo ? [180, 260, 340, 420, 500] : [360, 520, 680, 840, 1000]
+    const stops = turbo ? [320, 460, 600, 740, 880] : [700, 1000, 1300, 1600, 1900]
     const firstGrid = result.steps[0].grid
 
     for (let c = 0; c < 5; c++) {
@@ -778,7 +778,7 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
             <div
               key={r}
               className={`sa-row-strip${isRowRolling ? ` is-rolling-row dir-${dir}` : ''}`}
-              style={{ animationDuration: `${0.32 + r * 0.04}s` }}
+              style={{ animationDuration: `${0.56 + r * 0.06}s` }}
             >
               {[0, 1, 2, 3, 4].map(c => {
                 const cell = grid[r][c]

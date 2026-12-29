@@ -3525,3 +3525,51 @@ button,a,input,select,textarea{
 .red-table-head th{
   color:#ffe07a !important;
 }
+
+/* =========================================================================
+   FIX FORTUNE GEMS SPIN HEIGHT GLITCH + SLOWER SUPER ACE ROW SCROLL
+   ========================================================================= */
+.fg-stage{
+  overflow:hidden !important;
+}
+.fg-machine{
+  flex-shrink:0 !important;
+  overflow:hidden !important;
+}
+.fg-reels-wrap{
+  align-items:stretch !important;
+  overflow:hidden !important;
+}
+.fg-main-cols{
+  min-height:0 !important;
+  overflow:hidden !important;
+}
+.fg-mult-viewport{
+  position:relative !important;
+  overflow:hidden !important;
+  min-height:0 !important;
+  height:auto !important;
+}
+.fg-mult-reel-static{
+  position:absolute !important;
+  inset:0 !important;
+  height:100% !important;
+  width:100% !important;
+}
+.fg-mult-drum-track{
+  position:absolute !important;
+  top:0 !important;
+  left:0 !important;
+  right:0 !important;
+  width:100% !important;
+  height:400% !important;
+  animation:fgMultDrumScroll .82s linear infinite !important;
+}
+.slot-dock{
+  flex-shrink:0 !important;
+  z-index:10 !important;
+}
+
+/* Super Ace slower smooth horizontal scroll */
+.sa-row-strip.is-rolling-row.dir-ltr{animation:saScrollLtr .58s linear infinite !important}
+.sa-row-strip.is-rolling-row.dir-rtl{animation:saScrollRtl .58s linear infinite !important}

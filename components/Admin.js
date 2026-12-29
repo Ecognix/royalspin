@@ -1819,27 +1819,56 @@ function Panel({ onOut }) {
             </section>
           )}
 
-          {/* TAB 5: WALLET / UPI SETTINGS */}
-          {at === 'wallet' && (
-            <>
-              <b>House UPI Settings</b>
-              <p className="small">Set the official UPI ID shown on QR codes for player deposits.</p>
-              <label>Deposit Receiving UPI ID</label>
-              <input 
-                value={c.upi || ''} 
-                onChange={(e) => updateField('upi', e.target.value)} 
-                placeholder="e.g. 8812862976@ybl" 
-              />
-              <button 
-                className="p" 
-                style={{ width: '100%', marginTop: 14, padding: 12 }} 
-                onClick={saveConfig} 
-                disabled={saving}
-              >
-                {saving ? 'Saving...' : '💾 Save UPI Configuration'}
-              </button>
-            </>
-          )}
+          {/* TAB 5: WALLET / UPI SETTINGS (Multiple Rotating UPI IDs) */}
+          {at === 'wallet' && (() => {
+            const upiList = String(c.upi || '')
+              .split(/[\n,]+/)
+              .map(v => v.trim())
+              .filter(Boolean)
+            return (
+              <>
+                <b>House UPI Settings (Rotating Pool)</b>
+                <p className="small">Add multiple UPI IDs (one per line or comma-separated). Every player deposit randomly rotates to one of these UPI IDs.</p>
+                <label>Deposit Receiving UPI IDs ({upiList.length} active)</label>
+                <textarea
+                  rows={5}
+                  value={c.upi || ''}
+                  onChange={(e) => updateField('upi', e.target.value)}
+                  placeholder={'8812862976@ybl\nmerchant2@okaxis\nmerchant3@paytm'}
+                  style={{ width: '100%', padding: 10, borderRadius: 10, background: 'var(--bg)', color: 'var(--tx)', border: '1px solid var(--ln)', fontFamily: 'ui-monospace,monospace', fontSize: 13 }}
+                />
+                {upiList.length > 0 && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+                    {upiList.map((id, idx) => (
+                      <span
+                        key={`${id}-${idx}`}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '4px 9px', borderRadius: 999, background: 'rgba(245,183,39,.14)', border: '1px solid rgba(245,183,39,.35)', color: '#ffe07a', fontSize: 12 }}
+                      >
+                        {id}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const next = upiList.filter((_, i) => i !== idx).join('\n')
+                            updateField('upi', next)
+                          }}
+                          style={{ padding: 0, width: 16, height: 16, borderRadius: '50%', background: 'rgba(255,255,255,.16)', color: '#fff', fontSize: 12, lineHeight: 1 }}
+                          aria-label={`Remove ${id}`}
+                        >×</button>
+                      </span>
+                    ))}
+                  </div>
+                )}
+                <button
+                  className="p"
+                  style={{ width: '100%', marginTop: 14, padding: 12 }}
+                  onClick={saveConfig}
+                  disabled={saving}
+                >
+                  {saving ? 'Saving...' : `💾 Save ${upiList.length || 0} UPI ID${upiList.length === 1 ? '' : 's'}`}
+                </button>
+              </>
+            )
+          })()}
 
           {/* TAB 6: USERS (10 Per Page + Numbered Pagination Top & Bottom) */}
           {at === 'users' && (() => {

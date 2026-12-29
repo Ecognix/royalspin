@@ -63,7 +63,20 @@ export function Wallet({ u, me, initialTab = 'd' }) {
   const [bets, setBets] = useState([])
   const [reqPage, setReqPage] = useState(0)
   const [betPage, setBetPage] = useState(0)
-  const [upiId, setUpiId] = useState(() => db().cfg?.upi || '8812862976@ybl')
+  const [upiPoolRaw, setUpiPoolRaw] = useState(() => db().cfg?.upi || '8812862976@ybl')
+  const [activeUpiId, setActiveUpiId] = useState('8812862976@ybl')
+  const [depositStep, setDepositStep] = useState('form') // 'form' | 'pay'
+
+  const parseUpiPool = (raw) => String(raw || '')
+    .split(/[\n,]+/)
+    .map(v => v.trim())
+    .filter(Boolean)
+
+  const pickRandomUpi = (raw) => {
+    const list = parseUpiPool(raw)
+    if (!list.length) return '8812862976@ybl'
+    return list[Math.floor(Math.random() * list.length)]
+  }
 
   useEffect(() => {
     refreshUser()
@@ -73,15 +86,22 @@ export function Wallet({ u, me, initialTab = 'd' }) {
   useEffect(() => {
     setTab(initialTab)
     setReqPage(0)
+    setDepositStep('form')
   }, [initialTab])
 
   const fetchData = async () => {
     try {
       const cfg = await import('../lib/supabase-db').then(m => m.fetchConfig())
-      if (cfg?.upi) setUpiId(cfg.upi)
+      if (cfg?.upi) {
+        setUpiPoolRaw(cfg.upi)
+        setActiveUpiId(prev => parseUpiPool(cfg.upi).includes(prev) ? prev : pickRandomUpi(cfg.upi))
+      }
     } catch (e) {
       const { data: cfgData } = await supabase.from('game_config').select('upi_id').eq('id', 1).maybeSingle()
-      if (cfgData?.upi_id) setUpiId(cfgData.upi_id)
+      if (cfgData?.upi_id) {
+        setUpiPoolRaw(cfgData.upi_id)
+        setActiveUpiId(pickRandomUpi(cfgData.upi_id))
+      }
     }
 
     if (u?.id) {
@@ -113,10 +133,17 @@ export function Wallet({ u, me, initialTab = 'd' }) {
     }
   }
 
-  const link = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=SpinMaster123&am=${dq}&cu=INR`
+  const link = `upi://pay?pa=${encodeURIComponent(activeUpiId)}&pn=SpinMaster123&am=${dq}&cu=INR`
   const withdrawalAmount = Math.max(0, Number(wa) || 0)
   const withdrawalFee = calculateWithdrawalFee(withdrawalAmount)
   const withdrawalPayout = Number((withdrawalAmount - withdrawalFee).toFixed(2))
+
+  function continueToPay() {
+    if (!(Number(dq) >= 1)) return toast('Enter deposit amount')
+    // Rotate randomly among admin-configured UPI IDs for every deposit
+    setActiveUpiId(pickRandomUpi(upiPoolRaw))
+    setDepositStep('pay')
+  }
 
   async function dsub() {
     if (!/^\d{12}$/.test(utr.trim())) return toast('UTR must be 12 digits')
@@ -124,6 +151,7 @@ export function Wallet({ u, me, initialTab = 'd' }) {
     const res = await createRequest('deposit', +dq, utr.trim())
     if (res.error) return toast(res.error)
     setUtr('')
+    setDepositStep('form')
     toast('Submitted. Awaiting approval')
     fetchData()
   }
@@ -181,41 +209,62 @@ export function Wallet({ u, me, initialTab = 'd' }) {
       </div>
 
       {tab === 'd' ? (
-        <div className="wallet-section">
-          <h2>Add money</h2>
-          <p>Choose an available payment method and submit your payment reference.</p>
-          <div className="wallet-channel-grid">
-            <div className="wallet-channel selected">
-              <span className="wallet-channel-icon"><HubIcon name="deposit" /></span>
-              <span><b>UPI QR</b><small>Available now</small></span>
+        depositStep === 'form' ? (
+          <div className="wallet-section">
+            <h2>Add money</h2>
+            <p>Choose an available payment method and enter your deposit amount.</p>
+            <div className="wallet-channel-grid">
+              <div className="wallet-channel selected">
+                <span className="wallet-channel-icon"><HubIcon name="deposit" /></span>
+                <span><b>UPI QR</b><small>Available now</small></span>
+              </div>
+              <button type="button" className="wallet-channel" onClick={() => toast('Other payment methods coming soon')}>
+                <span className="wallet-channel-icon"><HubIcon name="wallet" /></span>
+                <span><b>More methods</b><small>Coming soon</small></span>
+              </button>
             </div>
-            <button type="button" className="wallet-channel" onClick={() => toast('Other payment methods coming soon')}>
-              <span className="wallet-channel-icon"><HubIcon name="wallet" /></span>
-              <span><b>More methods</b><small>Coming soon</small></span>
-            </button>
-          </div>
 
-          <label className="wallet-field-label">Deposit amount</label>
-          <div className="wallet-amount-grid">
-            {[100, 500, 1000, 3000].map(amount => (
-              <button type="button" key={amount} className={Number(dq) === amount ? 'selected' : ''} onClick={() => setDq(amount)}>₹{amount >= 1000 ? `${amount / 1000}k` : amount}</button>
-            ))}
+            <label className="wallet-field-label">Deposit amount</label>
+            <div className="wallet-amount-grid">
+              {[100, 500, 1000, 3000].map(amount => (
+                <button type="button" key={amount} className={Number(dq) === amount ? 'selected' : ''} onClick={() => setDq(amount)}>₹{amount >= 1000 ? `${amount / 1000}k` : amount}</button>
+              ))}
+            </div>
+            <input type="number" min="1" value={dq} onChange={(e) => setDq(e.target.value)} aria-label="Deposit amount" />
+            <button type="button" className="wallet-submit" onClick={continueToPay}>Continue to Pay ₹{f(Number(dq) || 0)} →</button>
+            <div className="wallet-instructions">
+              <b>Deposit instructions</b>
+              Tap Continue to open the payment QR page, complete the UPI transfer, and enter your 12-digit UTR. A 2× deposit wager is required before withdrawal.
+            </div>
           </div>
-          <input type="number" min="1" value={dq} onChange={(e) => setDq(e.target.value)} aria-label="Deposit amount" />
+        ) : (
+          <div className="wallet-section wallet-pay-page">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
+              <button type="button" onClick={() => setDepositStep('form')} style={{ padding: '6px 12px', fontSize: 12 }}>← Back</button>
+              <b style={{ color: '#ffd86b', fontSize: 16 }}>Pay ₹{f(Number(dq) || 0)}</b>
+            </div>
+            <div className="wallet-qr-box">
+              <b>Scan with any UPI app</b>
+              <div><QRCodeSVG value={link} size={196} /></div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
+                <span style={{ fontFamily: 'ui-monospace,monospace', fontSize: 13, color: '#ffe07a' }}>{activeUpiId}</span>
+                <button
+                  type="button"
+                  onClick={() => { navigator.clipboard?.writeText(activeUpiId).then(() => toast('UPI ID copied')).catch(() => toast('Copy manually')) }}
+                  style={{ padding: '4px 10px', fontSize: 11, borderRadius: 8 }}
+                >Copy</button>
+              </div>
+            </div>
 
-          <div className="wallet-qr-box">
-            <b>Scan with any UPI app</b>
-            <div><QRCodeSVG value={link} size={180} /></div>
+            <label className="wallet-field-label">12-digit UTR / transaction ID</label>
+            <input inputMode="numeric" maxLength={12} value={utr} onChange={(e) => setUtr(e.target.value.replace(/\D/g, '').slice(0, 12))} placeholder="Enter the UTR after payment" />
+            <button type="button" className="wallet-submit" onClick={dsub}>Submit deposit request</button>
+            <div className="wallet-instructions">
+              <b>Important</b>
+              Complete payment to the QR above, then submit the 12-digit UTR. Your deposit will be verified and credited shortly.
+            </div>
           </div>
-
-          <label className="wallet-field-label">12-digit UTR / transaction ID</label>
-          <input inputMode="numeric" maxLength={12} value={utr} onChange={(e) => setUtr(e.target.value.replace(/\D/g, '').slice(0, 12))} placeholder="Enter the UTR after payment" />
-          <button className="wallet-submit" onClick={dsub}>Submit deposit request</button>
-          <div className="wallet-instructions">
-            <b>Deposit instructions</b>
-            Scan the QR code with a UPI app, then submit the 12-digit UTR. Your request will appear in history while the team verifies it. A 2× deposit wager is required before withdrawal.
-          </div>
-        </div>
+        )
       ) : (
         <div className="wallet-section">
           <h2>Withdraw funds</h2>
