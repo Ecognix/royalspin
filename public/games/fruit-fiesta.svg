@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#7d1538"/>
+      <stop offset="1" stop-color="#ef732e"/>
+    </linearGradient>
+    <radialGradient id="shine">
+      <stop stop-color="#fff5aa" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#fff5aa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" rx="32" fill="url(#bg)"/>
+  <circle cx="320" cy="170" r="220" fill="url(#shine)"/>
+  <path d="M0 278Q160 240 320 290t320-10v80H0Z" fill="#40152b" opacity=".7"/>
+  <g transform="translate(82 82) rotate(-12 72 72)"><image href="/slots/openmoji/orange.svg" width="144" height="144"/></g>
+  <g transform="translate(245 68)"><image href="/slots/openmoji/watermelon.svg" width="158" height="158"/></g>
+  <g transform="translate(420 88) rotate(12 68 68)"><image href="/slots/openmoji/strawberry.svg" width="136" height="136"/></g>
+  <text x="320" y="316" text-anchor="middle" fill="#fff5d5" font-family="system-ui,sans-serif" font-size="39" font-weight="900" letter-spacing="2">FRUIT FIESTA</text>
+</svg>

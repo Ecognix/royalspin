@@ -60,7 +60,8 @@ export function GameHistory({ game }) {
 
   const totalPages = Math.max(1, Math.ceil(totalBets / 15))
   const displayed = bets
-  const gameLabel = game === 'color' ? 'WIN GO' : String(game || 'Game').replace(/^\w/, letter => letter.toUpperCase())
+  const gameLabel = GAMES.find(([key]) => key === game)?.[1]
+    || (game === 'color' ? 'WIN GO' : String(game || 'Game').replace(/[_-]/g, ' ').replace(/^\w/, letter => letter.toUpperCase()))
 
   return (
     <div className="card" style={{ marginTop: 14, background: 'var(--bg)', borderRadius: 12 }}>
@@ -153,12 +154,16 @@ import { tick } from '../lib/tick'
 import { GAMES } from './meta'
 
 import { Dice, Limbo, Mines, Keno, Flip, Crash, Color, ColorPeriodTabs } from './Games'
+import { SlotGame } from './Slots'
 
 import { Wallet, Support, Activity, ActivityHistory, GameStatistics, NotificationCenter, AccountHub, PromotionHub, HubIcon, Vault, Wager, Bonus, Referral, Profile, Settings } from './Pages'
 
 
 
-const COMP = { dice: Dice, limbo: Limbo, mines: Mines, keno: Keno, flip: Flip, crash: Crash, color: Color }
+const COMP = {
+  dice: Dice, limbo: Limbo, mines: Mines, keno: Keno, flip: Flip, crash: Crash, color: Color,
+  fruit_fiesta: SlotGame, mythic_reels: SlotGame, neon_777: SlotGame
+}
 
 const GAME_ART = {
   crash: '/games/aviator.png',
@@ -167,7 +172,10 @@ const GAME_ART = {
   mines: '/games/mines.png',
   limbo: '/games/limbo.png',
   keno: '/games/keno.png',
-  flip: '/games/flip.png'
+  flip: '/games/flip.png',
+  fruit_fiesta: '/games/fruit-fiesta.svg',
+  mythic_reels: '/games/mythic-reels.svg',
+  neon_777: '/games/neon-777.svg'
 }
 
 const OTHER_HOME_GAMES = [
@@ -1097,7 +1105,11 @@ function Main() {
               </button>
             </div>
 
-            <div style={{ marginTop: 10 }}><Game key={game} amt={amt} periodKey={colorPeriodKey} /></div>
+            <div style={{ marginTop: 10 }}>
+              {game === 'fruit_fiesta' || game === 'mythic_reels' || game === 'neon_777'
+                ? <Game key={game} game={game} amt={amt} periodKey={colorPeriodKey} />
+                : <Game key={game} amt={amt} periodKey={colorPeriodKey} />}
+            </div>
             {game !== 'color' && <GameHistory game={game} />}
 
           </div></>}

@@ -57,3 +57,9 @@ Supabase SQL Editor before deploying the referral signup flow. New databases sho
 bonus to the wallet and requires wagering twice the deposit amount before withdrawal. No
 new deposit or welcome bonus is added to the bonus balance. Referral links award the
 referring player 5% of each referred player's approved deposit.
+
+## Slot artwork
+The Fruit Fiesta, Mythic Reels and Neon 777 game illustrations use OpenMoji version 16.0.0
+graphics from https://openmoji.org/ and https://github.com/hfg-gmuend/openmoji. OpenMoji
+graphics are licensed under CC BY-SA 4.0:
+https://creativecommons.org/licenses/by-sa/4.0/. All emojis designed by OpenMoji contributors.

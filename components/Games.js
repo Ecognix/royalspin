@@ -15,7 +15,7 @@ const comb = (n, k) => { if (k < 0 || k > n) return 0; let r = 1; for (let i = 1
 
 const MAX_WINNING_BET = 600
 
-function placeDemoBet(game, amount) {
+export function placeDemoBet(game, amount) {
   const outcome = reserveDemoOutcome(game)
   if (!outcome) return null
   // Any single bet above the limit always loses, regardless of the scheduled outcome

@@ -587,7 +587,8 @@ export function ActivityHistory({ u, initialTab = 'bets' }) {
           if (tab === 'bets') {
             const net = Number(row.win_amount || 0) - Number(row.amount || 0)
             const gameLabel = row.details?.period_title
-              || (row.game === 'color' ? 'WIN GO' : String(row.game || 'Game').replace(/^\w/, letter => letter.toUpperCase()))
+              || GAMES.find(([key]) => key === row.game)?.[1]
+              || String(row.game || 'Game').replace(/[_-]/g, ' ').replace(/^\w/, letter => letter.toUpperCase())
             return (
               <div className="activity-row" key={row.id}>
                 <div><b>{gameLabel} · {net > 0 ? 'Win' : 'Loss'}</b><small>{new Date(row.created_at).toLocaleString()} · Bet ₹{f(row.amount)}</small></div>
@@ -602,7 +603,8 @@ export function ActivityHistory({ u, initialTab = 'bets' }) {
               || (row.details?.game === 'color'
                 ? 'WIN GO'
                 : row.details?.game
-                  ? String(row.details.game).replace(/^\w/, letter => letter.toUpperCase())
+                  ? GAMES.find(([key]) => key === row.details.game)?.[1]
+                    || String(row.details.game).replace(/[_-]/g, ' ').replace(/^\w/, letter => letter.toUpperCase())
                   : '')
             const typeLabels = {
               bet: 'Bet placed',

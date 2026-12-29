@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0b153a"/>
+      <stop offset=".55" stop-color="#172b69"/>
+      <stop offset="1" stop-color="#a52683"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="640" height="360" rx="32" fill="url(#bg)"/>
+  <path d="M0 278Q160 240 320 290t320-10v80H0Z" fill="#08132b" opacity=".86"/>
+  <g filter="url(#glow)" font-family="system-ui,sans-serif" font-size="142" font-weight="1000" text-anchor="middle">
+    <text x="320" y="224" fill="#39f7e7" stroke="#fff" stroke-width="2">777</text>
+  </g>
+  <g transform="translate(93 214)"><image href="/slots/openmoji/diamond.svg" width="74" height="74"/></g>
+  <g transform="translate(470 210)"><image href="/slots/openmoji/trophy.svg" width="80" height="80"/></g>
+  <text x="320" y="316" text-anchor="middle" fill="#efffff" font-family="system-ui,sans-serif" font-size="39" font-weight="900" letter-spacing="3">NEON 777</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#17133d"/>
+      <stop offset=".55" stop-color="#57358c"/>
+      <stop offset="1" stop-color="#d07a35"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffd36a" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#ffd36a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" rx="32" fill="url(#bg)"/>
+  <circle cx="322" cy="165" r="210" fill="url(#glow)"/>
+  <path d="M0 285Q150 248 320 290t320-8v78H0Z" fill="#17112d" opacity=".8"/>
+  <g transform="translate(56 84) rotate(-10 72 72)"><image href="/slots/openmoji/fox.svg" width="144" height="144"/></g>
+  <g transform="translate(235 54)"><image href="/slots/openmoji/dragon.svg" width="172" height="172"/></g>
+  <g transform="translate(440 78) rotate(11 62 62)"><image href="/slots/openmoji/unicorn.svg" width="124" height="124"/></g>
+  <text x="320" y="316" text-anchor="middle" fill="#fff0c8" font-family="system-ui,sans-serif" font-size="39" font-weight="900" letter-spacing="2">MYTHIC REELS</text>
+</svg>
