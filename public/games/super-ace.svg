@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b1d0c"/>
+      <stop offset="35%" stop-color="#2c1a0e"/>
+      <stop offset="100%" stop-color="#0b1f26"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff4b8"/>
+      <stop offset="40%" stop-color="#f5b027"/>
+      <stop offset="100%" stop-color="#a85c00"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e4ebf2"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="480" fill="url(#bg)"/>
+  <ellipse cx="180" cy="240" rx="170" ry="170" fill="#175563" opacity="0.5"/>
+  <!-- Multiplier bar -->
+  <rect x="34" y="138" width="292" height="36" rx="18" fill="#2a1106" stroke="url(#gold)" stroke-width="3"/>
+  <text x="68" y="162" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="900" fill="#ffd95c">×1</text>
+  <text x="122" y="162" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="900" fill="#d9a050">×2</text>
+  <text x="178" y="162" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="900" fill="#d9a050">×3</text>
+  <text x="234" y="162" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="900" fill="#ff9e2c">×5</text>
+  <text x="292" y="162" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="900" fill="#ffe66d">×10</text>
+  <!-- Fanned cards -->
+  <g transform="translate(92,290) rotate(-14)">
+    <rect x="-48" y="-68" width="96" height="136" rx="12" fill="url(#card)" stroke="#f5b027" stroke-width="4"/>
+    <text x="-32" y="-38" font-family="Georgia,serif" font-size="26" font-weight="900" fill="#b81d2c">K</text>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia,serif" font-size="60" font-weight="900" fill="#b81d2c">♥</text>
+  </g>
+  <g transform="translate(268,290) rotate(14)">
+    <rect x="-48" y="-68" width="96" height="136" rx="12" fill="url(#gold)" stroke="#fff4b8" stroke-width="4"/>
+    <text x="0" y="-12" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-weight="900" fill="#3a1200">WILD</text>
+    <text x="0" y="34" text-anchor="middle" font-family="Georgia,serif" font-size="42" font-weight="900" fill="#3a1200">★</text>
+  </g>
+  <g transform="translate(180,282)">
+    <rect x="-56" y="-80" width="112" height="160" rx="14" fill="url(#card)" stroke="url(#gold)" stroke-width="5"/>
+    <text x="-38" y="-46" font-family="Georgia,serif" font-size="30" font-weight="900" fill="#111">A</text>
+    <text x="0" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="84" font-weight="900" fill="#111">♠</text>
+    <text x="0" y="54" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="900" fill="#b57a00" letter-spacing="2">ACE</text>
+  </g>
+  <!-- Title -->
+  <text x="180" y="68" text-anchor="middle" font-family="Georgia,serif" font-size="42" font-weight="900" fill="url(#gold)" stroke="#381000" stroke-width="4" paint-order="stroke">SuperAce</text>
+  <rect x="108" y="80" width="144" height="28" rx="14" fill="#c2182b" stroke="url(#gold)" stroke-width="2.5"/>
+  <text x="180" y="99" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="900" fill="#fff4b8" letter-spacing="2">DELUXE ★</text>
+  <!-- Badge -->
+  <rect x="78" y="396" width="204" height="36" rx="18" fill="url(#gold)" stroke="#3a1a00" stroke-width="2"/>
+  <text x="180" y="419" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="900" fill="#2c1200">1024 WAYS · CASCADE</text>
+</svg>

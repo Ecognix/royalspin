@@ -549,39 +549,234 @@ canvas{width:100%;height:auto;aspect-ratio:16/9;background:radial-gradient(circl
   .support-compose{padding:8px}
 }
 
-.slot-game{--slot-accent:#ffd45e;overflow:hidden;padding:15px;border:1px solid #ffffff20;border-radius:18px;background:linear-gradient(160deg,#17212d,#0c131d);color:#fff;box-shadow:0 12px 30px #0004}
-.slot-game.fruit-fiesta{--slot-accent:#ffcc58;background:radial-gradient(ellipse at 50% 0,#7a2445,#171421 68%)}
-.slot-game.mythic-reels{--slot-accent:#ffcf6d;background:radial-gradient(ellipse at 50% 0,#523775,#151320 70%)}
-.slot-game.neon-777{--slot-accent:#3af0e2;background:radial-gradient(ellipse at 50% 0,#17386a,#0c1222 70%)}
-.slot-game-heading{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:0;background:transparent;color:#fff;box-shadow:none}
-.slot-game-heading h2{margin:0;color:var(--slot-accent);font-size:21px;line-height:1.2}
-.slot-game-heading p{margin:4px 0 0;color:#d0d5df;font-size:12px}
-.slot-game-badge{padding:6px 9px;border:1px solid color-mix(in srgb,var(--slot-accent) 60%,transparent);border-radius:8px;color:var(--slot-accent);font-size:11px;font-weight:800;white-space:nowrap}
-.slot-reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px;border:2px solid color-mix(in srgb,var(--slot-accent) 55%,#fff);border-radius:15px;background:#060a11;box-shadow:inset 0 0 24px #0008,0 0 18px color-mix(in srgb,var(--slot-accent) 20%,transparent)}
-.slot-cell{display:grid;min-width:0;aspect-ratio:1/1;place-items:center;overflow:hidden;border:1px solid #ffffff25;border-radius:11px;background:linear-gradient(145deg,#fff,#d7dce5);box-shadow:inset 0 2px 6px #0002}
-.slot-cell img{display:block;width:82%;height:82%;object-fit:contain}
-.slot-cell.is-winning{border:3px solid var(--slot-accent);box-shadow:0 0 18px color-mix(in srgb,var(--slot-accent) 75%,transparent),inset 0 0 12px #fff8}
-.slot-number{color:#ed435c;font-size:clamp(35px,12vw,68px);font-weight:1000;line-height:1;text-shadow:0 2px 0 #fff,0 4px 8px #0005}
-.slot-number-eight{color:#315eea}
-.slot-number-nine{color:#7d40c8}
-.slot-reels.is-spinning .slot-cell{animation:slotReelPulse .16s ease-in-out infinite alternate}
-@keyframes slotReelPulse{from{transform:translateY(-3px);filter:brightness(.88)}to{transform:translateY(3px);filter:brightness(1.12)}}
-.slot-paytable{margin-top:13px}
-.slot-paytable>b{display:block;margin-bottom:7px;color:var(--slot-accent);font-size:12px}
-.slot-paytable>div{display:flex;flex-wrap:wrap;gap:6px}
-.slot-paytable>div>span{display:flex;min-width:52px;align-items:center;justify-content:center;gap:4px;padding:5px 7px;border:1px solid #ffffff16;border-radius:8px;background:#ffffff0b}
-.slot-paytable img{width:24px;height:24px;object-fit:contain}
-.slot-paytable small{color:#fff;font-size:10px;font-weight:800}
-.slot-paytable>div>span.slot-paytable-number{color:var(--slot-accent);font-weight:900}
-.slot-feature-notes{display:grid;gap:5px;margin-top:12px;color:#d0d5df;font-size:11px}
-.slot-feature-notes b{margin-right:4px;color:var(--slot-accent);font-size:10px;letter-spacing:.5px}
-.slot-result{display:flex;flex-direction:column;gap:2px;margin-top:12px;padding:10px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff0c}
-.slot-result b{font-size:14px}
-.slot-result.is-win{border-color:#48d88a80;background:#25b96b1a;color:#a6ffd0}
-.slot-result span{font-size:11px;opacity:.8}
-.slot-spin-button{width:100%;min-height:48px;margin-top:12px;border:1px solid color-mix(in srgb,var(--slot-accent) 70%,#fff);border-radius:12px;background:linear-gradient(100deg,color-mix(in srgb,var(--slot-accent) 85%,#fff),var(--slot-accent));color:#1b1720;font-size:15px;font-weight:1000;letter-spacing:.8px;box-shadow:0 5px 18px color-mix(in srgb,var(--slot-accent) 22%,transparent)}
-.slot-disclaimer{display:block;margin-top:9px;color:#9da8b7;font-size:10px;text-align:center}
-@media(prefers-reduced-motion:reduce){.slot-reels.is-spinning .slot-cell{animation:none}}
+/* =========================================================================
+   FULL-PAGE MARKET SLOT EXPERIENCE (Splash + 4 Distinct Casino Slots)
+   ========================================================================= */
+.slot-fullscreen{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;user-select:none}
+.slot-ambient-bg{position:absolute;inset:-24px;filter:blur(28px) brightness(.55);transform:scale(1.08);z-index:0}
+.slot-fullscreen.theme-fortune-gems .slot-ambient-bg{background:radial-gradient(circle at 50% 25%,#ffb84d,#7a360d 45%,#0f291c 100%)}
+.slot-fullscreen.theme-super-ace .slot-ambient-bg{background:radial-gradient(circle at 50% 35%,#f6b93b,#7c2d12 45%,#0f2b33 100%)}
+.slot-fullscreen.theme-fruit-mania .slot-ambient-bg{background:radial-gradient(circle at 50% 45%,#ff9900,#9a2900 50%,#210a00 100%)}
+.slot-fullscreen.theme-strike-777 .slot-ambient-bg{background:radial-gradient(circle at 50% 35%,#16a34a,#064f22 50%,#011b0c 100%)}
+
+/* Splash Loading Screen */
+.slot-splash{position:fixed;inset:0;z-index:260;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0a0b10}
+.slot-splash-backdrop{position:absolute;inset:0;opacity:.92}
+.slot-splash.theme-fortune-gems .slot-splash-backdrop{background:radial-gradient(ellipse at 50% 28%,#ffca55 0%,#8c3e08 42%,#1a0d04 100%)}
+.slot-splash.theme-super-ace .slot-splash-backdrop{background:radial-gradient(ellipse at 50% 30%,#f5b027 0%,#631c0c 44%,#0b1f26 100%)}
+.slot-splash.theme-fruit-mania .slot-splash-backdrop{background:radial-gradient(ellipse at 50% 35%,#ffd000 0%,#c43300 48%,#2b0c00 100%)}
+.slot-splash.theme-strike-777 .slot-splash-backdrop{background:radial-gradient(ellipse at 50% 30%,#22c55e 0%,#064f22 48%,#021a0b 100%)}
+.slot-splash-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:24px;width:min(420px,92vw);padding:24px;text-align:center}
+.slot-splash-brand{display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border:2px solid #ffe07a;border-radius:999px;background:rgba(15,10,5,.65);box-shadow:0 8px 30px rgba(0,0,0,.45),0 0 22px rgba(255,212,77,.3)}
+.slot-splash-spade{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#fff3a8,#f5b027);color:#2b1200;font-size:18px;font-weight:900}
+.slot-splash-brand-text{font-size:20px;font-weight:900;letter-spacing:2.4px;color:#fff4b8}
+.slot-splash-banner{width:100%;padding:28px 20px;border:3px solid #f7b731;border-radius:22px;background:linear-gradient(180deg,rgba(24,14,4,.84),rgba(10,8,4,.92));box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 0 28px rgba(255,208,77,.18)}
+.slot-splash-game-title{font-family:Georgia,serif;font-size:clamp(26px,6.5vw,34px);font-weight:900;letter-spacing:1.2px;color:#ffe580;text-shadow:0 4px 14px rgba(0,0,0,.7)}
+.slot-splash-sub{margin-top:10px;font-size:14px;font-weight:900;letter-spacing:2px;color:#f8e2a6}
+.slot-splash-maxwin{font-family:Georgia,serif;font-size:clamp(48px,14vw,72px);font-weight:900;line-height:1.05;background:linear-gradient(180deg,#fff9cc 0%,#ffd04d 50%,#c47500 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6))}
+.slot-splash-feature{margin-top:14px;font-size:12px;color:#d6d3d1}
+.slot-splash-progress-wrap{width:100%;display:flex;flex-direction:column;gap:8px}
+.slot-splash-bar{height:16px;width:100%;padding:2px;border-radius:999px;border:2px solid #ffd66b;background:#1f1610;box-shadow:inset 0 2px 6px rgba(0,0,0,.7)}
+.slot-splash-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#ffe580,#f59e0b);box-shadow:0 0 14px rgba(255,212,77,.7);transition:width .06s linear}
+.slot-splash-pct{font-size:12px;font-weight:700;letter-spacing:1px;color:#fff4b8}
+
+/* Fullscreen shell (desktop portrait frame, mobile edge-to-edge) */
+.slot-shell{position:relative;z-index:1;display:flex;flex-direction:column;width:min(460px,100vw);height:100dvh;max-height:100dvh;background:#0a0b10;box-shadow:0 0 60px rgba(0,0,0,.75);overflow:hidden}
+.slot-topbar{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:linear-gradient(180deg,rgba(0,0,0,.8),rgba(0,0,0,.35));backdrop-filter:blur(6px);flex-shrink:0}
+.slot-top-btn{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.slot-top-brand{font-size:12px;font-weight:900;letter-spacing:1.8px;color:#ffe580}
+.slot-top-actions{display:flex;gap:6px}
+.slot-top-icon{display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:13px;font-weight:900;cursor:pointer;padding:0}
+.slot-stage-frame{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+
+/* Shared Market Control Bar */
+.slot-dock{position:relative;flex-shrink:0;padding:6px 12px calc(8px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(20,11,5,.92),rgba(10,6,3,.98));border-top:2px solid rgba(255,212,77,.45)}
+.slot-dock.variant-emerald{background:linear-gradient(180deg,rgba(4,40,18,.95),rgba(2,22,10,.99));border-top:2px solid rgba(255,224,102,.35)}
+.slot-win-strip{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px;min-height:24px}
+.slot-win-label{font-size:12px;font-weight:900;letter-spacing:1.5px;color:#fde047}
+.slot-win-val{font-size:18px;font-weight:900;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.slot-win-val.is-lit{color:#ffe566;animation:slotWinPop .35s ease}
+@keyframes slotWinPop{0%{transform:scale(1)}50%{transform:scale(1.22)}100%{transform:scale(1)}}
+.slot-dock-buttons{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px}
+.slot-dock-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,224,122,.4);background:radial-gradient(circle at 35% 30%,#4e3824,#1f140b);color:#ffe5a8;cursor:pointer;padding:0;flex-shrink:0}
+.slot-dock-icon svg{width:20px;height:20px}
+.slot-dock-icon.is-active,.slot-dock-icon.is-turbo{background:linear-gradient(135deg,#ffd04d,#d97706);color:#261200;border-color:#fff3a0;box-shadow:0 0 14px rgba(255,208,77,.65)}
+.slot-dock.variant-emerald .slot-dock-icon{background:radial-gradient(circle at 35% 30%,#14532d,#052e16);border-color:rgba(255,255,255,.35)}
+.slot-dock-bet{display:flex;align-items:center;gap:6px;min-width:86px;padding:6px 10px;border-radius:999px;border:1.5px solid rgba(255,224,122,.5);background:rgba(0,0,0,.55);color:#fff;cursor:pointer;text-align:left}
+.slot-coin-dot{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#fff3a0,#f59e0b);color:#3a1800;font-size:13px;font-weight:900;flex-shrink:0}
+.slot-dock-bet small{display:block;font-size:9px;color:#fcd34d;line-height:1}
+.slot-dock-bet b{display:block;font-size:13px;font-weight:900;line-height:1.15}
+.slot-spin-orb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:72px;height:72px;margin-top:-18px;border-radius:50%;border:4px solid #fff3b0;background:radial-gradient(circle at 35% 28%,#fff6bd 0%,#ffc107 42%,#b86500 100%);color:#331500;font-weight:900;cursor:pointer;box-shadow:0 6px 22px rgba(255,193,7,.55),inset 0 2px 6px rgba(255,255,255,.7);flex-shrink:0;padding:0;transition:transform .12s}
+.slot-spin-orb:active{transform:scale(.93)}
+.slot-spin-orb span{font-size:11px;font-weight:900;letter-spacing:.6px;line-height:1}
+.slot-spin-orb svg{width:22px;height:22px;margin-top:2px}
+.slot-spin-orb.is-spinning svg{animation:slotOrbSpin .55s linear infinite}
+@keyframes slotOrbSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.slot-balance-footer{display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding-top:4px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:#e5e7eb}
+.slot-balance-footer b{color:#ffe566;font-weight:900}
+.slot-lvl-pill{padding:2px 7px;border-radius:6px;background:rgba(255,212,77,.18);border:1px solid rgba(255,212,77,.45);color:#ffe580;font-size:10px;font-weight:900}
+.slot-signal{color:#22c55e;font-size:12px;letter-spacing:1px}
+.slot-popover{position:absolute;bottom:108%;left:12px;width:210px;padding:10px;border:2px solid #ffd04d;border-radius:14px;background:#1a120a;box-shadow:0 12px 30px rgba(0,0,0,.75);z-index:20}
+.slot-popover-right{left:auto;right:12px}
+.slot-popover-title{font-size:11px;font-weight:900;color:#ffe580;margin-bottom:7px;text-transform:uppercase;letter-spacing:.8px}
+.slot-popover-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.slot-popover-grid button{padding:7px 4px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:#2b1e12;color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.slot-popover-grid button.is-active{background:linear-gradient(135deg,#ffd04d,#d97706);color:#261200;border-color:#fff3a0}
+
+/* Big Win Overlay & Paytable Modal */
+.slot-bigwin{position:fixed;inset:0;z-index:250;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(0,0,0,.55);border:0;cursor:pointer;animation:slotBigIn .25s ease}
+@keyframes slotBigIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+.slot-bigwin-tier{font-family:Georgia,serif;font-size:32px;font-weight:900;letter-spacing:3px;color:#fff3b0;text-shadow:0 4px 16px rgba(255,165,0,.85)}
+.slot-bigwin-amount{font-family:Georgia,serif;font-size:clamp(46px,14vw,72px);font-weight:900;background:linear-gradient(180deg,#fff9cc,#ffd04d,#e67e22);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 14px #000)}
+.slot-bigwin small{font-size:16px;font-weight:900;color:#4ade80;letter-spacing:1.5px}
+.slot-modal-overlay{position:fixed;inset:0;z-index:280;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
+.slot-modal{width:min(420px,100%);max-height:80dvh;overflow:auto;border:2px solid #f7b731;border-radius:18px;background:#16110c;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.8)}
+.slot-modal-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(255,212,77,.25)}
+.slot-modal-head h3{margin:0;color:#ffe580;font-size:16px}
+.slot-modal-head button{width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer;line-height:1}
+.slot-modal-body{padding:14px 16px;font-size:13px;line-height:1.5;color:#e5e7eb}
+.slot-modal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.slot-modal-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);text-align:center}
+.slot-modal-icon{width:40px;height:40px;display:grid;place-items:center}
+.slot-modal-icon svg{width:100%;height:100%}
+.slot-modal-card-label{font-family:Georgia,serif;font-size:26px;font-weight:900;color:#ffe580}
+.slot-modal-item b{font-size:11px;color:#fff}
+.slot-modal-item span{font-size:11px;color:#ffd04d;font-weight:800}
+
+/* -------------------------------------------------------------------------
+   1. FORTUNE GEMS (Golden Temple + 3×3 Jewels + 4th Multiplier Reel)
+   ------------------------------------------------------------------------- */
+.fg-stage{display:flex;flex-direction:column;flex:1;min-height:0;background:linear-gradient(180deg,#ffcb5a 0%,#9e4e14 28%,#2f1808 58%,#160b03 100%)}
+.fg-temple-hero{position:relative;flex:1;min-height:110px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px 8px;overflow:hidden}
+.fg-temple-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 15%,#fff4b8 0%,#ff9e2c 35%,transparent 72%);opacity:.85}
+.fg-temple-art{position:absolute;inset:auto 0 0 0;height:82%;background:linear-gradient(180deg,transparent,#2a1204 92%),repeating-linear-gradient(90deg,transparent 0 28px,rgba(90,42,10,.32) 28px 34px);clip-path:polygon(0 100%,0 55%,12% 55%,15% 32%,28% 32%,31% 18%,42% 18%,46% 4%,50% 0,54% 4%,58% 18%,69% 18%,72% 32%,85% 32%,88% 55%,100% 55%,100% 100%);opacity:.75}
+.fg-ex-row{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fg-ex-toggle{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 4px;border:2px solid #ffd04d;border-radius:999px;background:rgba(20,10,4,.82);color:#fff;font-size:11px;font-weight:900;cursor:pointer}
+.fg-ex-badge{padding:3px 7px;border-radius:999px;background:linear-gradient(135deg,#ffe580,#d97706);color:#2b1100;font-weight:900}
+.fg-ex-pill{padding:2px 7px;border-radius:999px;background:#374151;color:#d1d5db;font-size:10px}
+.fg-ex-toggle.is-on .fg-ex-pill{background:#16a34a;color:#fff;box-shadow:0 0 8px rgba(34,197,94,.7)}
+.fg-ex-hint{font-size:10px;font-weight:800;color:#fff4c2;text-shadow:0 1px 4px #000}
+.fg-machine{margin:0 8px 8px;padding:8px;border:3px solid #f7b731;border-radius:16px;background:linear-gradient(180deg,#4c2308,#220f03);box-shadow:0 8px 28px rgba(0,0,0,.65),inset 0 0 18px rgba(255,208,77,.2)}
+.fg-machine-topbar{display:grid;grid-template-columns:3fr 1.05fr;gap:8px;align-items:center;margin-bottom:7px}
+.fg-logo-plate{padding:6px 10px;border:2px solid #e0a63a;border-radius:10px;background:linear-gradient(180deg,#5c260a,#2a1002);text-align:center;font-family:Georgia,serif;font-size:18px;font-weight:900;color:#ffe580;letter-spacing:.8px;text-shadow:0 2px 6px #000}
+.fg-logo-plate span{color:#ff5b6e}
+.fg-mult-header{padding:4px 2px;border:2px solid #e0a63a;border-radius:10px;background:linear-gradient(180deg,#5c260a,#2a1002);text-align:center;font-size:9px;font-weight:900;line-height:1.15;color:#ffe580;letter-spacing:.6px}
+.fg-reels-wrap{display:grid;grid-template-columns:3fr 1.05fr;gap:8px}
+.fg-main-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:5px;border-radius:12px;background:#1b0b02;border:2px solid #b87314}
+.fg-cell{display:grid;place-items:center;aspect-ratio:1/1;border-radius:10px;border:1.5px solid #ffd04d66;background:radial-gradient(circle at 50% 45%,#ffe580 0%,#d48806 55%,#7c3a00 100%);padding:4px;overflow:hidden;box-shadow:inset 0 2px 8px rgba(0,0,0,.35)}
+.fg-cell.is-win{border:3px solid #fff3a0;box-shadow:0 0 18px #ffd04d,inset 0 0 12px #fff;animation:slotWinPop .38s ease infinite alternate}
+.fg-sym-svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+.fg-main-grid.is-spinning .fg-cell,.fg-mult-reel.is-spinning .fg-mult-tile{animation:slotBlurPulse .12s linear infinite alternate}
+@keyframes slotBlurPulse{from{transform:translateY(-2px);filter:brightness(.9)}to{transform:translateY(2px);filter:brightness(1.12)}}
+.fg-mult-reel{display:grid;grid-template-rows:repeat(3,1fr);gap:5px;padding:5px;border-radius:12px;background:#260d04;border:2px solid #e0a63a}
+.fg-mult-tile{position:relative;display:grid;place-items:center;border-radius:10px;background:linear-gradient(180deg,#5c1d0a,#2a0b02);border:1.5px solid #b87314;color:#ffd04d}
+.fg-mult-tile strong{font-family:Georgia,serif;font-size:24px;font-weight:900;text-shadow:0 2px 6px #000}
+.fg-mult-tile.is-center{background:linear-gradient(180deg,#b93800,#6e1200);border:3px solid #fff08a;color:#fff5b8;box-shadow:0 0 16px rgba(255,212,77,.65)}
+.fg-mult-tile.is-center strong{font-size:28px}
+.fg-mult-ex{position:absolute;top:2px;left:3px;font-size:9px;font-weight:900;padding:1px 4px;border-radius:4px;background:#ffd04d;color:#2b1100}
+
+/* -------------------------------------------------------------------------
+   2. SUPER ACE DELUXE (5×4 Playing Cards · Cascading Multipliers)
+   ------------------------------------------------------------------------- */
+.sa-stage{display:flex;flex-direction:column;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 45%,#1b6673 0%,#0f3b45 55%,#1b1008 100%)}
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 6px;background:linear-gradient(180deg,#5c190a,#2a0d05);border-bottom:2px solid #d99b26}
+.sa-title-wrap{display:flex;flex-direction:column;gap:2px}
+.sa-logo{font-family:Georgia,serif;font-size:24px;font-weight:900;color:#ffe580;line-height:1;text-shadow:0 2px 6px #000}
+.sa-logo span{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:1.6px;padding:2px 6px;border-radius:6px;background:#b91c1c;color:#fff4b8;vertical-align:middle}
+.sa-combo-badge{display:inline-block;width:fit-content;padding:2px 8px;border-radius:999px;background:#f59e0b;color:#261200;font-size:10px;font-weight:900;letter-spacing:.6px}
+.sa-buy-bonus{display:flex;flex-direction:column;align-items:center;padding:5px 11px;border:2px solid #ffe580;border-radius:12px;background:linear-gradient(180deg,#b91c1c,#6b0808);color:#fff;cursor:pointer;line-height:1.05;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+.sa-buy-bonus small{font-size:9px;font-weight:800;color:#fde047}
+.sa-buy-bonus b{font-size:12px;font-weight:900;letter-spacing:.5px}
+.sa-buy-bonus span{font-size:10px;font-weight:700;color:#fff3b0}
+.sa-mult-bar{display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 10px;background:linear-gradient(180deg,#3a190a,#210c04);border-bottom:1.5px solid #b87314}
+.sa-mult-chip{padding:3px 9px;border-radius:999px;font-size:13px;font-weight:900;color:#c79c5b;border:1.5px solid transparent}
+.sa-mult-chip.is-active{background:linear-gradient(180deg,#fff08a,#f59e0b);color:#2b1100;border-color:#fff;box-shadow:0 0 12px rgba(255,208,77,.8);transform:scale(1.12)}
+.sa-scatter-note{margin-left:auto;font-size:10px;font-weight:900;color:#fde68a;letter-spacing:.5px}
+.sa-info-ribbon{display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 8px;background:rgba(0,0,0,.38);font-size:10px;font-weight:800;color:#f3e8c8}
+.sa-mini-wild{padding:1px 6px;border-radius:4px;font-size:9px;color:#fff}
+.sa-mini-wild.red{background:#dc2626}.sa-mini-wild.blue{background:#2563eb}
+.sa-reels{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);gap:4px;padding:8px}
+.sa-cell{min-height:0;display:flex;transition:transform .16s}
+.sa-cell.is-win{transform:scale(1.06);z-index:2;filter:drop-shadow(0 0 10px #ffe566)}
+.sa-reels.is-spinning .sa-cell{animation:slotBlurPulse .13s linear infinite alternate}
+.sa-card{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;background:linear-gradient(180deg,#ffffff,#e6edf4);border:2px solid #cbd5e1;box-shadow:0 3px 6px rgba(0,0,0,.35);overflow:hidden}
+.sa-card.is-gold{background:linear-gradient(180deg,#fff6c2,#f6c445,#d48806);border:2.5px solid #fff3a0;box-shadow:0 0 10px rgba(255,212,77,.5)}
+.sa-card.is-wild{background:linear-gradient(135deg,#dc2626,#7f1d1d);border:2.5px solid #ffe580;color:#fff3a0}
+.sa-wild-crown{font-size:22px;line-height:1;color:#fde047}
+.sa-wild-label{font-size:11px;font-weight:900;letter-spacing:1px}
+.sa-wild-sub{font-size:8px;font-weight:800;opacity:.9}
+.sa-card.is-scatter{background:linear-gradient(135deg,#f59e0b,#b45309);border:2.5px solid #fff9cc;color:#fff}
+.sa-scatter-star{font-size:28px;line-height:1;color:#fff9cc;text-shadow:0 2px 6px #78350f}
+.sa-scatter-label{font-size:8px;font-weight:900;letter-spacing:.6px}
+.sa-corner-rank{position:absolute;top:2px;left:4px;font-family:Georgia,serif;font-size:11px;font-weight:900;line-height:1}
+.sa-suit-only{font-size:clamp(26px,7vw,36px);line-height:1}
+.sa-ace-center{display:flex;flex-direction:column;align-items:center}
+.sa-ace-spade{font-size:clamp(24px,6.5vw,34px);line-height:1}
+.sa-ace-word{font-size:8px;font-weight:900;color:#b45309;letter-spacing:1px}
+.sa-royal-art{display:flex;flex-direction:column;align-items:center;justify-content:center;width:78%;height:78%;border-radius:6px;color:#fff;margin-top:6px;line-height:1}
+.sa-royal-crown{font-size:13px}
+.sa-royal-letter{font-family:Georgia,serif;font-size:18px;font-weight:900}
+.sa-royal-suit{font-size:11px}
+
+/* -------------------------------------------------------------------------
+   3. FRUIT SLOT 2 (24-Tile Perimeter Marquee Arcade Board)
+   ------------------------------------------------------------------------- */
+.fm-stage{display:flex;flex-direction:column;flex:1;min-height:0;padding:8px;gap:7px;background:linear-gradient(180deg,#5c1600 0%,#330c00 100%)}
+.fm-top-bar{display:flex;align-items:center;gap:8px}
+.fm-led-box{flex:1;padding:5px 10px;border:2px solid #f59e0b;border-radius:8px;background:#1a0500;text-align:right}
+.fm-led-box small{display:block;font-size:9px;color:#fcd34d;letter-spacing:.8px}
+.fm-led-box b{font-family:ui-monospace,SFMono-Regular,monospace;font-size:16px;color:#ff3b3b;font-weight:900}
+.fm-led-box.is-win b{color:#4ade80}
+.fm-info-btn{width:40px;height:40px;border:2px solid #f59e0b;border-radius:8px;background:linear-gradient(180deg,#fb923c,#c2410c);color:#fff;font-size:18px;font-weight:900;cursor:pointer}
+.fm-board{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);gap:3px;padding:5px;border:3px solid #facc15;border-radius:12px;background:#1f0a00;box-shadow:inset 0 0 18px rgba(0,0,0,.8)}
+.fm-tile{position:relative;display:grid;place-items:center;border-radius:6px;border:1.5px solid rgba(255,255,255,.35);overflow:hidden}
+.fm-tile.is-lit{border:3px solid #fff;box-shadow:0 0 18px #c084fc,0 0 8px #fff inset;transform:scale(1.06);z-index:4;filter:brightness(1.25)}
+.fm-tile-badge{position:absolute;bottom:1px;right:1px;padding:0 3px;border-radius:3px;background:#000c;color:#fde047;font-size:8px;font-weight:900}
+.fm-center{grid-row:2 / 7;grid-column:2 / 7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:2px;padding:8px;border:4px dashed #fef08a;border-radius:10px;background:radial-gradient(circle,#ffe066 0%,#ff8c00 65%,#b93800 100%);text-align:center}
+.fm-logo-text{font-size:clamp(22px,6vw,30px);font-weight:900;line-height:.95;color:#e11d48;text-shadow:0 2px 0 #fff,0 4px 10px rgba(0,0,0,.4)}
+.fm-logo-text span{color:#0284c7}
+.fm-chip-row{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:900;color:#2b1100}
+.fm-chip-row button{width:28px;height:28px;border:2px solid #fff;border-radius:6px;background:#16a34a;color:#fff;font-size:18px;font-weight:900;line-height:1;cursor:pointer}
+.fm-chip-row button:first-of-type{background:#475569}
+.fm-chip-row b{min-width:44px;padding:4px 8px;border-radius:6px;background:#0f172a;color:#38bdf8;font-family:ui-monospace,monospace}
+.fm-total-bet{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:900;color:#2b1100}
+.fm-total-bet b{padding:3px 10px;border-radius:6px;background:#0f172a;color:#facc15;font-family:ui-monospace,monospace;font-size:13px}
+.fm-actions{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:7px}
+.fm-btn{min-height:40px;border:2px solid #fff8;border-radius:10px;color:#fff;font-size:12px;font-weight:900;letter-spacing:.6px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.fm-btn.is-clear{background:linear-gradient(180deg,#38bdf8,#0284c7)}
+.fm-btn.is-auto{background:linear-gradient(180deg,#c026d3,#7e22ce)}
+.fm-btn.is-auto.is-on{background:linear-gradient(180deg,#f59e0b,#b45309)}
+.fm-btn.is-start{background:linear-gradient(180deg,#ff5722,#b91c1c)}
+.fm-bet-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding-bottom:env(safe-area-inset-bottom,0px)}
+.fm-bet-box{padding:4px;border:2px solid #f59e0b;border-radius:8px;background:linear-gradient(180deg,#fef08a,#ca8a04);color:#1c1917;cursor:pointer;text-align:center}
+.fm-bet-box.has-bet{border-color:#fff;box-shadow:0 0 10px rgba(255,212,77,.65)}
+.fm-bet-box.is-hit{background:linear-gradient(180deg,#86efac,#16a34a);border-color:#fff;animation:slotWinPop .3s ease infinite alternate}
+.fm-bet-top{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.fm-bet-mult{font-size:11px;font-weight:900;color:#14532d}
+.fm-bet-stake{margin-top:2px;padding:1px 4px;border-radius:4px;background:#0f172a;color:#facc15;font-family:ui-monospace,monospace;font-size:11px;font-weight:900}
+
+/* -------------------------------------------------------------------------
+   4. 777 STRIKE (5×3 Emerald Chrome Casino Slot + Inline Paytable Strip)
+   ------------------------------------------------------------------------- */
+.s777-stage{display:flex;flex-direction:column;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 42%,#15803d 0%,#064f22 52%,#02240f 100%)}
+.s777-top-paytable{display:flex;align-items:stretch;gap:8px;padding:10px 8px 6px}
+.s777-brand-emblem{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:86px;padding:6px 8px;border:3px solid #cbd5e1;border-radius:14px;background:linear-gradient(180deg,#1e293b,#090d16);box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.s777-brand-emblem strong{font-family:Georgia,serif;font-size:28px;font-weight:900;line-height:.95;color:#ffd000;text-shadow:0 2px 4px #000}
+.s777-brand-emblem span{font-family:Georgia,serif;font-size:13px;font-weight:900;color:#fff4b8;letter-spacing:.8px}
+.s777-pay-grid{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:4px;border:2px solid #cbd5e1;border-radius:10px;background:rgba(15,23,18,.82)}
+.s777-pay-item{display:flex;align-items:center;justify-content:space-between;gap:2px;padding:2px 3px;border-radius:5px;background:rgba(255,255,255,.06)}
+.s777-pay-icon{width:22px;height:22px;flex-shrink:0}
+.s777-pay-nums{display:flex;flex-direction:column;font-size:7.5px;font-weight:900;line-height:1.1;color:#fde68a;text-align:right}
+.s777-reels{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:6px 8px 10px;padding:6px;border:4px solid #cbd5e1;border-radius:12px;background:#64748b;box-shadow:0 10px 28px rgba(0,0,0,.6),inset 0 0 12px rgba(255,255,255,.3)}
+.s777-col{display:grid;grid-template-rows:repeat(3,1fr);gap:3px;background:linear-gradient(180deg,#f8fafc,#cbd5e1,#f8fafc);border-radius:6px;padding:2px;overflow:hidden}
+.s777-cell{display:grid;place-items:center;padding:3px;border-radius:6px;overflow:hidden}
+.s777-cell.is-win{background:rgba(255,224,102,.32);box-shadow:inset 0 0 0 3px #facc15,0 0 14px #facc15;animation:slotWinPop .36s ease infinite alternate}
+.s777-sym-svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.s777-reels.is-spinning .s777-cell{animation:slotBlurPulse .1s linear infinite alternate}
+
+@media(prefers-reduced-motion:reduce){
+  .fg-main-grid.is-spinning .fg-cell,.sa-reels.is-spinning .sa-cell,.s777-reels.is-spinning .s777-cell,.slot-spin-orb.is-spinning svg{animation:none}
+}
 
 .admin-announcement-form input.admin-announcement-heading,
 .admin-announcement-form textarea.admin-announcement-body{display:block;width:100%;box-sizing:border-box}

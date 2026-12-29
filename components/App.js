@@ -154,7 +154,8 @@ import { tick } from '../lib/tick'
 import { GAMES } from './meta'
 
 import { Dice, Limbo, Mines, Keno, Flip, Crash, Color, ColorPeriodTabs } from './Games'
-import { SlotGame } from './Slots'
+import { SlotExperience } from './Slots'
+import { isSlotGame } from '../lib/slot-games.mjs'
 
 import { Wallet, Support, Activity, ActivityHistory, GameStatistics, NotificationCenter, AccountHub, PromotionHub, HubIcon, Vault, Wager, Bonus, Referral, Profile, Settings } from './Pages'
 
@@ -162,7 +163,7 @@ import { Wallet, Support, Activity, ActivityHistory, GameStatistics, Notificatio
 
 const COMP = {
   dice: Dice, limbo: Limbo, mines: Mines, keno: Keno, flip: Flip, crash: Crash, color: Color,
-  fruit_fiesta: SlotGame, mythic_reels: SlotGame, neon_777: SlotGame
+  fortune_gems: SlotExperience, super_ace: SlotExperience, fruit_mania: SlotExperience, strike_777: SlotExperience
 }
 
 const GAME_ART = {
@@ -173,9 +174,10 @@ const GAME_ART = {
   limbo: '/games/limbo.png',
   keno: '/games/keno.png',
   flip: '/games/flip.png',
-  fruit_fiesta: '/games/fruit-fiesta.svg',
-  mythic_reels: '/games/mythic-reels.svg',
-  neon_777: '/games/neon-777.svg'
+  fortune_gems: '/games/fortune-gems.svg',
+  super_ace: '/games/super-ace.svg',
+  fruit_mania: '/games/fruit-mania.svg',
+  strike_777: '/games/strike-777.svg'
 }
 
 const OTHER_HOME_GAMES = [
@@ -993,6 +995,10 @@ function Main() {
   }
 
   const Game = COMP[game]
+  const inSlotFullPage = view === 'game' && isSlotGame(game)
+  if (inSlotFullPage) {
+    return <SlotExperience key={game} game={game} onBack={() => go('home', null)} />
+  }
   const scrollRecentGames = direction => {
     const list = recentListRef.current
     if (list) list.scrollBy({ left: direction * Math.max(list.clientWidth * 0.8, 160), behavior: 'smooth' })
@@ -1106,9 +1112,7 @@ function Main() {
             </div>
 
             <div style={{ marginTop: 10 }}>
-              {game === 'fruit_fiesta' || game === 'mythic_reels' || game === 'neon_777'
-                ? <Game key={game} game={game} amt={amt} periodKey={colorPeriodKey} />
-                : <Game key={game} amt={amt} periodKey={colorPeriodKey} />}
+              <Game key={game} amt={amt} periodKey={colorPeriodKey} />
             </div>
             {game !== 'color' && <GameHistory game={game} />}
 

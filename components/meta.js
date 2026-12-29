@@ -6,9 +6,10 @@ export const GAMES = [
   ['limbo', 'Limbo', '#ff7a18,#ffd200'],
   ['keno', 'Keno', '#6a3df0,#c471ed'],
   ['flip', 'Coin Flip', '#444c5c,#9aa5b8'],
-  ['fruit_fiesta', 'Fruit Fiesta', '#ff5964,#ffca3a'],
-  ['mythic_reels', 'Mythic Reels', '#46237a,#e5a84b'],
-  ['neon_777', 'Neon 777', '#101c53,#24e0de'],
+  ['fortune_gems', 'Fortune Gems', '#b86b00,#ffd04d'],
+  ['super_ace', 'Super Ace Deluxe', '#6b1d0c,#f5b027'],
+  ['fruit_mania', 'Fruit Slot 2', '#d44500,#ffbe0b'],
+  ['strike_777', '777 Strike', '#064f22,#22c55e'],
 ]
 
 export const ICON = {
@@ -19,7 +20,8 @@ export const ICON = {
   limbo: <><path d="M18 70 L50 20 L82 70 L50 58Z" fill="#fff" /><circle cx="50" cy="42" r="6" fill="#ff7a18" /></>,
   keno: <g fill="#fff"><circle cx="30" cy="28" r="7" /><circle cx="50" cy="28" r="7" opacity=".5" /><circle cx="70" cy="28" r="7" /><circle cx="30" cy="48" r="7" opacity=".5" /><circle cx="50" cy="48" r="7" /><circle cx="70" cy="48" r="7" opacity=".5" /><circle cx="30" cy="68" r="7" /><circle cx="50" cy="68" r="7" opacity=".5" /><circle cx="70" cy="68" r="7" /></g>,
   flip: <><circle cx="50" cy="42" r="27" fill="#f2c230" stroke="#fff3b0" strokeWidth="5" /><text x="50" y="52" textAnchor="middle" fontSize="28" fontWeight="800" fill="#6b4a00">H</text></>,
-  fruit_fiesta: <><circle cx="38" cy="43" r="20" fill="#ff5964" stroke="#fff" strokeWidth="3" /><path d="M37 24q4-10 14-9-2 10-14 9" fill="#70c65b" /><circle cx="65" cy="54" r="15" fill="#ffca3a" stroke="#fff" strokeWidth="3" /><path d="M63 40q1-8 9-9" fill="none" stroke="#70c65b" strokeWidth="4" /></>,
-  mythic_reels: <><path d="M28 66 20 34l21-18 25 12 7 28-24 13Z" fill="#773ad2" stroke="#fff" strokeWidth="3" /><path d="m31 43 12-10 11 8-7 12Z" fill="#f2b748" /><circle cx="39" cy="40" r="3" fill="#fff" /><circle cx="54" cy="42" r="3" fill="#fff" /></>,
-  neon_777: <><rect x="17" y="22" width="66" height="48" rx="8" fill="#142450" stroke="#fff" strokeWidth="3" /><text x="50" y="57" textAnchor="middle" fontSize="27" fontWeight="900" fill="#3cf2e6">777</text><path d="M34 22v-8h32v8" fill="none" stroke="#fff" strokeWidth="4" /></>,
+  fortune_gems: <><polygon points="50,14 82,36 70,76 30,76 18,36" fill="#ff2e55" stroke="#ffd04d" strokeWidth="4" /><polygon points="50,28 65,40 60,62 40,62 35,40" fill="#ff8fa3" opacity=".7" /></>,
+  super_ace: <><rect x="22" y="14" width="56" height="72" rx="8" fill="#fff" stroke="#f5b027" strokeWidth="4" /><text x="50" y="60" textAnchor="middle" fontSize="34" fontWeight="900" fill="#111">♠</text></>,
+  fruit_mania: <><rect x="16" y="16" width="68" height="68" rx="14" fill="#ff8c00" stroke="#fff3b0" strokeWidth="4" /><text x="50" y="58" textAnchor="middle" fontSize="22" fontWeight="900" fill="#fff">77</text></>,
+  strike_777: <><rect x="16" y="22" width="68" height="56" rx="10" fill="#064f22" stroke="#ffd000" strokeWidth="4" /><text x="50" y="58" textAnchor="middle" fontSize="26" fontWeight="900" fill="#ffe066">777</text></>,
 }

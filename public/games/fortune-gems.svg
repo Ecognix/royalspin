@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffb84d"/>
+      <stop offset="35%" stop-color="#7c3e12"/>
+      <stop offset="70%" stop-color="#2b1708"/>
+      <stop offset="100%" stop-color="#120902"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#fff4b0"/>
+      <stop offset="45%" stop-color="#ff9900" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ff6600" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff1a8"/>
+      <stop offset="35%" stop-color="#f7b731"/>
+      <stop offset="70%" stop-color="#b86b00"/>
+      <stop offset="100%" stop-color="#ffe07a"/>
+    </linearGradient>
+    <linearGradient id="ruby" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff8fa3"/>
+      <stop offset="45%" stop-color="#e5093a"/>
+      <stop offset="100%" stop-color="#6b0018"/>
+    </linearGradient>
+    <linearGradient id="sapphire" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8be9ff"/>
+      <stop offset="45%" stop-color="#0077ff"/>
+      <stop offset="100%" stop-color="#002b70"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="480" fill="url(#bg)"/>
+  <circle cx="180" cy="110" r="170" fill="url(#sun)"/>
+  <!-- Temple silhouette -->
+  <path d="M0 240 L50 240 L60 190 L90 190 L98 150 L115 150 L125 190 L145 190 L165 110 L180 85 L195 110 L215 190 L235 190 L245 150 L262 150 L270 190 L300 190 L310 240 L360 240 L360 310 L0 310 Z" fill="#4f260b" opacity="0.65"/>
+  <!-- Gold frame -->
+  <rect x="28" y="168" width="304" height="202" rx="18" fill="#1e0f04" stroke="url(#gold)" stroke-width="6"/>
+  <rect x="42" y="182" width="194" height="174" rx="10" fill="#321807" stroke="#d4932a" stroke-width="2"/>
+  <rect x="246" y="182" width="72" height="174" rx="10" fill="#2c1205" stroke="#f7b731" stroke-width="3"/>
+  <!-- Gems -->
+  <g transform="translate(88,232)">
+    <polygon points="0,-32 28,-12 20,26 -20,26 -28,-12" fill="url(#ruby)" stroke="#ffd6e0" stroke-width="2.5"/>
+    <polygon points="0,-20 14,-8 10,12 -10,12 -14,-8" fill="#ff4d6d" opacity="0.65"/>
+  </g>
+  <g transform="translate(182,232)">
+    <polygon points="0,-32 26,-16 26,16 0,32 -26,16 -26,-16" fill="url(#sapphire)" stroke="#b3f0ff" stroke-width="2.5"/>
+    <polygon points="0,-18 14,-8 14,8 0,18 -14,8 -14,-8" fill="#33b5ff" opacity="0.6"/>
+  </g>
+  <!-- Golden Mask -->
+  <g transform="translate(135,308)">
+    <ellipse cx="0" cy="0" rx="44" ry="34" fill="url(#gold)" stroke="#613300" stroke-width="3"/>
+    <circle cx="-15" cy="-6" r="6" fill="#ff2e4c"/>
+    <circle cx="15" cy="-6" r="6" fill="#ff2e4c"/>
+    <path d="M-16 14 Q0 24 16 14" stroke="#613300" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M-26 -24 L0 -38 L26 -24 L18 -12 L-18 -12 Z" fill="#ffe07a" stroke="#613300" stroke-width="2"/>
+  </g>
+  <!-- Multiplier tile -->
+  <rect x="252" y="236" width="60" height="66" rx="10" fill="#752000" stroke="url(#gold)" stroke-width="3"/>
+  <text x="282" y="278" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="24" font-weight="900" fill="#ffe066">15×</text>
+  <text x="282" y="218" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="16" font-weight="900" fill="#ffd43b" opacity="0.7">10×</text>
+  <text x="282" y="330" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="16" font-weight="900" fill="#ffd43b" opacity="0.7">5×</text>
+  <!-- Title -->
+  <text x="180" y="76" text-anchor="middle" font-family="Georgia,serif" font-size="38" font-weight="900" fill="url(#gold)" stroke="#3d1800" stroke-width="4" paint-order="stroke">FORTUNE</text>
+  <text x="180" y="122" text-anchor="middle" font-family="Georgia,serif" font-size="44" font-weight="900" fill="url(#gold)" stroke="#3d1800" stroke-width="4" paint-order="stroke">GEMS</text>
+  <!-- Badge -->
+  <rect x="92" y="394" width="176" height="36" rx="18" fill="url(#gold)" stroke="#5c2d00" stroke-width="2"/>
+  <text x="180" y="418" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="15" font-weight="900" fill="#2c1200">MULTIPLIER REEL</text>
+</svg>
