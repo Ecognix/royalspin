@@ -4350,3 +4350,48 @@ b.negative{
 @media(prefers-reduced-motion:reduce){
   .sa-hdrum-track,.sa-row-viewport.is-landed .sa-row-static{animation:none}
 }
+
+/* =========================================================================
+   MOBILE TOUCH-SCROLL FIX: Scroll smoothly from ANYWHERE on the screen
+   (left, center, or right — including directly on top of game cards/buttons)
+   ========================================================================= */
+html,
+body{
+  overflow-x:clip !important;
+  overflow-y:auto !important;
+  touch-action:pan-y !important;
+  overscroll-behavior-x:none !important;
+  overscroll-behavior-y:auto !important;
+  -webkit-overflow-scrolling:touch;
+}
+.player-shell:not(.admin-shell){
+  overflow-x:clip !important;
+  overflow-y:visible !important;
+  touch-action:pan-y !important;
+}
+.player-shell:not(.admin-shell) main{
+  touch-action:pan-y !important;
+}
+/* Ensure buttons/cards never block vertical page drags on Android/iOS */
+.player-shell:not(.admin-shell) button,
+.player-shell:not(.admin-shell) a,
+.player-shell:not(.admin-shell) .home-game-card,
+.player-shell:not(.admin-shell) .slot-home-card,
+.player-shell:not(.admin-shell) .lottery-game-card,
+.player-shell:not(.admin-shell) .card{
+  touch-action:pan-y !important;
+}
+/* Horizontal scrollers still allow BOTH left/right swipe AND vertical page scroll */
+.recent-game-list,
+.recent-game-list .home-game-card,
+.color-history-table-scroll{
+  touch-action:pan-x pan-y !important;
+}
+/* Keep overlays/modals/support chat independently scrollable */
+.support-messages,
+.wallet-pay-scroll,
+.color-instructions,
+.slot-modal-body{
+  touch-action:pan-y !important;
+  -webkit-overflow-scrolling:touch;
+}

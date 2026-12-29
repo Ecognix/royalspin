@@ -705,30 +705,18 @@ export default function App() {
   useEffect(() => {
     setOk(true)
     const blockGesture = (e) => e.preventDefault()
-    const blockPinchTouch = (e) => {
-      if (e.touches && e.touches.length > 1) e.preventDefault()
-    }
     const blockCtrlWheel = (e) => {
       if (e.ctrlKey || e.metaKey) e.preventDefault()
     }
-    let lastTouchEnd = 0
-    const blockDoubleTap = (e) => {
-      const now = Date.now()
-      if (now - lastTouchEnd <= 280 && !['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName)) {
-        e.preventDefault()
-      }
-      lastTouchEnd = now
-    }
+    // Keep touch scrolling 100% native/compositor-driven (no non-passive touchmove/touchend
+    // listeners that break vertical scrolling over cards on mobile browsers).
+    // Pinch & double-tap zoom are blocked via viewport meta + CSS touch-action: pan-y.
     document.addEventListener('gesturestart', blockGesture, { passive: false })
     document.addEventListener('gesturechange', blockGesture, { passive: false })
-    document.addEventListener('touchmove', blockPinchTouch, { passive: false })
-    document.addEventListener('touchend', blockDoubleTap, { passive: false })
     document.addEventListener('wheel', blockCtrlWheel, { passive: false })
     return () => {
       document.removeEventListener('gesturestart', blockGesture)
       document.removeEventListener('gesturechange', blockGesture)
-      document.removeEventListener('touchmove', blockPinchTouch)
-      document.removeEventListener('touchend', blockDoubleTap)
       document.removeEventListener('wheel', blockCtrlWheel)
     }
   }, [])
