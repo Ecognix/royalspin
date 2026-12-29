@@ -1037,10 +1037,7 @@ function Main() {
         <div className="player-header-actions">
           <button className="player-balance" type="button" onClick={() => openWallet('d')}>
             <span className="wallet-pill-icon" aria-hidden="true">₹</span>
-            <span className="wallet-pill-copy">
-              <small>Wallet</small>
-              <b>{u.hide_balance ? '••••' : `₹${f(u.balance)}`}</b>
-            </span>
+            <b className="wallet-pill-amount">{u.hide_balance ? '••••' : `₹${f(u.balance)}`}</b>
             <span className="wallet-pill-plus" aria-hidden="true">+</span>
           </button>
           <button className="player-account-button" type="button" onClick={() => openMessages('notifications')} aria-label="Notifications and announcements"><HubIcon name="notifications" /></button>
