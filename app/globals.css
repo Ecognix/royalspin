@@ -1248,3 +1248,194 @@ body:has(.player-shell){background:radial-gradient(circle at 50% 0%,#261d0b 0%,#
 @media(prefers-reduced-motion:reduce){
   .s777-drum-track,.fg-col-strip.is-rolling,.fg-mult-reel.is-rolling,.sa-col-strip.is-rolling,.mc-num-reel.is-rolling,.mc-special-reel.is-rolling{animation:none}
 }
+
+/* =========================================================================
+   BOTTOM BAR ACTIVE SELECTION — PERFECT, CENTERED, NEVER OVERFLOWS
+   ========================================================================= */
+.player-nav.sm-floating-nav{
+  overflow:hidden !important;
+}
+.player-nav.sm-floating-nav button{
+  position:relative;
+  min-width:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  margin:0;
+  border:0;
+  outline:none;
+  border-radius:10px;
+}
+.player-nav.sm-floating-nav button::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:26%;
+  right:26%;
+  height:3px;
+  border-radius:0 0 4px 4px;
+  background:#f5b727;
+  transform:scaleX(0);
+  transition:transform .2s cubic-bezier(.22,1,.36,1);
+}
+.player-nav.sm-floating-nav button.active::after{
+  transform:scaleX(1);
+}
+.player-nav.sm-floating-nav button:active:not(:disabled){
+  transform:scale(.95);
+}
+.player-nav.sm-floating-nav button>span{
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:28px;
+  border-radius:8px;
+  transition:background .18s ease,color .18s ease;
+}
+.player-nav.sm-floating-nav button.active>span{
+  background:rgba(245,183,39,.14);
+  color:#f5b727;
+}
+.player-nav.sm-floating-nav button.nav-center-home>span{
+  width:34px;
+  height:28px;
+  border-radius:8px;
+  background:rgba(245,183,39,.1);
+  color:#e5c36b;
+}
+.player-nav.sm-floating-nav button.nav-center-home.active>span{
+  background:linear-gradient(180deg,#ffe07a,#f5b727);
+  color:#1f1200;
+}
+
+/* =========================================================================
+   COMPLETE REMOVAL OF ALL REMAINING RED / PINK / OLD WHITE SURFACES
+   ========================================================================= */
+.player-shell:not(.admin-shell) .rewards-hero,
+.player-shell:not(.admin-shell) .agency-hero,
+.player-shell:not(.admin-shell) .auth-brand,
+.player-shell:not(.admin-shell) .auth-intro{
+  background:linear-gradient(135deg,#2a1f0a 0%,#16130d 65%,#b47b14 170%) !important;
+  border:1px solid rgba(245,183,39,.38) !important;
+  color:#fff !important;
+}
+.player-shell:not(.admin-shell) .rewards-actions button{
+  background:linear-gradient(180deg,#ffe07a,#f5b727) !important;
+  color:#1f1200 !important;
+  font-weight:700 !important;
+}
+.player-shell:not(.admin-shell) .reward-event,
+.player-shell:not(.admin-shell) .agency-stat,
+.player-shell:not(.admin-shell) .agency-invite,
+.player-shell:not(.admin-shell) .promotion-grid button,
+.player-shell:not(.admin-shell) .bonus-claim-card,
+.player-shell:not(.admin-shell) .statistics-total,
+.player-shell:not(.admin-shell) .statistics-game,
+.player-shell:not(.admin-shell) .notification-card{
+  background:#17171e !important;
+  color:#f9fafb !important;
+  border:1px solid rgba(245,183,39,.2) !important;
+}
+.player-shell:not(.admin-shell) .agency-stat strong,
+.player-shell:not(.admin-shell) .statistics-total strong,
+.player-shell:not(.admin-shell) .statistics-game>div strong.statistics-winning,
+.player-shell:not(.admin-shell) .bonus-claim-card>strong,
+.player-shell:not(.admin-shell) .notification-card-heading>span{
+  color:#ffd04d !important;
+}
+.player-shell:not(.admin-shell) .agency-invite>button,
+.player-shell:not(.admin-shell) .agency-section-heading button,
+.player-shell:not(.admin-shell) .wallet-upi button,
+.player-shell:not(.admin-shell) .wallet-history-heading button,
+.player-shell:not(.admin-shell) .wallet-channel-icon,
+.player-shell:not(.admin-shell) .promotion-grid button span,
+.player-shell:not(.admin-shell) .statistics-game h3>span,
+.player-shell:not(.admin-shell) .bonus-claim-icon{
+  background:rgba(245,183,39,.15) !important;
+  color:#ffd04d !important;
+  border:1px solid rgba(245,183,39,.28) !important;
+}
+.player-shell:not(.admin-shell) .agency-invite .agency-copy-link,
+.player-shell:not(.admin-shell) .statistics-periods button.selected,
+.player-shell:not(.admin-shell) .notification-tabs button.selected,
+.player-shell:not(.admin-shell) .color-period-tabs button.selected,
+.player-shell:not(.admin-shell) .wallet-tabs button.selected{
+  background:linear-gradient(180deg,#ffe07a,#f5b727) !important;
+  color:#1f1200 !important;
+  border-color:#f5b727 !important;
+  font-weight:700 !important;
+}
+.player-shell:not(.admin-shell) .wallet-tabs button{
+  background:#0d0d11 !important;
+  color:#e5e7eb !important;
+  border:1px solid rgba(245,183,39,.25) !important;
+}
+.player-shell:not(.admin-shell) .wallet-channel,
+.player-shell:not(.admin-shell) .wallet-amount-grid button,
+.player-shell:not(.admin-shell) .statistics-periods button,
+.player-shell:not(.admin-shell) .notification-tabs button,
+.player-shell:not(.admin-shell) .color-period-tabs button,
+.player-shell:not(.admin-shell) .history-filters select,
+.player-shell:not(.admin-shell) .history-filters input,
+.player-shell:not(.admin-shell) .page-title button,
+.player-shell:not(.admin-shell) .activity-pagination button{
+  background:#0f0f14 !important;
+  color:#e5e7eb !important;
+  border:1px solid rgba(245,183,39,.24) !important;
+}
+.player-shell:not(.admin-shell) .wallet-channel.selected,
+.player-shell:not(.admin-shell) .wallet-amount-grid button.selected{
+  border-color:#f5b727 !important;
+  background:rgba(245,183,39,.14) !important;
+  color:#ffd86b !important;
+}
+.player-shell:not(.admin-shell) .wallet-request-status{
+  background:rgba(245,183,39,.15) !important;
+  color:#ffd04d !important;
+}
+.player-shell:not(.admin-shell) .wallet-request-status.status-rejected{
+  background:rgba(239,68,68,.16) !important;
+  color:#f87171 !important;
+}
+.player-shell:not(.admin-shell) .wallet-request-status.completed{
+  background:rgba(34,197,94,.16) !important;
+  color:#4ade80 !important;
+}
+.player-shell:not(.admin-shell) .game-history-header,
+.player-shell:not(.admin-shell) .red-table-head{
+  background:linear-gradient(90deg,#2a1f0a,#1a1610) !important;
+  color:#ffd86b !important;
+  border-bottom:1px solid rgba(245,183,39,.3) !important;
+}
+.player-shell:not(.admin-shell) .chips button.on{
+  background:rgba(245,183,39,.18) !important;
+  color:#ffd04d !important;
+  border:1px solid rgba(245,183,39,.5) !important;
+}
+.player-shell:not(.admin-shell) .av{
+  background:linear-gradient(135deg,#f5b727,#a66300) !important;
+  color:#1f1200 !important;
+}
+.player-notification-layer:not(.admin-theme){
+  --bg:#0d0d11;
+  --c1:#17171e;
+  --c2:#23232d;
+  --tx:#f9fafb;
+  --mut:#a1a1aa;
+  --ac:#f5b727;
+  --win:#22c55e;
+  --bad:#ef4444;
+  --ln:rgba(245,183,39,.32);
+}
+.player-shell:not(.admin-shell) .page-error,
+.player-shell:not(.admin-shell) .support-error{
+  background:rgba(239,68,68,.14) !important;
+  border-color:rgba(239,68,68,.4) !important;
+  color:#fca5a5 !important;
+}
+.player-shell:not(.admin-shell) .support-launcher{
+  background:linear-gradient(135deg,#ffe07a,#f5b727) !important;
+  color:#1f1200 !important;
+  border:2px solid #0d0d11 !important;
+  bottom:calc(88px + env(safe-area-inset-bottom,0px)) !important;
+}
