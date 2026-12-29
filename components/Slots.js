@@ -436,6 +436,7 @@ function FortuneGemsGame({ meta, sound, onOpenInfo, onWinBanner }) {
     ['a_gold', 'k_gold', 'q_gold']
   ])
   const [multStrip, setMultStrip] = useState([10, 15, 5])
+  const [multDrum, setMultDrum] = useState(() => Array.from({ length: 12 }, () => randItem(FG_MULT_STANDARD)))
   const [rollingCols, setRollingCols] = useState([false, false, false, false])
   const [landedCols, setLandedCols] = useState([false, false, false, false])
   const [spinning, setSpinning] = useState(false)
@@ -478,8 +479,8 @@ function FortuneGemsGame({ meta, sound, onOpenInfo, onWinBanner }) {
     timersRef.current.forEach(clearTimeout)
     timersRef.current = []
 
-    // Each column spins independently and brakes smoothly one-by-one!
-    const stops = turbo ? [240, 360, 480, 620] : [480, 720, 960, 1300]
+    // Left 3×3 columns settle first; right multiplier drum rolls slower & stops with dramatic delay!
+    const stops = turbo ? [240, 360, 480, 1080] : [480, 720, 960, 2050]
 
     for (let c = 0; c < 3; c++) {
       ivRefs.current[c] = setInterval(() => {
@@ -494,12 +495,9 @@ function FortuneGemsGame({ meta, sound, onOpenInfo, onWinBanner }) {
       }, stops[c]))
     }
 
-    // 4th Multiplier Reel stops last with anticipation!
-    ivRefs.current[3] = setInterval(() => {
-      setMultStrip([randItem(multPool), randItem(multPool), randItem(multPool)])
-    }, 65)
+    // 4th Multiplier Reel: continuous Vegas-style vertical drum strip, slower dramatic stop
+    setMultDrum(Array.from({ length: 12 }, () => randItem(multPool)))
     timersRef.current.push(setTimeout(() => {
-      clearInterval(ivRefs.current[3])
       setMultStrip(next.multStrip)
       setRollingCols([false, false, false, false])
       setLandedCols([false, false, false, true])
@@ -573,13 +571,25 @@ function FortuneGemsGame({ meta, sound, onOpenInfo, onWinBanner }) {
             ))}
           </div>
 
-          <div className={`fg-mult-reel${rollingCols[3] ? ' is-rolling' : ''}${landedCols[3] ? ' is-landed' : ''}`}>
-            {multStrip.map((m, idx) => (
-              <div key={idx} className={`fg-mult-tile${idx === 1 ? ' is-center' : ''}`}>
-                {idx === 1 && extraBet && <span className="fg-mult-ex">EX</span>}
-                <strong>{m}×</strong>
+          <div className={`fg-mult-viewport${landedCols[3] ? ' is-landed' : ''}`}>
+            {rollingCols[3] ? (
+              <div className="fg-mult-drum-track">
+                {multDrum.map((m, idx) => (
+                  <div key={idx} className="fg-mult-drum-tile">
+                    <strong>{m}×</strong>
+                  </div>
+                ))}
               </div>
-            ))}
+            ) : (
+              <div className="fg-mult-reel-static">
+                {multStrip.map((m, idx) => (
+                  <div key={idx} className={`fg-mult-tile${idx === 1 ? ' is-center' : ''}`}>
+                    {idx === 1 && extraBet && <span className="fg-mult-ex">EX</span>}
+                    <strong>{m}×</strong>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -617,6 +627,7 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
     [{ id: 'ace' }, { id: 'king' }, { id: 'queen' }, { id: 'jack' }, { id: 'club' }]
   ])
   const [rollingCols, setRollingCols] = useState([false, false, false, false, false])
+  const [rowDirs, setRowDirs] = useState(['ltr', 'rtl', 'ltr', 'rtl'])
   const [activeLadderIdx, setActiveLadderIdx] = useState(0)
   const [freeSpinsLeft, setFreeSpinsLeft] = useState(0)
   const [spinning, setSpinning] = useState(false)
@@ -652,7 +663,8 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
     setWinAmount(0)
     setWinCells(new Set())
     setActiveLadderIdx(0)
-    setComboText(buyBonus ? 'BONUS SPIN!' : '')
+    setComboText(buyBonus ? 'BONUS!' : '')
+    setRowDirs(Array.from({ length: 4 }, () => (Math.random() < 0.5 ? 'ltr' : 'rtl')))
     setRollingCols([true, true, true, true, true])
     playSlotSfx('spin', sound)
 
@@ -729,9 +741,9 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
   return (
     <div className="sa-stage">
       <div className="sa-header">
+        {comboText && <span className="sa-combo-badge sa-combo-left">{comboText}</span>}
         <div className="sa-title-wrap">
           <img src={meta.logo} alt={meta.title} className="slot-header-logo-img sa-logo-img" />
-          {comboText && <span className="sa-combo-badge">{comboText}</span>}
         </div>
         <button
           type="button"
@@ -758,20 +770,28 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
         <b className="sa-mini-wild blue">WILD</b>
       </div>
 
-      <div className="sa-reels-cols">
-        {[0, 1, 2, 3, 4].map(c => (
-          <div key={c} className={`sa-col-strip${rollingCols[c] ? ' is-rolling' : ''}`}>
-            {[0, 1, 2, 3].map(r => {
-              const cell = grid[r][c]
-              const hit = winCells.has(`${r}:${c}`)
-              return (
-                <div key={`${r}:${c}`} className={`sa-cell${hit ? ' is-win' : ''}`}>
-                  <SuperAceCard id={cell.id} gold={cell.gold} />
-                </div>
-              )
-            })}
-          </div>
-        ))}
+      <div className="sa-reels-rows">
+        {[0, 1, 2, 3].map(r => {
+          const isRowRolling = rollingCols.some(Boolean)
+          const dir = rowDirs[r] || (r % 2 === 0 ? 'ltr' : 'rtl')
+          return (
+            <div
+              key={r}
+              className={`sa-row-strip${isRowRolling ? ` is-rolling-row dir-${dir}` : ''}`}
+              style={{ animationDuration: `${0.32 + r * 0.04}s` }}
+            >
+              {[0, 1, 2, 3, 4].map(c => {
+                const cell = grid[r][c]
+                const hit = winCells.has(`${r}:${c}`)
+                return (
+                  <div key={`${r}:${c}`} className={`sa-cell${hit ? ' is-win' : ''}`}>
+                    <SuperAceCard id={cell.id} gold={cell.gold} />
+                  </div>
+                )
+              })}
+            </div>
+          )
+        })}
       </div>
 
       <MarketControlBar
