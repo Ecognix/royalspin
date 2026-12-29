@@ -4141,3 +4141,137 @@ b.negative{
   letter-spacing:2px !important;
   color:#ffffff !important;
 }
+
+/* =========================================================================
+   REDESIGNED PROFILE STATS PAGE (Obsidian · Gold · White)
+   ========================================================================= */
+.profile-stats-page{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.profile-stats-hero{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:18px 16px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#2a200b 0%,#16141a 60%,#704c0f 175%);
+  border:1.5px solid rgba(245,183,39,.44);
+  box-shadow:0 8px 24px rgba(0,0,0,.38);
+}
+.profile-stats-avatar{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#ffe484,#f5b727);
+  color:#141008;
+  font-size:22px;
+  font-weight:700;
+  flex-shrink:0;
+}
+.profile-stats-id{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.profile-stats-id b{
+  font-size:17px;
+  color:#fff;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.profile-stats-id small{
+  font-size:12px;
+  color:#e5d3a3;
+}
+.profile-kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+.profile-kpi-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  padding:14px 8px;
+  border-radius:14px;
+  background:#17171e;
+  border:1px solid rgba(245,183,39,.26);
+  text-align:center;
+}
+.profile-kpi-card small{
+  font-size:11px;
+  color:#d4d4dc;
+}
+.profile-kpi-card strong{
+  font-size:22px;
+  font-weight:600;
+  color:#ffe07a;
+}
+.profile-pnl-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:16px;
+  border-radius:16px;
+  background:#17171e;
+  border:1px solid rgba(245,183,39,.28);
+}
+.profile-pnl-card small{
+  display:block;
+  font-size:12px;
+  color:#d4d4dc;
+  margin-bottom:4px;
+}
+.profile-pnl-card strong{
+  font-size:26px;
+  font-weight:600;
+  line-height:1.1;
+}
+.profile-pnl-badge{
+  padding:5px 11px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.9px;
+  white-space:nowrap;
+}
+.profile-pnl-badge.is-up{
+  background:rgba(34,197,94,.16);
+  border:1px solid rgba(34,197,94,.42);
+  color:#4ade80;
+}
+.profile-pnl-badge.is-down{
+  background:rgba(239,68,68,.16);
+  border:1px solid rgba(239,68,68,.42);
+  color:#f87171;
+}
+.profile-info-card{
+  display:flex;
+  flex-direction:column;
+  padding:6px 14px;
+  border-radius:16px;
+  background:#17171e;
+  border:1px solid rgba(245,183,39,.22);
+}
+.profile-info-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  font-size:13px;
+}
+.profile-info-row:last-child{border-bottom:0}
+.profile-info-row span{color:#d4d4dc}
+.profile-info-row b{color:#fff;font-weight:500}

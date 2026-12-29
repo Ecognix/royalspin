@@ -1895,13 +1895,58 @@ export function Referral({ u }) {
 }
 
 export function Profile({ u, me }) {
+  const totalBets = Number(u.total_bets || 0)
+  const totalWins = Number(u.total_wins || 0)
+  const winRate = totalBets > 0 ? Math.round((totalWins / totalBets) * 100) : 0
+  const pnl = Number(u.pnl || 0)
+  const initial = String(u.username || u.name || 'P').slice(0, 1).toUpperCase()
+
   return (
-    <div className="card"><b>Profile</b>
-      <p>Phone: <b>{u.phone}</b></p>
-      <p>Name: <b>{u.name}</b></p>
-      <p>Total Bets: <b>{u.total_bets || 0}</b></p>
-      <p>Total Wins: <b>{u.total_wins || 0}</b></p>
-      <p>Total PnL: <b style={{ color: (u.pnl || 0) >= 0 ? 'var(--ac)' : 'var(--bad)' }}>₹{f(u.pnl || 0)}</b></p>
+    <div className="profile-stats-page">
+      <div className="page-title"><div><h2>Profile Stats</h2><p>Your account overview and performance.</p></div></div>
+
+      <section className="profile-stats-hero">
+        <div className="profile-stats-avatar">{initial}</div>
+        <div className="profile-stats-id">
+          <b>{u.username || u.name || 'SpinMaster Player'}</b>
+          <small>+91 {u.phone}</small>
+        </div>
+        <span className="account-tier">PLAYER</span>
+      </section>
+
+      <section className="profile-kpi-grid">
+        <div className="profile-kpi-card">
+          <small>Total Bets</small>
+          <strong>{totalBets}</strong>
+        </div>
+        <div className="profile-kpi-card">
+          <small>Total Wins</small>
+          <strong>{totalWins}</strong>
+        </div>
+        <div className="profile-kpi-card">
+          <small>Win Rate</small>
+          <strong>{winRate}%</strong>
+        </div>
+      </section>
+
+      <section className="profile-pnl-card">
+        <div>
+          <small>Total Profit / Loss (PnL)</small>
+          <strong className={pnl >= 0 ? 'positive' : 'negative'}>
+            {pnl >= 0 ? '+' : '−'}₹{f(Math.abs(pnl))}
+          </strong>
+        </div>
+        <span className={`profile-pnl-badge${pnl >= 0 ? ' is-up' : ' is-down'}`}>
+          {pnl >= 0 ? 'IN PROFIT' : 'NET LOSS'}
+        </span>
+      </section>
+
+      <section className="profile-info-card">
+        <div className="profile-info-row"><span>Phone Number</span><b>+91 {u.phone}</b></div>
+        <div className="profile-info-row"><span>Display Name</span><b>{u.username || u.name || '—'}</b></div>
+        <div className="profile-info-row"><span>Wallet Balance</span><b>₹{f(u.balance || 0)}</b></div>
+        <div className="profile-info-row"><span>Total Wagered</span><b>₹{f(u.total_wagered || 0)}</b></div>
+      </section>
     </div>
   )
 }
