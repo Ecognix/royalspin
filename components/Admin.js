@@ -638,9 +638,15 @@ function Login({ onIn }) {
   const go = async () => {
     setLoading(true)
     try {
-      const adminPhones = ['9999999999', '8888888888', '7777777777', '6666666666']
-      const phone = adminPhones[parseInt(id) - 1] || id
-      const res = await adminLogin(phone, pw)
+      const rawId = id.trim().toLowerCase()
+      const idMap = {
+        '1': '9999999999', 'admin1': '9999999999', 'aseesh': '9999999999', '9999999999': '9999999999',
+        '2': '8888888888', 'admin2': '8888888888', 'aditya': '8888888888', '8888888888': '8888888888',
+        '3': '7777777777', 'admin3': '7777777777', 'arnab': '7777777777', '7777777777': '7777777777',
+        '4': '6666666666', 'admin4': '6666666666', '6666666666': '6666666666'
+      }
+      const phone = idMap[rawId] || id.trim()
+      const res = await adminLogin(phone, pw.trim())
       if (res.error) return toast(res.error)
       onIn()
     } finally {
@@ -651,7 +657,7 @@ function Login({ onIn }) {
   return (
     <div className="auth"><div className="card">
       <div className="logo" style={{ fontSize: 20 }}>Admin Console</div><p className="small">Authorized access only.</p>
-      <label>Admin ID (1-4)</label><input autoComplete="off" value={id} onChange={(e) => setId(e.target.value)} />
+      <label>Admin ID (1–3, username, or phone)</label><input autoComplete="off" value={id} onChange={(e) => setId(e.target.value)} />
       <label>Password</label><input type="password" value={pw} onChange={(e) => setPw(e.target.value)} />
       <button className="p" style={{ width: '100%', marginTop: 14 }} onClick={go} disabled={loading}>
         {loading ? '...' : 'Sign in'}
