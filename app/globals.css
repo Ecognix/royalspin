@@ -3475,3 +3475,53 @@ button,a,input,select,textarea{
   background:rgba(0,0,0,.32) !important;
   color:var(--win-accent) !important;
 }
+
+/* =========================================================================
+   WIN GO INSIDE ARCADE FULLSCREEN: GOLDEN TIMER TAB & THEME HISTORY HEADER
+   ========================================================================= */
+.arcade-fullscreen .color-period-tabs button,
+.color-period-tabs button{
+  background:#15181b !important;
+  color:#e5e7eb !important;
+  border:1.5px solid rgba(245,183,39,.28) !important;
+}
+.arcade-fullscreen .color-period-tabs button.selected,
+.color-period-tabs button.selected{
+  background:linear-gradient(180deg,#ffe484 0%,#f5b727 65%,#d49000 100%) !important;
+  border-color:#fff3a0 !important;
+  color:#141008 !important;
+  box-shadow:0 4px 14px rgba(245,183,39,.35) !important;
+}
+.arcade-fullscreen .color-period-tabs button.selected span,
+.arcade-fullscreen .color-period-tabs button.selected strong,
+.color-period-tabs button.selected span,
+.color-period-tabs button.selected strong{
+  color:#141008 !important;
+  opacity:1 !important;
+}
+.arcade-fullscreen .game-history-header,
+.game-history-header{
+  background:linear-gradient(90deg,#123528 0%,#1f1a0d 55%,#2e230c 100%) !important;
+  border-bottom:1px solid rgba(245,183,39,.38) !important;
+  color:#ffe07a !important;
+}
+.arcade-fullscreen .game-history-header b,
+.game-history-header b{
+  color:#ffe07a !important;
+}
+.arcade-fullscreen .game-history-header button,
+.game-history-header button{
+  background:rgba(245,183,39,.18) !important;
+  color:#ffe07a !important;
+  border:1px solid rgba(245,183,39,.35) !important;
+}
+.arcade-fullscreen .red-table-head,
+.red-table-head{
+  background:linear-gradient(90deg,#123528 0%,#1f1a0d 55%,#2e230c 100%) !important;
+  color:#ffe07a !important;
+  border-bottom:1px solid rgba(245,183,39,.3) !important;
+}
+.arcade-fullscreen .red-table-head th,
+.red-table-head th{
+  color:#ffe07a !important;
+}
