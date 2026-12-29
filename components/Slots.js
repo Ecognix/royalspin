@@ -10,6 +10,11 @@ import {
   FG_SYMBOLS,
   FRUIT_BET_BOXES,
   FRUIT_BOARD,
+  MC_REEL_1,
+  MC_REEL_2,
+  MC_REEL_3,
+  MC_SPECIAL_REEL,
+  MC_WHEEL_PRIZES,
   SA_MULTIPLIERS_BASE,
   SA_MULTIPLIERS_FREE,
   SA_SYMBOLS,
@@ -21,6 +26,7 @@ import {
   getFruitBoardCoords,
   makeFortuneGemsSpin,
   makeFruitBoardTarget,
+  makeMoneyComingSpin,
   makeStrike777Spin,
   makeSuperAceSpin
 } from '../lib/slot-games.mjs'
@@ -31,24 +37,26 @@ import {
   SuperAceCard,
   playSlotSfx
 } from './SlotArt'
+import { SpinMasterLogo } from './SpinMasterLogo'
 
 const randItem = (arr) => arr[Math.floor(Math.random() * arr.length)]
 
 // =========================================================================
-// Splash Loading Screen (Royal Spin Logo + Golden Progress Bar)
+// Splash Loading Screen (SpinMaster 123 Logo + Original Game Wordmark Logo)
 // =========================================================================
 function SlotSplashLoader({ meta, progress }) {
   return (
     <div className={`slot-splash theme-${meta.theme}`} role="status" aria-live="polite">
       <div className="slot-splash-backdrop" />
       <div className="slot-splash-content">
-        <div className="slot-splash-brand">
-          <span className="slot-splash-spade">♠</span>
-          <span className="slot-splash-brand-text">ROYAL SPIN</span>
+        <div className="slot-splash-brand-wrap">
+          <SpinMasterLogo size="sm" centered />
         </div>
 
         <div className="slot-splash-banner">
-          <div className="slot-splash-game-title">{meta.title.toUpperCase()}</div>
+          {meta.logo && (
+            <img src={meta.logo} alt={meta.title} className="slot-splash-game-logo" />
+          )}
           <div className="slot-splash-sub">WIN UP TO</div>
           <div className="slot-splash-maxwin">{meta.maxWinLabel}</div>
           <div className="slot-splash-sub">YOUR BET!</div>
@@ -67,7 +75,7 @@ function SlotSplashLoader({ meta, progress }) {
 }
 
 // =========================================================================
-// Win Banner Overlay (for big/nice hits)
+// Win Banner Overlay
 // =========================================================================
 function BigWinOverlay({ win, bet, onClose }) {
   if (!win || win <= 0) return null
@@ -96,7 +104,7 @@ function SlotInfoModal({ gameKey, meta, onClose }) {
         <div className="slot-modal-body">
           {gameKey === 'fortune_gems' && (
             <>
-              <p>3×3 jewel grid with <b>5 fixed paylines</b> + a dedicated <b>4th Win Multiplier Reel</b> (1× to 25×). Turn on <b>EX Extra Bets</b> (+50% stake) to boost high multipliers and eliminate 1×.</p>
+              <p>3×3 jewel grid with <b>5 fixed paylines</b> + a dedicated <b>4th Win Multiplier Reel</b> (1× to 25×). Turn on <b>EX Extra Bets</b> (+50% stake) to boost high multipliers and remove 1×.</p>
               <div className="slot-modal-grid">
                 {FG_SYMBOLS.map(s => (
                   <div key={s.id} className="slot-modal-item">
@@ -110,7 +118,7 @@ function SlotInfoModal({ gameKey, meta, onClose }) {
           )}
           {gameKey === 'super_ace' && (
             <>
-              <p><b>1,024 Ways to Win</b> across a 5×4 playing card grid. Winning cards vanish and trigger <b>cascading tumbles</b> with progressive multipliers <b>×1 → ×2 → ×3 → ×5 → ×10</b> (Free Spins: <b>×2 → ×20</b>). <b>Gold cards</b> transform into <b>Wild Joker</b> when cleared!</p>
+              <p><b>1,024 Ways to Win</b> across a 5×4 card grid. Winning cards vanish and trigger <b>cascading tumbles</b> with multipliers <b>×1 → ×2 → ×3 → ×5 → ×10</b>. <b>Gold cards</b> transform into <b>Wild Joker</b> when cleared!</p>
               <div className="slot-modal-grid">
                 {SA_SYMBOLS.filter(s => s.pays && Object.keys(s.pays).length).map(s => (
                   <div key={s.id} className="slot-modal-item">
@@ -124,7 +132,7 @@ function SlotInfoModal({ gameKey, meta, onClose }) {
           )}
           {gameKey === 'fruit_mania' && (
             <>
-              <p>Tap any of the <b>8 symbol boxes</b> below to place your bet. Press <b>START</b> to chase the 24-tile marquee track! Landing on a <b>×2 bonus tile</b> doubles that symbol&apos;s payout multiplier.</p>
+              <p>Tap any of the <b>8 symbol boxes</b> below to place your bet. Press <b>START</b> to chase the 24-tile marquee track! Landing on a <b>×2 bonus tile</b> doubles that symbol&apos;s multiplier.</p>
               <div className="slot-modal-grid">
                 {FRUIT_BET_BOXES.map(b => (
                   <div key={b.id} className="slot-modal-item">
@@ -150,6 +158,19 @@ function SlotInfoModal({ gameKey, meta, onClose }) {
               </div>
             </>
           )}
+          {gameKey === 'money_coming' && (
+            <>
+              <p>3 numeric reels read left-to-right to form your win amount (e.g. <b>10 | 0</b> = ₹100)! The <b>4th Special Reel</b> multiplies your win (<b>2× / 5× / 10×</b>) or triggers the <b>Lucky Wheel</b> (₹25 – ₹500) when Bet ≥ ₹5.</p>
+              <div className="slot-modal-grid">
+                {MC_WHEEL_PRIZES.map((p, i) => (
+                  <div key={i} className="slot-modal-item">
+                    <b>Wheel</b>
+                    <span>₹{p}</span>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
         </div>
       </div>
     </div>
@@ -157,7 +178,7 @@ function SlotInfoModal({ gameKey, meta, onClose }) {
 }
 
 // =========================================================================
-// Shared Market-Grade Bottom Control Bar (Settings, Bet, Spin, Auto, Turbo)
+// Shared Market Control Bar — ZERO OVERLAP: WIN cleanly left-aligned!
 // =========================================================================
 function MarketControlBar({
   balance,
@@ -215,9 +236,16 @@ function MarketControlBar({
         </div>
       )}
 
-      <div className="slot-win-strip">
-        <span className="slot-win-label">WIN</span>
-        <strong className={`slot-win-val${win > 0 ? ' is-lit' : ''}`}>₹{f(win || 0)}</strong>
+      {/* Clean single-line status bar ABOVE the controls (zero overlap with SPIN!) */}
+      <div className="slot-status-line">
+        <div className="slot-win-left">
+          <span className="slot-win-label">WIN</span>
+          <strong className={`slot-win-val${win > 0 ? ' is-lit' : ''}`}>₹{f(win || 0)}</strong>
+        </div>
+        <div className="slot-bal-right">
+          <span className="slot-win-label">BAL</span>
+          <strong>₹{f(balance || 0)}</strong>
+        </div>
       </div>
 
       <div className="slot-dock-buttons">
@@ -269,18 +297,12 @@ function MarketControlBar({
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" /></svg>
         </button>
       </div>
-
-      <div className="slot-balance-footer">
-        <span className="slot-lvl-pill">PRO</span>
-        <span>Balance <b>₹{f(balance || 0)}</b></span>
-        <span className="slot-signal" aria-hidden="true">•••</span>
-      </div>
     </div>
   )
 }
 
 // =========================================================================
-// 1. FORTUNE GEMS (3×3 Jewel Grid + 4th Multiplier Reel + EX Bet Toggle)
+// 1. FORTUNE GEMS 3 (Staggered Vertical Reel Strips + Multiplier Reel)
 // =========================================================================
 function FortuneGemsGame({ meta, sound, onOpenInfo, onWinBanner }) {
   const [bet, setBet] = useState(meta.defaultBet)
@@ -291,20 +313,22 @@ function FortuneGemsGame({ meta, sound, onOpenInfo, onWinBanner }) {
     ['a_gold', 'k_gold', 'q_gold']
   ])
   const [multStrip, setMultStrip] = useState([10, 15, 5])
+  const [rollingCols, setRollingCols] = useState([false, false, false, false])
+  const [landedCols, setLandedCols] = useState([false, false, false, false])
   const [spinning, setSpinning] = useState(false)
   const [turbo, setTurbo] = useState(false)
   const [autoLeft, setAutoLeft] = useState(0)
   const [winAmount, setWinAmount] = useState(0)
   const [winCells, setWinCells] = useState(new Set())
-  const timerRef = useRef(null)
-  const ivRef = useRef(null)
+  const timersRef = useRef([])
+  const ivRefs = useRef([])
 
   const totalStake = Number((extraBet ? bet * meta.extraBetFactor : bet).toFixed(2))
   const curUser = user()
 
   useEffect(() => () => {
-    clearInterval(ivRef.current)
-    clearTimeout(timerRef.current)
+    ivRefs.current.forEach(clearInterval)
+    timersRef.current.forEach(clearTimeout)
   }, [])
 
   const spin = useCallback(() => {
@@ -319,14 +343,52 @@ function FortuneGemsGame({ meta, sound, onOpenInfo, onWinBanner }) {
     setSpinning(true)
     setWinAmount(0)
     setWinCells(new Set())
+    setLandedCols([false, false, false, false])
+    setRollingCols([true, true, true, true])
     playSlotSfx('spin', sound)
 
     const allIds = FG_SYMBOLS.map(s => s.id)
     const multPool = extraBet ? FG_MULT_EXTRA : FG_MULT_STANDARD
-    ivRef.current = setInterval(() => {
-      setGrid(Array.from({ length: 3 }, () => Array.from({ length: 3 }, () => randItem(allIds))))
+    ivRefs.current.forEach(clearInterval)
+    timersRef.current.forEach(clearTimeout)
+    timersRef.current = []
+
+    // Each column spins independently and brakes smoothly one-by-one!
+    const stops = turbo ? [240, 360, 480, 620] : [480, 720, 960, 1300]
+
+    for (let c = 0; c < 3; c++) {
+      ivRefs.current[c] = setInterval(() => {
+        setGrid(prev => prev.map(row => row.map((v, colIdx) => (colIdx === c ? randItem(allIds) : v))))
+      }, 65)
+      timersRef.current.push(setTimeout(() => {
+        clearInterval(ivRefs.current[c])
+        setGrid(prev => prev.map((row, r) => row.map((v, colIdx) => (colIdx === c ? next.grid[r][c] : v))))
+        setRollingCols(prev => prev.map((v, i) => (i === c ? false : v)))
+        setLandedCols(prev => prev.map((v, i) => (i === c ? true : v)))
+        playSlotSfx('stop', sound)
+      }, stops[c]))
+    }
+
+    // 4th Multiplier Reel stops last with anticipation!
+    ivRefs.current[3] = setInterval(() => {
       setMultStrip([randItem(multPool), randItem(multPool), randItem(multPool)])
     }, 65)
+    timersRef.current.push(setTimeout(() => {
+      clearInterval(ivRefs.current[3])
+      setMultStrip(next.multStrip)
+      setRollingCols([false, false, false, false])
+      setLandedCols([false, false, false, true])
+      setSpinning(false)
+      playSlotSfx('stop', sound)
+      if (scored.won) {
+        setWinCells(new Set(scored.lines.flatMap(l => l.cells)))
+        setWinAmount(scored.payout)
+        playSlotSfx(scored.payout >= amount * 10 ? 'bigwin' : 'win', sound)
+        if (scored.payout >= amount * 5) onWinBanner(scored.payout, amount)
+        notify({ type: 'win', title: meta.title, message: `Win ₹${f(scored.payout)}`, details: `${scored.lines.length} line(s) × ${scored.reelMult}× reel` })
+      }
+      setAutoLeft(prev => (prev > 0 ? prev - 1 : 0))
+    }, stops[3]))
 
     pay('fortune_gems', amount, scored.payout, undefined, {
       slot_title: meta.title,
@@ -334,35 +396,17 @@ function FortuneGemsGame({ meta, sound, onOpenInfo, onWinBanner }) {
       slot_reel_mult: scored.reelMult,
       extra_bet: extraBet
     })
-
-    timerRef.current = setTimeout(() => {
-      clearInterval(ivRef.current)
-      setGrid(next.grid)
-      setMultStrip(next.multStrip)
-      setSpinning(false)
-      playSlotSfx('stop', sound)
-      if (scored.won) {
-        const cellSet = new Set(scored.lines.flatMap(l => l.cells))
-        setWinCells(cellSet)
-        setWinAmount(scored.payout)
-        playSlotSfx(scored.payout >= amount * 10 ? 'bigwin' : 'win', sound)
-        if (scored.payout >= amount * 5) onWinBanner(scored.payout, amount)
-        notify({ type: 'win', title: meta.title, message: `Win ₹${f(scored.payout)}`, details: `${scored.lines.length} line(s) × ${scored.reelMult}× reel` })
-      }
-      setAutoLeft(prev => (prev > 0 ? prev - 1 : 0))
-    }, turbo ? 420 : 950)
   }, [spinning, totalStake, extraBet, sound, turbo, meta.title, onWinBanner])
 
   useEffect(() => {
     if (autoLeft > 0 && !spinning) {
-      const t = setTimeout(spin, turbo ? 280 : 650)
+      const t = setTimeout(spin, turbo ? 280 : 680)
       return () => clearTimeout(t)
     }
   }, [autoLeft, spinning, spin, turbo])
 
   return (
     <div className="fg-stage">
-      {/* Temple sky header */}
       <div className="fg-temple-hero">
         <div className="fg-temple-glow" />
         <div className="fg-temple-art" aria-hidden="true" />
@@ -377,27 +421,35 @@ function FortuneGemsGame({ meta, sound, onOpenInfo, onWinBanner }) {
             <span>Extra Bets</span>
             <b className="fg-ex-pill">{extraBet ? 'ON' : 'OFF'}</b>
           </button>
-          <span className="fg-ex-hint">{extraBet ? 'High multipliers boosted · 1× removed' : 'Tap to boost Win Multiplier reel'}</span>
+          <span className="fg-ex-hint">{extraBet ? '1× removed · High multipliers boosted' : 'Tap EX to boost multiplier reel'}</span>
         </div>
       </div>
 
-      {/* Main Carved Gold Reel Housing */}
       <div className="fg-machine">
         <div className="fg-machine-topbar">
-          <div className="fg-logo-plate">FORTUNE <span>GEMS</span></div>
+          <div className="fg-logo-plate">
+            <img src={meta.logo} alt={meta.title} className="slot-header-logo-img" />
+          </div>
           <div className="fg-mult-header">WIN<br />MULTIPLIER</div>
         </div>
 
         <div className="fg-reels-wrap">
-          <div className={`fg-main-grid${spinning ? ' is-spinning' : ''}`}>
-            {grid.map((row, r) => row.map((id, c) => (
-              <div key={`${r}:${c}`} className={`fg-cell${winCells.has(`${r}:${c}`) ? ' is-win' : ''}`}>
-                <FortuneGemSymbol id={id} />
+          <div className="fg-main-cols">
+            {[0, 1, 2].map(c => (
+              <div
+                key={c}
+                className={`fg-col-strip${rollingCols[c] ? ' is-rolling' : ''}${landedCols[c] ? ' is-landed' : ''}`}
+              >
+                {[0, 1, 2].map(r => (
+                  <div key={`${r}:${c}`} className={`fg-cell${winCells.has(`${r}:${c}`) ? ' is-win' : ''}`}>
+                    <FortuneGemSymbol id={grid[r][c]} />
+                  </div>
+                ))}
               </div>
-            )))}
+            ))}
           </div>
 
-          <div className={`fg-mult-reel${spinning ? ' is-spinning' : ''}`}>
+          <div className={`fg-mult-reel${rollingCols[3] ? ' is-rolling' : ''}${landedCols[3] ? ' is-landed' : ''}`}>
             {multStrip.map((m, idx) => (
               <div key={idx} className={`fg-mult-tile${idx === 1 ? ' is-center' : ''}`}>
                 {idx === 1 && extraBet && <span className="fg-mult-ex">EX</span>}
@@ -430,7 +482,7 @@ function FortuneGemsGame({ meta, sound, onOpenInfo, onWinBanner }) {
 }
 
 // =========================================================================
-// 2. SUPER ACE DELUXE (5×4 Cards · 1024 Ways · Cascading Multipliers)
+// 2. SUPER ACE DELUXE (5×4 Staggered Reel Scroll + Cascades + Wild Jokers)
 // =========================================================================
 function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
   const [bet, setBet] = useState(meta.defaultBet)
@@ -440,6 +492,7 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
     [{ id: 'ace' }, { id: 'king' }, { id: 'queen' }, { id: 'jack', gold: true }, { id: 'diamond' }],
     [{ id: 'ace' }, { id: 'king' }, { id: 'queen' }, { id: 'jack' }, { id: 'club' }]
   ])
+  const [rollingCols, setRollingCols] = useState([false, false, false, false, false])
   const [activeLadderIdx, setActiveLadderIdx] = useState(0)
   const [freeSpinsLeft, setFreeSpinsLeft] = useState(0)
   const [spinning, setSpinning] = useState(false)
@@ -449,14 +502,14 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
   const [winCells, setWinCells] = useState(new Set())
   const [comboText, setComboText] = useState('')
   const timersRef = useRef([])
-  const ivRef = useRef(null)
+  const ivRefs = useRef([])
 
   const curUser = user()
   const isFree = freeSpinsLeft > 0
   const ladder = isFree ? SA_MULTIPLIERS_FREE : SA_MULTIPLIERS_BASE
 
   useEffect(() => () => {
-    clearInterval(ivRef.current)
+    ivRefs.current.forEach(clearInterval)
     timersRef.current.forEach(clearTimeout)
   }, [])
 
@@ -467,22 +520,35 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
     const placed = placeDemoBet('super_ace', stake)
     if (!placed) { setAutoLeft(0); return }
     const { amount, outcome } = placed
-    const spinFreeMode = isFree || buyBonus
-    const result = makeSuperAceSpin(outcome.won, amount, spinFreeMode, E('super_ace'))
+    const result = makeSuperAceSpin(outcome.won, amount, isFree || buyBonus, E('super_ace'))
 
     setSpinning(true)
     setWinAmount(0)
     setWinCells(new Set())
     setActiveLadderIdx(0)
-    setComboText(buyBonus ? 'BONUS TRIGGERED!' : '')
+    setComboText(buyBonus ? 'BONUS SPIN!' : '')
+    setRollingCols([true, true, true, true, true])
     playSlotSfx('spin', sound)
 
     const poolIds = SA_SYMBOLS.map(s => s.id)
-    ivRef.current = setInterval(() => {
-      setGrid(Array.from({ length: 4 }, () =>
-        Array.from({ length: 5 }, (_, c) => ({ id: randItem(poolIds), gold: c >= 1 && c <= 3 && Math.random() < 0.2 }))
-      ))
-    }, 70)
+    ivRefs.current.forEach(clearInterval)
+    timersRef.current.forEach(clearTimeout)
+    timersRef.current = []
+
+    const stops = turbo ? [180, 260, 340, 420, 500] : [360, 520, 680, 840, 1000]
+    const firstGrid = result.steps[0].grid
+
+    for (let c = 0; c < 5; c++) {
+      ivRefs.current[c] = setInterval(() => {
+        setGrid(prev => prev.map(row => row.map((v, colIdx) => (colIdx === c ? { id: randItem(poolIds), gold: c >= 1 && c <= 3 && Math.random() < 0.2 } : v))))
+      }, 65)
+      timersRef.current.push(setTimeout(() => {
+        clearInterval(ivRefs.current[c])
+        setGrid(prev => prev.map((row, r) => row.map((v, colIdx) => (colIdx === c ? firstGrid[r][c] : v))))
+        setRollingCols(prev => prev.map((v, i) => (i === c ? false : v)))
+        playSlotSfx('stop', sound)
+      }, stops[c]))
+    }
 
     pay('super_ace', amount, result.payout, undefined, {
       slot_title: meta.title,
@@ -491,52 +557,41 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
       buy_bonus: buyBonus
     })
 
-    const delayBase = turbo ? 320 : 680
-    timersRef.current.forEach(clearTimeout)
-    timersRef.current = []
+    // Start cascades right after Reel 5 settles
+    const cascadeStart = stops[4] + (turbo ? 120 : 220)
+    const stepDur = turbo ? 360 : 720
+    let runningWin = 0
 
-    const t0 = setTimeout(() => {
-      clearInterval(ivRef.current)
-      let runningWin = 0
-      const stepDur = turbo ? 360 : 720
+    result.steps.forEach((step, idx) => {
+      timersRef.current.push(setTimeout(() => {
+        setGrid(step.grid)
+        setActiveLadderIdx(Math.min(idx, ladder.length - 1))
+        if (step.winningCells.length > 0) {
+          setWinCells(new Set(step.winningCells))
+          runningWin += amount * step.stepWinMult * E('super_ace')
+          setWinAmount(Number(runningWin.toFixed(2)))
+          setComboText(`COMBO ×${step.comboMult}`)
+          playSlotSfx('cascade', sound)
+        } else {
+          setWinCells(new Set())
+        }
 
-      result.steps.forEach((step, idx) => {
-        const t = setTimeout(() => {
-          setGrid(step.grid)
-          setActiveLadderIdx(Math.min(idx, ladder.length - 1))
-          if (step.winningCells.length > 0) {
-            setWinCells(new Set(step.winningCells))
-            runningWin += amount * step.stepWinMult * E('super_ace')
-            setWinAmount(Number(runningWin.toFixed(2)))
-            setComboText(`COMBO ×${step.comboMult}`)
-            playSlotSfx('cascade', sound)
-          } else {
+        if (idx === result.steps.length - 1) {
+          timersRef.current.push(setTimeout(() => {
+            setSpinning(false)
+            setWinAmount(result.payout)
             setWinCells(new Set())
-          }
-
-          if (idx === result.steps.length - 1) {
-            const doneT = setTimeout(() => {
-              setSpinning(false)
-              setWinAmount(result.payout)
-              setWinCells(new Set())
-              if (result.won) {
-                playSlotSfx(result.payout >= amount * 10 ? 'bigwin' : 'win', sound)
-                if (result.payout >= amount * 5) onWinBanner(result.payout, amount)
-                notify({ type: 'win', title: meta.title, message: `Win ₹${f(result.payout)}`, details: `${result.steps.length} cascade(s) · 1024 ways` })
-              }
-              if (buyBonus) {
-                toast('Bonus hit! Multiplier ladder boosted ×2–×20')
-              }
-              if (freeSpinsLeft > 0) setFreeSpinsLeft(n => Math.max(0, n - 1))
-              setAutoLeft(prev => (prev > 0 ? prev - 1 : 0))
-            }, turbo ? 180 : 420)
-            timersRef.current.push(doneT)
-          }
-        }, idx * stepDur)
-        timersRef.current.push(t)
-      })
-    }, delayBase)
-    timersRef.current.push(t0)
+            if (result.won) {
+              playSlotSfx(result.payout >= amount * 10 ? 'bigwin' : 'win', sound)
+              if (result.payout >= amount * 5) onWinBanner(result.payout, amount)
+              notify({ type: 'win', title: meta.title, message: `Win ₹${f(result.payout)}`, details: `${result.steps.length} cascade(s) · 1024 ways` })
+            }
+            if (freeSpinsLeft > 0) setFreeSpinsLeft(n => Math.max(0, n - 1))
+            setAutoLeft(prev => (prev > 0 ? prev - 1 : 0))
+          }, turbo ? 200 : 420))
+        }
+      }, cascadeStart + idx * stepDur))
+    })
   }, [spinning, bet, meta.buyBonusFactor, meta.title, isFree, sound, turbo, ladder.length, freeSpinsLeft, onWinBanner])
 
   useEffect(() => {
@@ -548,10 +603,9 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
 
   return (
     <div className="sa-stage">
-      {/* Top Mahogany Header & Multiplier Bar */}
       <div className="sa-header">
         <div className="sa-title-wrap">
-          <div className="sa-logo">SuperAce <span>DELUXE</span></div>
+          <img src={meta.logo} alt={meta.title} className="slot-header-logo-img sa-logo-img" />
           {comboText && <span className="sa-combo-badge">{comboText}</span>}
         </div>
         <button
@@ -559,7 +613,6 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
           className="sa-buy-bonus"
           onClick={() => runSpin(true)}
           disabled={spinning}
-          title={`Buy boosted bonus spin for ₹${f(bet * meta.buyBonusFactor)}`}
         >
           <small>BUY</small>
           <b>BONUS</b>
@@ -567,33 +620,33 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
         </button>
       </div>
 
-      {/* Progressive Combo Multiplier Bar */}
       <div className="sa-mult-bar">
         {ladder.map((m, idx) => (
-          <span key={m} className={`sa-mult-chip${idx === activeLadderIdx ? ' is-active' : ''}`}>
-            ×{m}
-          </span>
+          <span key={m} className={`sa-mult-chip${idx === activeLadderIdx ? ' is-active' : ''}`}>×{m}</span>
         ))}
         <span className="sa-scatter-note">★ 1024 WAYS</span>
       </div>
 
-      {/* Gold-to-Wild Joker banner */}
       <div className="sa-info-ribbon">
         <span>GOLD CARDS →</span>
         <b className="sa-mini-wild red">WILD</b>
         <b className="sa-mini-wild blue">WILD</b>
       </div>
 
-      {/* 5×4 Card Reels */}
-      <div className={`sa-reels${spinning ? ' is-spinning' : ''}`}>
-        {grid.map((row, r) => row.map((cell, c) => {
-          const hit = winCells.has(`${r}:${c}`)
-          return (
-            <div key={`${r}:${c}`} className={`sa-cell${hit ? ' is-win' : ''}`}>
-              <SuperAceCard id={cell.id} gold={cell.gold} />
-            </div>
-          )
-        }))}
+      <div className="sa-reels-cols">
+        {[0, 1, 2, 3, 4].map(c => (
+          <div key={c} className={`sa-col-strip${rollingCols[c] ? ' is-rolling' : ''}`}>
+            {[0, 1, 2, 3].map(r => {
+              const cell = grid[r][c]
+              const hit = winCells.has(`${r}:${c}`)
+              return (
+                <div key={`${r}:${c}`} className={`sa-cell${hit ? ' is-win' : ''}`}>
+                  <SuperAceCard id={cell.id} gold={cell.gold} />
+                </div>
+              )
+            })}
+          </div>
+        ))}
       </div>
 
       <MarketControlBar
@@ -617,7 +670,7 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
 }
 
 // =========================================================================
-// 3. FRUIT SLOT 2 (24-Tile Perimeter Light-Chase Marquee Board)
+// 3. FRUIT SLOT 2 (24-Tile Perimeter Marquee Chase)
 // =========================================================================
 function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
   const [chip, setChip] = useState(meta.defaultBet)
@@ -668,7 +721,6 @@ function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
       slot_multiplier: scored.multiplier
     })
 
-    // Smooth accelerating → fast → decelerating chase around the 24 tiles
     const laps = 2
     const totalSteps = laps * 24 + ((targetIdx - activeTile + 24) % 24)
     let step = 0
@@ -676,7 +728,6 @@ function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
       step++
       setActiveTile(prev => (prev + 1) % 24)
       playSlotSfx('tick', sound)
-
       if (step >= totalSteps) {
         setSpinning(false)
         setLastWin(scored.payout)
@@ -688,14 +739,13 @@ function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
         }
         return
       }
-
       const remain = totalSteps - step
-      let delay = 48
-      if (step < 6) delay = 110 - step * 10
-      else if (remain < 10) delay = 65 + (10 - remain) * 28
+      let delay = 44
+      if (step < 6) delay = 105 - step * 10
+      else if (remain < 10) delay = 62 + (10 - remain) * 28
       stepRef.current = setTimeout(advance, delay)
     }
-    stepRef.current = setTimeout(advance, 65)
+    stepRef.current = setTimeout(advance, 60)
   }, [spinning, totalBet, bets, activeTile, sound, meta.title, onWinBanner])
 
   useEffect(() => {
@@ -705,7 +755,6 @@ function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
     }
   }, [autoRunning, spinning, totalBet, spin])
 
-  // Map 24 tiles onto a 7×7 CSS grid
   const placedTiles = useMemo(() => FRUIT_BOARD.map((tile, idx) => {
     const [row, col] = getFruitBoardCoords(idx)
     return { ...tile, idx, row: row + 1, col: col + 1 }
@@ -713,7 +762,6 @@ function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
 
   return (
     <div className="fm-stage">
-      {/* Top digital scoreboard */}
       <div className="fm-top-bar">
         <div className="fm-led-box">
           <small>BALANCE</small>
@@ -726,7 +774,6 @@ function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
         <button type="button" className="fm-info-btn" onClick={onOpenInfo} aria-label="Paytable">☰</button>
       </div>
 
-      {/* 7×7 Perimeter Marquee Board */}
       <div className="fm-board">
         {placedTiles.map(tile => (
           <div
@@ -739,9 +786,8 @@ function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
           </div>
         ))}
 
-        {/* Center glowing marquee */}
         <div className="fm-center">
-          <div className="fm-logo-text">Fruit<br /><span>Slot 2</span></div>
+          <img src={meta.logo} alt={meta.title} className="fm-center-logo" />
           <div className="fm-chip-row">
             <span>Bet</span>
             <button type="button" onClick={() => setChip(c => Math.max(1, c === 10 ? 5 : c === 5 ? 2 : c === 2 ? 1 : c - 10))} disabled={spinning}>−</button>
@@ -755,7 +801,6 @@ function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
         </div>
       </div>
 
-      {/* Action Buttons */}
       <div className="fm-actions">
         <button type="button" className="fm-btn is-clear" onClick={clearBets} disabled={spinning}>CLEAR</button>
         <button type="button" className={`fm-btn is-auto${autoRunning ? ' is-on' : ''}`} onClick={() => setAutoRunning(v => !v)}>
@@ -766,7 +811,6 @@ function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
         </button>
       </div>
 
-      {/* 8 Symbol Betting Boxes */}
       <div className="fm-bet-grid">
         {FRUIT_BET_BOXES.map(box => {
           const staked = Number(bets[box.id] || 0)
@@ -793,7 +837,7 @@ function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
 }
 
 // =========================================================================
-// 4. 777 STRIKE (5×3 Emerald & Chrome Casino Slot + Inline Paytable Strip)
+// 4. VEGAS VEGAS / 777 STRIKE (5×3 Emerald Chrome + Staggered Reels)
 // =========================================================================
 function Strike777Game({ meta, sound, onOpenInfo, onWinBanner }) {
   const [bet, setBet] = useState(meta.defaultBet)
@@ -802,19 +846,20 @@ function Strike777Game({ meta, sound, onOpenInfo, onWinBanner }) {
     ['green77', 'king', 'green77', 'jack', 'blue7'],
     ['green77', 'king', 'king', 'cherry', 'blue7']
   ])
+  const [rollingCols, setRollingCols] = useState([false, false, false, false, false])
   const [spinning, setSpinning] = useState(false)
   const [turbo, setTurbo] = useState(false)
   const [autoLeft, setAutoLeft] = useState(0)
   const [winAmount, setWinAmount] = useState(0)
   const [winCells, setWinCells] = useState(new Set())
-  const ivRef = useRef(null)
-  const tRef = useRef(null)
+  const ivRefs = useRef([])
+  const timersRef = useRef([])
 
   const curUser = user()
 
   useEffect(() => () => {
-    clearInterval(ivRef.current)
-    clearTimeout(tRef.current)
+    ivRefs.current.forEach(clearInterval)
+    timersRef.current.forEach(clearTimeout)
   }, [])
 
   const spin = useCallback(() => {
@@ -829,33 +874,43 @@ function Strike777Game({ meta, sound, onOpenInfo, onWinBanner }) {
     setSpinning(true)
     setWinAmount(0)
     setWinCells(new Set())
+    setRollingCols([true, true, true, true, true])
     playSlotSfx('spin', sound)
 
     const ids = S777_SYMBOLS.map(s => s.id)
-    ivRef.current = setInterval(() => {
-      setGrid(Array.from({ length: 3 }, () => Array.from({ length: 5 }, () => randItem(ids))))
-    }, 60)
+    ivRefs.current.forEach(clearInterval)
+    timersRef.current.forEach(clearTimeout)
+    timersRef.current = []
+
+    const stops = turbo ? [200, 300, 400, 500, 620] : [420, 620, 820, 1020, 1240]
+    for (let c = 0; c < 5; c++) {
+      ivRefs.current[c] = setInterval(() => {
+        setGrid(prev => prev.map(row => row.map((v, colIdx) => (colIdx === c ? randItem(ids) : v))))
+      }, 60)
+      timersRef.current.push(setTimeout(() => {
+        clearInterval(ivRefs.current[c])
+        setGrid(prev => prev.map((row, r) => row.map((v, colIdx) => (colIdx === c ? finalGrid[r][c] : v))))
+        setRollingCols(prev => prev.map((v, i) => (i === c ? false : v)))
+        playSlotSfx('stop', sound)
+        if (c === 4) {
+          setSpinning(false)
+          if (scored.won) {
+            setWinCells(new Set(scored.lines.flatMap(l => l.cells)))
+            setWinAmount(scored.payout)
+            playSlotSfx(scored.payout >= amount * 10 ? 'bigwin' : 'win', sound)
+            if (scored.payout >= amount * 5) onWinBanner(scored.payout, amount)
+            notify({ type: 'win', title: meta.title, message: `Win ₹${f(scored.payout)}`, details: `${scored.lines.length} line(s) · ${f(scored.multiplier)}×` })
+          }
+          setAutoLeft(prev => (prev > 0 ? prev - 1 : 0))
+        }
+      }, stops[c]))
+    }
 
     pay('strike_777', amount, scored.payout, undefined, {
       slot_title: meta.title,
       slot_lines: scored.lines.length,
       slot_multiplier: scored.multiplier
     })
-
-    tRef.current = setTimeout(() => {
-      clearInterval(ivRef.current)
-      setGrid(finalGrid)
-      setSpinning(false)
-      playSlotSfx('stop', sound)
-      if (scored.won) {
-        setWinCells(new Set(scored.lines.flatMap(l => l.cells)))
-        setWinAmount(scored.payout)
-        playSlotSfx(scored.payout >= amount * 10 ? 'bigwin' : 'win', sound)
-        if (scored.payout >= amount * 5) onWinBanner(scored.payout, amount)
-        notify({ type: 'win', title: meta.title, message: `Win ₹${f(scored.payout)}`, details: `${scored.lines.length} line(s) · ${f(scored.multiplier)}×` })
-      }
-      setAutoLeft(prev => (prev > 0 ? prev - 1 : 0))
-    }, turbo ? 400 : 950)
   }, [spinning, bet, sound, turbo, meta.title, onWinBanner])
 
   useEffect(() => {
@@ -867,11 +922,9 @@ function Strike777Game({ meta, sound, onOpenInfo, onWinBanner }) {
 
   return (
     <div className="s777-stage">
-      {/* Inline Paytable Strip above the chrome reels (matches screenshot #5/#6) */}
       <div className="s777-top-paytable">
         <div className="s777-brand-emblem">
-          <strong>777</strong>
-          <span>Strike</span>
+          <img src={meta.logo} alt={meta.title} className="slot-header-logo-img" />
         </div>
         <div className="s777-pay-grid">
           {S777_SYMBOLS.map(sym => (
@@ -887,10 +940,9 @@ function Strike777Game({ meta, sound, onOpenInfo, onWinBanner }) {
         </div>
       </div>
 
-      {/* Brushed Chrome 5×3 Reels */}
-      <div className={`s777-reels${spinning ? ' is-spinning' : ''}`}>
+      <div className="s777-reels">
         {Array.from({ length: 5 }, (_, c) => (
-          <div className="s777-col" key={c}>
+          <div className={`s777-col${rollingCols[c] ? ' is-rolling' : ''}`} key={c}>
             {[0, 1, 2].map(r => (
               <div key={`${r}:${c}`} className={`s777-cell${winCells.has(`${r}:${c}`) ? ' is-win' : ''}`}>
                 <Strike777Symbol id={grid[r][c]} />
@@ -921,7 +973,200 @@ function Strike777Game({ meta, sound, onOpenInfo, onWinBanner }) {
 }
 
 // =========================================================================
-// MAIN FULL-PAGE SLOT EXPERIENCE (Splash Loader + Immersive Fullscreen)
+// 5. MONEY COMING EXPANDED BETS (Lucky Wheel + 3 Number Reels + 4th Special)
+// =========================================================================
+function MoneyComingGame({ meta, sound, onOpenInfo, onWinBanner }) {
+  const [bet, setBet] = useState(meta.defaultBet)
+  const [reels, setReels] = useState(['10', '5', '0'])
+  const [special, setSpecial] = useState('2x')
+  const [rollingCols, setRollingCols] = useState([false, false, false, false])
+  const [wheelDeg, setWheelDeg] = useState(0)
+  const [wheelSpinning, setWheelSpinning] = useState(false)
+  const [spinning, setSpinning] = useState(false)
+  const [turbo, setTurbo] = useState(false)
+  const [autoLeft, setAutoLeft] = useState(0)
+  const [winAmount, setWinAmount] = useState(0)
+  const [statusNote, setStatusNote] = useState('')
+  const ivRefs = useRef([])
+  const timersRef = useRef([])
+
+  const curUser = user()
+  const wheelUnlocked = Number(bet) >= 5
+  const mult5Unlocked = Number(bet) >= 1
+
+  useEffect(() => () => {
+    ivRefs.current.forEach(clearInterval)
+    timersRef.current.forEach(clearTimeout)
+  }, [])
+
+  const spin = useCallback(() => {
+    if (spinning) return
+    if (!user()) return toast('Please login first')
+    const placed = placeDemoBet('money_coming', bet)
+    if (!placed) { setAutoLeft(0); return }
+    const { amount, outcome } = placed
+    const result = makeMoneyComingSpin(outcome.won, amount, E('money_coming'))
+
+    setSpinning(true)
+    setWinAmount(0)
+    setStatusNote('')
+    setRollingCols([true, true, true, true])
+    playSlotSfx('spin', sound)
+
+    const pools = [MC_REEL_1, MC_REEL_2, MC_REEL_3]
+    ivRefs.current.forEach(clearInterval)
+    timersRef.current.forEach(clearTimeout)
+    timersRef.current = []
+
+    const stops = turbo ? [240, 380, 520, 680] : [500, 760, 1020, 1380]
+
+    for (let c = 0; c < 3; c++) {
+      ivRefs.current[c] = setInterval(() => {
+        setReels(prev => prev.map((v, i) => (i === c ? randItem(pools[c]) : v)))
+      }, 65)
+      timersRef.current.push(setTimeout(() => {
+        clearInterval(ivRefs.current[c])
+        setReels(prev => prev.map((v, i) => (i === c ? result.reels[c] : v)))
+        setRollingCols(prev => prev.map((v, i) => (i === c ? false : v)))
+        playSlotSfx('stop', sound)
+      }, stops[c]))
+    }
+
+    ivRefs.current[3] = setInterval(() => {
+      setSpecial(randItem(MC_SPECIAL_REEL))
+    }, 65)
+    timersRef.current.push(setTimeout(() => {
+      clearInterval(ivRefs.current[3])
+      setSpecial(result.special)
+      setRollingCols([false, false, false, false])
+      playSlotSfx('stop', sound)
+
+      const finish = () => {
+        setSpinning(false)
+        setWinAmount(result.payout)
+        if (result.won) {
+          playSlotSfx(result.payout >= amount * 10 ? 'bigwin' : 'win', sound)
+          if (result.payout >= amount * 5) onWinBanner(result.payout, amount)
+          const detail = result.wheelTriggered
+            ? `Lucky Wheel ₹${result.wheelBonus}!`
+            : `${result.baseNumber} × ${result.specialMult}×`
+          setStatusNote(detail)
+          notify({ type: 'win', title: meta.title, message: `Win ₹${f(result.payout)}`, details: detail })
+        }
+        setAutoLeft(prev => (prev > 0 ? prev - 1 : 0))
+      }
+
+      if (result.wheelTriggered) {
+        setWheelSpinning(true)
+        setStatusNote('LUCKY WHEEL SPINNING!')
+        const idx = Math.max(0, MC_WHEEL_PRIZES.indexOf(result.wheelBonus))
+        const slice = 360 / MC_WHEEL_PRIZES.length
+        setWheelDeg(prev => prev + 1080 + (MC_WHEEL_PRIZES.length - idx) * slice)
+        timersRef.current.push(setTimeout(() => {
+          setWheelSpinning(false)
+          finish()
+        }, turbo ? 700 : 1400))
+      } else {
+        finish()
+      }
+    }, stops[3]))
+
+    pay('money_coming', amount, result.payout, undefined, {
+      slot_title: meta.title,
+      slot_number: result.baseNumber,
+      slot_special: result.special,
+      slot_wheel: result.wheelBonus
+    })
+  }, [spinning, bet, sound, turbo, meta.title, onWinBanner])
+
+  useEffect(() => {
+    if (autoLeft > 0 && !spinning) {
+      const t = setTimeout(spin, turbo ? 280 : 680)
+      return () => clearTimeout(t)
+    }
+  }, [autoLeft, spinning, spin, turbo])
+
+  return (
+    <div className="mc-stage">
+      {/* Top Lucky Wheel */}
+      <div className="mc-wheel-section">
+        <div className="mc-wheel-housing">
+          <div className="mc-wheel-pointer">▼</div>
+          <div
+            className={`mc-wheel${wheelSpinning ? ' is-spinning' : ''}`}
+            style={{ transform: `rotate(${wheelDeg}deg)` }}
+          >
+            {MC_WHEEL_PRIZES.map((val, i) => {
+              const angle = (360 / MC_WHEEL_PRIZES.length) * i
+              return (
+                <div key={i} className="mc-wheel-slice-label" style={{ transform: `rotate(${angle}deg)` }}>
+                  <span>{val}</span>
+                </div>
+              )
+            })}
+            <div className="mc-wheel-hub">$</div>
+          </div>
+          {!wheelUnlocked && (
+            <div className="mc-wheel-lock">
+              <b>Bet 5 Up Game</b>
+              <span>To unlock Lucky Wheel</span>
+            </div>
+          )}
+        </div>
+        <img src={meta.logo} alt={meta.title} className="mc-logo-img" />
+      </div>
+
+      {/* Unlock ribbons */}
+      <div className="mc-unlock-bars">
+        <div className={`mc-unlock-pill${wheelUnlocked ? ' is-open' : ''}`}>
+          Bet <b>5</b> {wheelUnlocked ? 'UNLOCKED' : 'unlock'} <span className="mc-scatter-tag">SCATTER</span>
+        </div>
+        <div className={`mc-unlock-pill${mult5Unlocked ? ' is-open' : ''}`}>
+          Bet <b>1</b> {mult5Unlocked ? 'UNLOCKED' : 'unlock'} <span className="mc-5x-tag">5×</span>
+        </div>
+        {statusNote && <div className="mc-status-note">{statusNote}</div>}
+      </div>
+
+      {/* 3 Numeric Green Reels + 4th Golden Special Reel */}
+      <div className="mc-machine">
+        <div className="mc-reels-row">
+          {reels.map((val, i) => (
+            <div key={i} className={`mc-num-reel${rollingCols[i] ? ' is-rolling' : ''}`}>
+              <span className="mc-ghost-num top">5</span>
+              <strong className="mc-main-num">{val === '' ? '—' : val}</strong>
+              <span className="mc-ghost-num bot">0</span>
+            </div>
+          ))}
+          <div className={`mc-special-reel${rollingCols[3] ? ' is-rolling' : ''}`}>
+            <span className="mc-spec-ghost">2×</span>
+            <strong className="mc-spec-main">{special === 'WHEEL' ? '★' : special.toUpperCase()}</strong>
+            <span className="mc-spec-ghost">5×</span>
+          </div>
+        </div>
+      </div>
+
+      <MarketControlBar
+        balance={curUser?.balance || 0}
+        win={winAmount}
+        bet={bet}
+        betOptions={meta.betOptions}
+        onBetChange={setBet}
+        spinning={spinning}
+        onSpin={spin}
+        autoLeft={autoLeft}
+        onStartAuto={setAutoLeft}
+        onStopAuto={() => setAutoLeft(0)}
+        turbo={turbo}
+        onToggleTurbo={() => setTurbo(v => !v)}
+        onOpenInfo={onOpenInfo}
+        variant="gold"
+      />
+    </div>
+  )
+}
+
+// =========================================================================
+// MAIN FULL-PAGE SLOT EXPERIENCE
 // =========================================================================
 export function SlotExperience({ game, onBack }) {
   const meta = SLOT_META[game]
@@ -935,7 +1180,7 @@ export function SlotExperience({ game, onBack }) {
     setProgress(0)
     setReady(false)
     const start = Date.now()
-    const duration = 1250
+    const duration = 1200
     const iv = setInterval(() => {
       const pct = Math.min(100, ((Date.now() - start) / duration) * 100)
       setProgress(pct)
@@ -966,7 +1211,7 @@ export function SlotExperience({ game, onBack }) {
             <button type="button" className="slot-top-btn" onClick={onBack} aria-label="Back to lobby">
               ← <span>Lobby</span>
             </button>
-            <div className="slot-top-brand">♠ ROYAL SPIN</div>
+            <div className="slot-top-brand">SPINMASTER <span className="slot-top-123">123</span></div>
             <div className="slot-top-actions">
               <button type="button" className="slot-top-icon" onClick={() => setSound(s => !s)} aria-label="Toggle sound">
                 {sound ? '🔊' : '🔇'}
@@ -989,6 +1234,9 @@ export function SlotExperience({ game, onBack }) {
             )}
             {game === 'strike_777' && (
               <Strike777Game meta={meta} sound={sound} onOpenInfo={() => setInfoOpen(true)} onWinBanner={handleWinBanner} />
+            )}
+            {game === 'money_coming' && (
+              <MoneyComingGame meta={meta} sound={sound} onOpenInfo={() => setInfoOpen(true)} onWinBanner={handleWinBanner} />
             )}
           </div>
         </div>

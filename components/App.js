@@ -156,6 +156,7 @@ import { GAMES } from './meta'
 import { Dice, Limbo, Mines, Keno, Flip, Crash, Color, ColorPeriodTabs } from './Games'
 import { SlotExperience } from './Slots'
 import { isSlotGame } from '../lib/slot-games.mjs'
+import { SiteSplashLoader, SpinMasterLogo } from './SpinMasterLogo'
 
 import { Wallet, Support, Activity, ActivityHistory, GameStatistics, NotificationCenter, AccountHub, PromotionHub, HubIcon, Vault, Wager, Bonus, Referral, Profile, Settings } from './Pages'
 
@@ -163,7 +164,7 @@ import { Wallet, Support, Activity, ActivityHistory, GameStatistics, Notificatio
 
 const COMP = {
   dice: Dice, limbo: Limbo, mines: Mines, keno: Keno, flip: Flip, crash: Crash, color: Color,
-  fortune_gems: SlotExperience, super_ace: SlotExperience, fruit_mania: SlotExperience, strike_777: SlotExperience
+  fortune_gems: SlotExperience, super_ace: SlotExperience, fruit_mania: SlotExperience, strike_777: SlotExperience, money_coming: SlotExperience
 }
 
 const GAME_ART = {
@@ -174,10 +175,11 @@ const GAME_ART = {
   limbo: '/games/limbo.png',
   keno: '/games/keno.png',
   flip: '/games/flip.png',
-  fortune_gems: '/games/fortune-gems.svg',
-  super_ace: '/games/super-ace.svg',
-  fruit_mania: '/games/fruit-mania.svg',
-  strike_777: '/games/strike-777.svg'
+  fortune_gems: '/games/fortune-gems.png',
+  super_ace: '/games/super-ace.png',
+  fruit_mania: '/games/fruit-mania.png',
+  strike_777: '/games/strike-777.png',
+  money_coming: '/games/money-coming.png'
 }
 
 const OTHER_HOME_GAMES = [
@@ -694,10 +696,15 @@ function NotificationCard({ notif, onDismiss }) {
 export default function App() {
 
   const [ok, setOk] = useState(false)
+  const [bootDone, setBootDone] = useState(false)
 
   useEffect(() => setOk(true), [])
 
-  return <>{ok && <Main />}<Notifications /></>
+  if (!ok || !bootDone) {
+    return <><SiteSplashLoader onDone={() => setBootDone(true)} /><Notifications /></>
+  }
+
+  return <><Main /><Notifications /></>
 
 }
 
@@ -775,14 +782,10 @@ function Auth({ onIn }) {
     <div className="auth-screen">
       <section className="auth-panel">
         <div className="auth-brand">
-          <div className="auth-mark">♠</div>
-          <div>
-            <div className="auth-brand-name">ROYAL SPIN</div>
-            <div className="auth-brand-caption">Play. Spin. Enjoy.</div>
-          </div>
+          <SpinMasterLogo size="sm" />
         </div>
         <div className="auth-intro">
-          <h1>{m === 'login' ? 'Welcome back' : 'Join Royal Spin'}</h1>
+          <h1>{m === 'login' ? 'Welcome back' : 'Join SpinMaster'}</h1>
           <p>{m === 'login' ? 'Sign in with your phone number to continue.' : 'Create your account with a phone number.'}</p>
         </div>
 
@@ -1027,7 +1030,7 @@ function Main() {
 
       {view !== 'admin' && <header className="player-header">
 
-        <span className="logo" style={{ cursor: 'pointer' }} onClick={() => go('home')}>♠ Royal Spin</span>
+        <span className="logo" style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }} onClick={() => go('home')}><SpinMasterLogo size="sm" /></span>
 
         <div className="player-header-actions">
           <button className="player-balance" type="button" onClick={() => openWallet('d')}>

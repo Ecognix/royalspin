@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96">
+  <defs>
+    <linearGradient id="fgG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8c4"/>
+      <stop offset="38%" stop-color="#ffd03d"/>
+      <stop offset="72%" stop-color="#c97100"/>
+      <stop offset="100%" stop-color="#ffdd66"/>
+    </linearGradient>
+    <linearGradient id="fg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff7a8a"/>
+      <stop offset="45%" stop-color="#e6001f"/>
+      <stop offset="100%" stop-color="#7a000d"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8,4)">
+    <text x="2" y="66" font-family="Impact,'Arial Black',Georgia,sans-serif" font-size="47" font-weight="900" letter-spacing="-1" fill="url(#fgG)" stroke="#3d1700" stroke-width="7" paint-order="stroke">FORTUNE</text>
+    <text x="193" y="66" font-family="Impact,'Arial Black',Georgia,sans-serif" font-size="47" font-weight="900" letter-spacing="-1" fill="url(#fgG)" stroke="#3d1700" stroke-width="7" paint-order="stroke">GEMS</text>
+    <!-- Emerald in O -->
+    <polygon points="48,37 56,43 53,55 43,55 40,43" fill="#00e65c" stroke="#d8ffe6" stroke-width="1.5"/>
+    <!-- Sapphire in E -->
+    <polygon points="242,40 250,46 247,57 237,57 234,46" fill="#00b4ff" stroke="#e0f7ff" stroke-width="1.5"/>
+    <!-- Bold red 3 -->
+    <text x="348" y="76" font-family="Impact,'Arial Black',Georgia,sans-serif" font-size="78" font-weight="900" fill="url(#fg3)" stroke="#ffd85a" stroke-width="8" paint-order="stroke">3</text>
+  </g>
+</svg>

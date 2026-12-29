@@ -6,10 +6,11 @@ export const GAMES = [
   ['limbo', 'Limbo', '#ff7a18,#ffd200'],
   ['keno', 'Keno', '#6a3df0,#c471ed'],
   ['flip', 'Coin Flip', '#444c5c,#9aa5b8'],
-  ['fortune_gems', 'Fortune Gems', '#b86b00,#ffd04d'],
+  ['fortune_gems', 'Fortune Gems 3', '#b86b00,#ffd04d'],
   ['super_ace', 'Super Ace Deluxe', '#6b1d0c,#f5b027'],
   ['fruit_mania', 'Fruit Slot 2', '#d44500,#ffbe0b'],
-  ['strike_777', '777 Strike', '#064f22,#22c55e'],
+  ['strike_777', 'Vegas Vegas', '#064f22,#22c55e'],
+  ['money_coming', 'Money Coming', '#8c0f2e,#f5b027'],
 ]
 
 export const ICON = {
@@ -24,4 +25,5 @@ export const ICON = {
   super_ace: <><rect x="22" y="14" width="56" height="72" rx="8" fill="#fff" stroke="#f5b027" strokeWidth="4" /><text x="50" y="60" textAnchor="middle" fontSize="34" fontWeight="900" fill="#111">♠</text></>,
   fruit_mania: <><rect x="16" y="16" width="68" height="68" rx="14" fill="#ff8c00" stroke="#fff3b0" strokeWidth="4" /><text x="50" y="58" textAnchor="middle" fontSize="22" fontWeight="900" fill="#fff">77</text></>,
   strike_777: <><rect x="16" y="22" width="68" height="56" rx="10" fill="#064f22" stroke="#ffd000" strokeWidth="4" /><text x="50" y="58" textAnchor="middle" fontSize="26" fontWeight="900" fill="#ffe066">777</text></>,
+  money_coming: <><circle cx="50" cy="50" r="34" fill="#9e1b32" stroke="#ffd04d" strokeWidth="4" /><text x="50" y="58" textAnchor="middle" fontSize="30" fontWeight="900" fill="#fff4b8">$</text></>,
 }

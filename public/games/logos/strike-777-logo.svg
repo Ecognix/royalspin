@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 130">
+  <defs>
+    <linearGradient id="vvTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff3b1f"/>
+      <stop offset="55%" stop-color="#9e0000"/>
+      <stop offset="100%" stop-color="#3b0000"/>
+    </linearGradient>
+    <linearGradient id="vvBot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff4b8"/>
+      <stop offset="45%" stop-color="#ff8c00"/>
+      <stop offset="100%" stop-color="#9e0000"/>
+    </linearGradient>
+  </defs>
+  <text x="190" y="50" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="46" font-weight="900" letter-spacing="4" fill="url(#vvTop)" stroke="#ffe066" stroke-width="6" paint-order="stroke">VEGAS</text>
+  <text x="190" y="114" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="78" font-weight="900" letter-spacing="2" fill="url(#vvBot)" stroke="#fff4b8" stroke-width="7" paint-order="stroke">VEGAS</text>
+</svg>
