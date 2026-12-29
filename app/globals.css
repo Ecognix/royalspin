@@ -4275,3 +4275,70 @@ b.negative{
 .profile-info-row:last-child{border-bottom:0}
 .profile-info-row span{color:#d4d4dc}
 .profile-info-row b{color:#fff;font-weight:500}
+
+/* =========================================================================
+   SUPER ACE DELUXE — Seamless Horizontal Vegas-Style Drum Reels
+   ========================================================================= */
+.sa-row-viewport{
+  position:relative;
+  overflow:hidden;
+  min-height:0;
+  border-radius:8px;
+  contain:layout paint;
+}
+.sa-row-static{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:4px;
+  width:100%;
+  height:100%;
+  min-height:0;
+}
+.sa-hdrum-track{
+  position:absolute;
+  top:0;
+  left:0;
+  height:100%;
+  width:240%;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:4px;
+  will-change:transform;
+  backface-visibility:hidden;
+  transform:translate3d(0,0,0);
+}
+.sa-hdrum-cell{
+  display:flex;
+  min-width:0;
+  min-height:0;
+  height:100%;
+}
+.sa-hdrum-cell > *{
+  width:100%;
+  height:100%;
+}
+@keyframes saDrumRtl{
+  0%{transform:translate3d(0,0,0)}
+  100%{transform:translate3d(-50%,0,0)}
+}
+@keyframes saDrumLtr{
+  0%{transform:translate3d(-50%,0,0)}
+  100%{transform:translate3d(0,0,0)}
+}
+.sa-hdrum-track.dir-rtl{
+  animation:saDrumRtl 1.15s linear infinite;
+}
+.sa-hdrum-track.dir-ltr{
+  animation:saDrumLtr 1.15s linear infinite;
+}
+@keyframes saRowLand{
+  0%{transform:translateX(6px)}
+  55%{transform:translateX(-3px)}
+  100%{transform:translateX(0)}
+}
+.sa-row-viewport.is-landed .sa-row-static{
+  animation:saRowLand .22s cubic-bezier(.22,1,.36,1) both;
+}
+@media(prefers-reduced-motion:reduce){
+  .sa-hdrum-track,.sa-row-viewport.is-landed .sa-row-static{animation:none}
+}

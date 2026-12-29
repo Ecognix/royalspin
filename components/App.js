@@ -1023,6 +1023,15 @@ function Main() {
     }
   }
 
+  const openGame = (gameKey) => {
+    if (gameKey === 'color') {
+      toast('Win Go — Coming Soon!')
+      go('game', 'color')
+      return
+    }
+    go('game', gameKey)
+  }
+
   const openWallet = (tab = 'd') => {
     setWalletTab(tab)
     go('wallet')
@@ -1063,6 +1072,16 @@ function Main() {
   const inSlotFullPage = view === 'game' && isSlotGame(game)
   if (inSlotFullPage) {
     return <SlotExperience key={game} game={game} onBack={() => go('home', null)} />
+  }
+  if (view === 'game' && game === 'color') {
+    return (
+      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, padding: 24, background: '#0d0d11', color: '#fff', textAlign: 'center' }}>
+        <img src="/games/logos/color-logo.svg" alt="WIN GO" style={{ maxWidth: 200, maxHeight: 72, objectFit: 'contain' }} />
+        <h2 style={{ margin: 0, fontSize: 22, color: '#f5c542', letterSpacing: 1 }}>COMING SOON</h2>
+        <p style={{ margin: 0, color: '#d4d4dc', fontSize: 13 }}>Win Go is temporarily unavailable and will be back shortly.</p>
+        <button type="button" className="p" style={{ minWidth: 160 }} onClick={() => go('home', null)}>← Back to Home</button>
+      </div>
+    )
   }
   const inArcadeFullPage = view === 'game' && isArcadeFullGame(game) && Boolean(Game)
   if (inArcadeFullPage) {
@@ -1158,7 +1177,7 @@ function Main() {
               </div>
             </div>
             <div className="recent-game-list" ref={recentListRef}>
-              {recentGames.map(item => <HomeGameCard key={item.gameKey} item={item} cfg={cfg} onOpen={gameKey => go('game', gameKey)} variant="recent-game-card" />)}
+              {recentGames.map(item => <HomeGameCard key={item.gameKey} item={item} cfg={cfg} onOpen={openGame} variant="recent-game-card" />)}
             </div>
           </section>
 
@@ -1169,7 +1188,7 @@ function Main() {
             </div>
             <div className="slots-home-grid">
               {slotGames.map(item => (
-                <HomeGameCard key={item.gameKey} item={item} cfg={cfg} onOpen={gameKey => go('game', gameKey)} variant="slot-home-card" />
+                <HomeGameCard key={item.gameKey} item={item} cfg={cfg} onOpen={openGame} variant="slot-home-card" />
               ))}
             </div>
           </section>
@@ -1180,7 +1199,7 @@ function Main() {
               <button type="button" className="home-view-more" onClick={() => go('all-games')}>View more <span aria-hidden="true">→</span></button>
             </div>
             <div className="home-game-grid">
-              {mainGames.map((item, index) => <HomeGameCard key={item.gameKey || item.image + index} item={item} cfg={cfg} onOpen={gameKey => go('game', gameKey)} />)}
+              {mainGames.map((item, index) => <HomeGameCard key={item.gameKey || item.image + index} item={item} cfg={cfg} onOpen={openGame} />)}
             </div>
           </section>
 
@@ -1190,7 +1209,7 @@ function Main() {
               <div><h3>Lottery</h3><p>Number draw games and prediction rounds.</p></div>
             </div>
             <div className="home-game-grid lottery-game-grid">
-              {LOTTERY_HOME_GAMES.map(item => <HomeGameCard key={item.label} item={item} cfg={cfg} onOpen={gameKey => go('game', gameKey)} variant="lottery-game-card" />)}
+              {LOTTERY_HOME_GAMES.map(item => <HomeGameCard key={item.label} item={item} cfg={cfg} onOpen={openGame} variant="lottery-game-card" />)}
             </div>
           </section>
         </div>}
@@ -1201,7 +1220,7 @@ function Main() {
             <h2>All Games</h2>
           </div>
           <div className="home-game-grid">
-            {allGames.map((item, index) => <HomeGameCard key={item.gameKey || item.image + index} item={item} cfg={cfg} onOpen={gameKey => go('game', gameKey)} />)}
+            {allGames.map((item, index) => <HomeGameCard key={item.gameKey || item.image + index} item={item} cfg={cfg} onOpen={openGame} />)}
           </div>
         </section>}
 

@@ -626,8 +626,16 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
     [{ id: 'ace' }, { id: 'king' }, { id: 'queen' }, { id: 'jack', gold: true }, { id: 'diamond' }],
     [{ id: 'ace' }, { id: 'king' }, { id: 'queen' }, { id: 'jack' }, { id: 'club' }]
   ])
-  const [rollingCols, setRollingCols] = useState([false, false, false, false, false])
+  const [rollingRows, setRollingRows] = useState([false, false, false, false])
+  const [landedRows, setLandedRows] = useState([false, false, false, false])
   const [rowDirs, setRowDirs] = useState(['ltr', 'rtl', 'ltr', 'rtl'])
+  const [rowStrips, setRowStrips] = useState(() => {
+    const ids = SA_SYMBOLS.map(s => s.id)
+    return Array.from({ length: 4 }, () => {
+      const half = Array.from({ length: 6 }, () => ({ id: randItem(ids), gold: Math.random() < 0.2 }))
+      return [...half, ...half]
+    })
+  })
   const [activeLadderIdx, setActiveLadderIdx] = useState(0)
   const [freeSpinsLeft, setFreeSpinsLeft] = useState(0)
   const [spinning, setSpinning] = useState(false)
@@ -659,33 +667,38 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
     const cappedPayout = applySlotProfitCap(amount, rawResult.payout, curUser?.balance)
     const result = { ...rawResult, payout: cappedPayout, won: cappedPayout > 0 }
 
+    const poolIds = SA_SYMBOLS.map(s => s.id)
+    // Build seamless 12-card horizontal drum strips (2x6 identical halves) per row
+    setRowStrips(Array.from({ length: 4 }, () => {
+      const half = Array.from({ length: 6 }, () => ({ id: randItem(poolIds), gold: Math.random() < 0.2 }))
+      return [...half, ...half]
+    }))
+
     setSpinning(true)
     setWinAmount(0)
     setWinCells(new Set())
     setActiveLadderIdx(0)
     setComboText(buyBonus ? 'BONUS!' : '')
     setRowDirs(Array.from({ length: 4 }, () => (Math.random() < 0.5 ? 'ltr' : 'rtl')))
-    setRollingCols([true, true, true, true, true])
+    setLandedRows([false, false, false, false])
+    setRollingRows([true, true, true, true])
     playSlotSfx('spin', sound)
 
-    const poolIds = SA_SYMBOLS.map(s => s.id)
     ivRefs.current.forEach(clearInterval)
     timersRef.current.forEach(clearTimeout)
     timersRef.current = []
 
-    const stops = turbo ? [320, 460, 600, 740, 880] : [700, 1000, 1300, 1600, 1900]
+    // Slower, Vegas-style staggered horizontal row stops
+    const stops = turbo ? [450, 680, 910, 1140] : [950, 1400, 1850, 2300]
     const firstGrid = result.steps[0].grid
 
-    for (let c = 0; c < 5; c++) {
-      ivRefs.current[c] = setInterval(() => {
-        setGrid(prev => prev.map(row => row.map((v, colIdx) => (colIdx === c ? { id: randItem(poolIds), gold: c >= 1 && c <= 3 && Math.random() < 0.2 } : v))))
-      }, 65)
+    for (let r = 0; r < 4; r++) {
       timersRef.current.push(setTimeout(() => {
-        clearInterval(ivRefs.current[c])
-        setGrid(prev => prev.map((row, r) => row.map((v, colIdx) => (colIdx === c ? firstGrid[r][c] : v))))
-        setRollingCols(prev => prev.map((v, i) => (i === c ? false : v)))
+        setGrid(prev => prev.map((row, rowIdx) => (rowIdx === r ? firstGrid[r] : row)))
+        setRollingRows(prev => prev.map((v, i) => (i === r ? false : v)))
+        setLandedRows(prev => prev.map((v, i) => (i === r ? true : v)))
         playSlotSfx('stop', sound)
-      }, stops[c]))
+      }, stops[r]))
     }
 
     pay('super_ace', amount, result.payout, undefined, {
@@ -695,8 +708,8 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
       buy_bonus: buyBonus
     })
 
-    // Start cascades right after Reel 5 settles
-    const cascadeStart = stops[4] + (turbo ? 120 : 220)
+    // Start cascades right after Row 4 settles
+    const cascadeStart = stops[3] + (turbo ? 160 : 280)
     const stepDur = turbo ? 360 : 720
     let runningWin = 0
 
@@ -772,23 +785,34 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
 
       <div className="sa-reels-rows">
         {[0, 1, 2, 3].map(r => {
-          const isRowRolling = rollingCols.some(Boolean)
+          const isRowRolling = rollingRows[r]
           const dir = rowDirs[r] || (r % 2 === 0 ? 'ltr' : 'rtl')
           return (
-            <div
-              key={r}
-              className={`sa-row-strip${isRowRolling ? ` is-rolling-row dir-${dir}` : ''}`}
-              style={{ animationDuration: `${0.56 + r * 0.06}s` }}
-            >
-              {[0, 1, 2, 3, 4].map(c => {
-                const cell = grid[r][c]
-                const hit = winCells.has(`${r}:${c}`)
-                return (
-                  <div key={`${r}:${c}`} className={`sa-cell${hit ? ' is-win' : ''}`}>
-                    <SuperAceCard id={cell.id} gold={cell.gold} />
-                  </div>
-                )
-              })}
+            <div key={r} className={`sa-row-viewport${landedRows[r] ? ' is-landed' : ''}`}>
+              {isRowRolling ? (
+                <div
+                  className={`sa-hdrum-track dir-${dir}`}
+                  style={{ animationDuration: `${turbo ? 0.58 + r * 0.08 : 1.15 + r * 0.14}s` }}
+                >
+                  {rowStrips[r].map((sym, idx) => (
+                    <div key={idx} className="sa-hdrum-cell">
+                      <SuperAceCard id={sym.id} gold={sym.gold} />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="sa-row-static">
+                  {[0, 1, 2, 3, 4].map(c => {
+                    const cell = grid[r][c]
+                    const hit = winCells.has(`${r}:${c}`)
+                    return (
+                      <div key={`${r}:${c}`} className={`sa-cell${hit ? ' is-win' : ''}`}>
+                        <SuperAceCard id={cell.id} gold={cell.gold} />
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
             </div>
           )
         })}
