@@ -1922,3 +1922,72 @@ button,a,input,select,textarea{
   border-color:rgba(245,183,39,.7) !important;
   background:linear-gradient(145deg,#3a2b0d,#18140b) !important;
 }
+
+/* =========================================================================
+   SLEEK REWARDS/AGENCY SUB-LABELS, WHITE BONUS TEXT & COMPACT REFERRAL UI
+   ========================================================================= */
+
+/* Clean editorial divider label (replaces clunky button-like pill) */
+.rewards-brand,.agency-eyebrow{
+  display:flex !important;
+  align-items:center !important;
+  gap:12px !important;
+  min-height:36px;
+}
+.rewards-brand .sm-logo,.agency-eyebrow .sm-logo{
+  margin:-4px 0 !important;
+}
+.rewards-brand-sub,.agency-eyebrow-sub{
+  padding:2px 0 2px 12px !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  border:0 !important;
+  border-left:1.5px solid rgba(245,183,39,.55) !important;
+  color:#f5d06f !important;
+  font-size:11px !important;
+  font-weight:600 !important;
+  letter-spacing:2.4px !important;
+  text-transform:uppercase !important;
+  line-height:1 !important;
+}
+
+/* Crisp pure white text on Bonus & Referral pages (no dim grey on black) */
+.player-shell:not(.admin-shell) .bonus-claim-card,
+.player-shell:not(.admin-shell) .bonus-claim-card p,
+.player-shell:not(.admin-shell) .bonus-claim-card small,
+.player-shell:not(.admin-shell) .bonus-claim-card span,
+.player-shell:not(.admin-shell) .bonus-claim-card b,
+.player-shell:not(.admin-shell) .bonus-claim-note,
+.player-shell:not(.admin-shell) .rewards-page small,
+.player-shell:not(.admin-shell) .rewards-page p,
+.player-shell:not(.admin-shell) .reward-feature small,
+.player-shell:not(.admin-shell) .reward-feature b,
+.player-shell:not(.admin-shell) .reward-event small,
+.player-shell:not(.admin-shell) .reward-event b,
+.player-shell:not(.admin-shell) .agency-page small,
+.player-shell:not(.admin-shell) .agency-page p,
+.player-shell:not(.admin-shell) .agency-summary-row span,
+.player-shell:not(.admin-shell) .agency-summary-row b,
+.player-shell:not(.admin-shell) .agency-menu button,
+.player-shell:not(.admin-shell) .agency-section-label,
+.player-shell:not(.admin-shell) .promotion-grid button small,
+.player-shell:not(.admin-shell) .promotion-grid button b{
+  color:#f5f5f7 !important;
+}
+.player-shell:not(.admin-shell) .reward-feature strong,
+.player-shell:not(.admin-shell) .reward-event strong{
+  color:#ffd04d !important;
+}
+.player-shell:not(.admin-shell) .agency-code{
+  display:block;
+  font-size:20px !important;
+  font-weight:600 !important;
+  letter-spacing:2px !important;
+  color:#ffe07a !important;
+  font-family:ui-monospace,SFMono-Regular,monospace;
+}
+.player-shell:not(.admin-shell) .agency-invite input{
+  font-size:13px !important;
+  letter-spacing:.3px;
+  color:#f5f5f7 !important;
+}

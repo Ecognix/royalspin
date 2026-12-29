@@ -920,7 +920,9 @@ export function PromotionHub({ u, onNavigate, onSupport }) {
   const [error, setError] = useState('')
   const [info, setInfo] = useState('')
   const [refreshKey, setRefreshKey] = useState(0)
+  const shortCode = u?.id ? String(u.id).replace(/-/g, '').slice(0, 8).toUpperCase() : ''
   const referralLink = u?.id && origin ? `${origin}/?ref=${encodeURIComponent(u.id)}` : ''
+  const shortReferralLink = shortCode && origin ? `${origin.replace(/^https?:\/\//, '')}/?r=${shortCode}` : ''
 
   useEffect(() => {
     setOrigin(window.location.origin)
@@ -1041,11 +1043,11 @@ export function PromotionHub({ u, onNavigate, onSupport }) {
       <section className="agency-invite">
         <div>
           <span className="agency-section-label">Invitation code</span>
-          <strong className="agency-code">{u?.id || '—'}</strong>
+          <strong className="agency-code">{shortCode || '—'}</strong>
         </div>
         <button type="button" onClick={() => copyValue(u?.id, 'Invitation code')} disabled={!u?.id}>Copy code</button>
         <label htmlFor="agency-invite-link">Invitation link</label>
-        <input id="agency-invite-link" readOnly value={referralLink} onFocus={event => event.target.select()} />
+        <input id="agency-invite-link" readOnly value={shortReferralLink || referralLink} onFocus={event => event.target.select()} />
         <button type="button" className="agency-copy-link" onClick={() => copyValue(referralLink, 'Invitation link')} disabled={!referralLink}>Copy invitation link</button>
       </section>
 
@@ -1645,7 +1647,7 @@ export function Referral({ u }) {
       <b>Refer &amp; Earn</b>
       <p className="small">Earn {REFERRAL_REWARD_PERCENT}% of every approved deposit made by a player who joins using your link.</p>
       <label>Your referral link</label>
-      <input readOnly value={referralLink} onFocus={event => event.target.select()} />
+      <input readOnly value={u?.id && referralLink ? `${referralLink.split('/?ref=')[0].replace(/^https?:\/\//, '')}/?r=${String(u.id).replace(/-/g, '').slice(0, 8).toUpperCase()}` : ''} onFocus={event => event.target.select()} />
       <button className="p" style={{ width: '100%', marginTop: 10 }} onClick={copyReferralLink} disabled={!referralLink}>
         Copy referral link
       </button>
