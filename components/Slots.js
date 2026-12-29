@@ -688,8 +688,8 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
     timersRef.current.forEach(clearTimeout)
     timersRef.current = []
 
-    // Slower, Vegas-style staggered horizontal row stops
-    const stops = turbo ? [450, 680, 910, 1140] : [950, 1400, 1850, 2300]
+    // Vegas-paced staggered horizontal row stops (smooth glide-in)
+    const stops = turbo ? [300, 440, 580, 720] : [620, 900, 1180, 1460]
     const firstGrid = result.steps[0].grid
 
     for (let r = 0; r < 4; r++) {
@@ -788,11 +788,11 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
           const isRowRolling = rollingRows[r]
           const dir = rowDirs[r] || (r % 2 === 0 ? 'ltr' : 'rtl')
           return (
-            <div key={r} className={`sa-row-viewport${landedRows[r] ? ' is-landed' : ''}`}>
+            <div key={r} className={`sa-row-viewport${landedRows[r] ? ` is-landed dir-${dir}` : ''}`}>
               {isRowRolling ? (
                 <div
                   className={`sa-hdrum-track dir-${dir}`}
-                  style={{ animationDuration: `${turbo ? 0.58 + r * 0.08 : 1.15 + r * 0.14}s` }}
+                  style={{ animationDuration: `${turbo ? 0.38 + r * 0.05 : 0.72 + r * 0.08}s` }}
                 >
                   {rowStrips[r].map((sym, idx) => (
                     <div key={idx} className="sa-hdrum-cell">
