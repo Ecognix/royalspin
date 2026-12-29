@@ -1212,7 +1212,7 @@ function Main() {
 
           </div></>}
 
-        {view === 'wallet' && <Wallet u={u} me={me} initialTab={walletTab} />}
+        {view === 'wallet' && <Wallet u={u} me={me} initialTab={walletTab} onSupport={openSupport} />}
 
         {view === 'vault' && <Vault u={u} />}
 

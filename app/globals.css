@@ -3655,3 +3655,208 @@ button,a,input,select,textarea{
   opacity:.45 !important;
   box-shadow:none !important;
 }
+
+/* =========================================================================
+   WALLET GAP, UPI LOGO, FULLSCREEN QR PAYMENT PAGE, 5-MIN TIMER,
+   BACK WARNING MODAL & GLOBAL GREEN/RED PROFIT/LOSS COLORS
+   ========================================================================= */
+
+/* 1. Breathing gap between Wallet balance card and Add money / Withdraw section */
+.wallet-balance-card{
+  margin-bottom:16px !important;
+}
+.wallet-upi-logo-chip{
+  width:auto !important;
+  min-width:58px !important;
+  padding:0 6px !important;
+  background:#11131a !important;
+  border:1px solid rgba(245,183,39,.35) !important;
+}
+/* Reduced shadow on Continue to Pay / Submit button */
+.player-shell:not(.admin-shell) .wallet-submit{
+  box-shadow:0 2px 6px rgba(0,0,0,.28) !important;
+}
+
+/* 2. Fullscreen Dedicated Deposit Payment Page (QR only, no UPI ID) */
+.wallet-pay-fullscreen{
+  position:fixed;
+  inset:0;
+  z-index:240;
+  display:flex;
+  flex-direction:column;
+  background:#0d0d11;
+  color:#f9fafb;
+  overflow:hidden;
+}
+.wallet-pay-topbar{
+  position:relative !important;
+  top:auto !important;
+  left:auto !important;
+  right:auto !important;
+  transform:none !important;
+  width:100% !important;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;
+  background:#121218;
+  border-bottom:1px solid rgba(245,183,39,.34);
+}
+.wallet-pay-topbar b{font-size:15px;font-weight:600;color:#ffe07a}
+.wallet-pay-back,.wallet-pay-help{
+  padding:6px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(245,183,39,.32);
+  color:#f9fafb;
+  font-size:12px;
+  font-weight:600;
+}
+.wallet-pay-help{color:#ffe07a}
+.wallet-pay-scroll{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  width:min(100%,520px);
+  margin:0 auto;
+  padding:14px 14px calc(28px + env(safe-area-inset-bottom,0px));
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.wallet-pay-amount-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  padding:12px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#2a200b,#15141a);
+  border:1px solid rgba(245,183,39,.38);
+}
+.wallet-pay-amount-card small{font-size:11px;color:#d8d8e2;text-transform:uppercase;letter-spacing:.8px}
+.wallet-pay-amount-card strong{font-size:28px;font-weight:600;color:#ffe07a}
+.wallet-pay-timer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 14px;
+  border-radius:12px;
+  background:#17171e;
+  border:1px solid rgba(245,183,39,.34);
+  font-size:13px;
+  color:#e5e7eb;
+}
+.wallet-pay-timer b{
+  font-family:ui-monospace,SFMono-Regular,monospace;
+  font-size:18px;
+  font-weight:600;
+  color:#4ade80;
+}
+.wallet-pay-timer.is-urgent{border-color:#ef4444}
+.wallet-pay-timer.is-urgent b{color:#f87171}
+.wallet-pay-qr-only{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  padding:16px;
+  border-radius:16px;
+  background:#17171e;
+  border:1.5px solid rgba(245,183,39,.32);
+}
+.wallet-pay-upi-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:13px;
+  color:#f3f4f6;
+}
+.wallet-qr-white-frame{
+  background:#fff !important;
+  padding:12px;
+  border-radius:14px;
+  display:inline-flex;
+}
+.wallet-timer-refresh{
+  padding:7px 14px;
+  border-radius:999px;
+  background:linear-gradient(180deg,#ffe07a,#f5b727);
+  color:#141008;
+  font-size:12px;
+  font-weight:600;
+}
+.wallet-pay-utr-box{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:14px;
+  border-radius:14px;
+  background:#17171e;
+  border:1px solid rgba(245,183,39,.25);
+}
+.wallet-pay-list{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:12px;color:#e5e7eb}
+.wallet-pay-actions-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.wallet-support-cta,.wallet-faq-toggle{
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  border-radius:12px;
+  background:#1b1b24;
+  border:1px solid rgba(245,183,39,.35);
+  color:#ffe07a;
+  font-size:12px;
+  font-weight:600;
+}
+.wallet-support-cta svg{width:18px;height:18px}
+.wallet-faq-box{
+  padding:14px;
+  border-radius:12px;
+  background:#17171e;
+  border:1px solid rgba(245,183,39,.22);
+  font-size:12px;
+  color:#e5e7eb;
+}
+.wallet-faq-box b{display:block;color:#ffe07a;margin-top:8px}
+.wallet-faq-box b:first-child{margin-top:0}
+.wallet-faq-box p{margin:3px 0 0;color:#d4d4dc}
+.wallet-warn-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:14px;
+}
+.wallet-warn-leave{
+  background:#27272f !important;
+  color:#f87171 !important;
+  border:1px solid rgba(239,68,68,.45) !important;
+}
+
+/* 3. Global Green (Profit / Added) & Red (Loss / Minus) everywhere in history */
+.positive,
+.history-balance.positive,
+.history-record-heading .positive,
+.activity-row strong.positive,
+td.positive,
+span.positive,
+b.positive{
+  color:#22c55e !important;
+}
+.negative,
+.history-balance.negative,
+.history-record-heading .negative,
+.activity-row strong.negative,
+td.negative,
+span.negative,
+b.negative{
+  color:#ef4444 !important;
+}
