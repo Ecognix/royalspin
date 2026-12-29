@@ -2,17 +2,86 @@
 
 // =========================================================================
 // Rich Web Audio synthesizer for slots & arcade games (zero external files)
+// Properly awaits resume() on mobile/desktop so audio is ALWAYS audible!
 // =========================================================================
 let audioCtx = null
+let masterGain = null
+
 export function unlockGameAudio() {
   if (typeof window === 'undefined') return null
-  if (!audioCtx) {
-    const AC = window.AudioContext || window.webkitAudioContext
-    if (!AC) return null
-    audioCtx = new AC()
+  try {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext
+      if (!AC) return null
+      audioCtx = new AC()
+      masterGain = audioCtx.createGain()
+      masterGain.gain.value = 0.55
+      masterGain.connect(audioCtx.destination)
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {})
+    }
+    return audioCtx
+  } catch {
+    return null
   }
-  if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {})
-  return audioCtx
+}
+
+if (typeof window !== 'undefined') {
+  const unlock = () => { unlockGameAudio() }
+  window.addEventListener('pointerdown', unlock, { passive: true, capture: true })
+  window.addEventListener('touchstart', unlock, { passive: true, capture: true })
+  window.addEventListener('keydown', unlock, { passive: true, capture: true })
+}
+
+function scheduleSfx(ctx, type) {
+  if (!masterGain) return
+  const now = ctx.currentTime + 0.01
+  const playTone = (freq, dur, vol = 0.28, wave = 'triangle', delay = 0, slide = null) => {
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    osc.type = wave
+    osc.frequency.setValueAtTime(freq, now + delay)
+    if (slide) osc.frequency.exponentialRampToValueAtTime(Math.max(50, slide), now + delay + dur)
+    gain.gain.setValueAtTime(0.001, now + delay)
+    gain.gain.linearRampToValueAtTime(vol, now + delay + 0.012)
+    gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur)
+    osc.connect(gain)
+    gain.connect(masterGain)
+    osc.start(now + delay)
+    osc.stop(now + delay + dur + 0.03)
+  }
+
+  if (type === 'spin') {
+    playTone(220, 0.16, 0.28, 'sine', 0, 560)
+    playTone(330, 0.14, 0.2, 'triangle', 0.05, 740)
+  } else if (type === 'stop') {
+    playTone(185, 0.1, 0.34, 'triangle', 0, 72)
+  } else if (type === 'tick') {
+    playTone(820, 0.045, 0.18, 'triangle', 0, 520)
+  } else if (type === 'cascade') {
+    playTone(523, 0.16, 0.28, 'triangle', 0)
+    playTone(659, 0.18, 0.28, 'triangle', 0.08)
+    playTone(784, 0.22, 0.3, 'triangle', 0.16)
+  } else if (type === 'win') {
+    [523, 659, 784, 1046].forEach((n, i) => playTone(n, 0.34, 0.32, 'triangle', i * 0.09))
+    playTone(1046, 0.5, 0.22, 'sine', 0.36)
+  } else if (type === 'bigwin' || type === 'bonus') {
+    const melody = [
+      [392, 0.0, 0.42, 0.3, 'triangle'],
+      [523, 0.16, 0.42, 0.32, 'triangle'],
+      [659, 0.32, 0.45, 0.32, 'triangle'],
+      [784, 0.48, 0.55, 0.34, 'triangle'],
+      [1046, 0.68, 0.72, 0.36, 'triangle'],
+      [784, 0.92, 0.36, 0.28, 'sine'],
+      [988, 1.08, 0.36, 0.28, 'sine'],
+      [1046, 1.26, 0.95, 0.36, 'triangle'],
+      [1318, 1.26, 0.9, 0.26, 'sine'],
+      [1568, 1.4, 0.85, 0.24, 'sine']
+    ]
+    melody.forEach(([f, d, dur, v, w]) => playTone(f, dur, v, w, d))
+    ;[1760, 2093, 2349, 2637, 2093].forEach((f, i) => playTone(f, 0.28, 0.18, 'sine', 0.85 + i * 0.18))
+  }
 }
 
 export function playSlotSfx(type, enabled = true) {
@@ -20,53 +89,10 @@ export function playSlotSfx(type, enabled = true) {
   try {
     const ctx = unlockGameAudio()
     if (!ctx) return
-    const now = ctx.currentTime
-    const playTone = (freq, dur, vol = 0.16, wave = 'triangle', delay = 0, slide = null) => {
-      const osc = ctx.createOscillator()
-      const gain = ctx.createGain()
-      osc.type = wave
-      osc.frequency.setValueAtTime(freq, now + delay)
-      if (slide) osc.frequency.exponentialRampToValueAtTime(Math.max(40, slide), now + delay + dur)
-      gain.gain.setValueAtTime(0.001, now + delay)
-      gain.gain.linearRampToValueAtTime(vol, now + delay + 0.015)
-      gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur)
-      osc.connect(gain)
-      gain.connect(ctx.destination)
-      osc.start(now + delay)
-      osc.stop(now + delay + dur + 0.02)
-    }
-
-    if (type === 'spin') {
-      playTone(180, 0.16, 0.16, 'sine', 0, 520)
-      playTone(320, 0.12, 0.1, 'triangle', 0.05, 680)
-    } else if (type === 'stop') {
-      playTone(170, 0.11, 0.2, 'triangle', 0, 75)
-    } else if (type === 'tick') {
-      playTone(760, 0.05, 0.1, 'triangle', 0, 480)
-    } else if (type === 'cascade') {
-      playTone(523, 0.16, 0.15, 'triangle', 0)
-      playTone(659, 0.18, 0.15, 'triangle', 0.08)
-      playTone(784, 0.22, 0.16, 'triangle', 0.16)
-    } else if (type === 'win') {
-      [523, 659, 784, 1046].forEach((n, i) => playTone(n, 0.34, 0.18, 'triangle', i * 0.1))
-      playTone(1046, 0.5, 0.12, 'sine', 0.38)
-    } else if (type === 'bigwin' || type === 'bonus') {
-      // Grand, slower casino celebration fanfare with warm chord swells & sparkles
-      const melody = [
-        [392, 0.0, 0.42, 0.16, 'triangle'],
-        [523, 0.16, 0.42, 0.18, 'triangle'],
-        [659, 0.32, 0.45, 0.18, 'triangle'],
-        [784, 0.48, 0.55, 0.2, 'triangle'],
-        [1046, 0.68, 0.72, 0.22, 'triangle'],
-        [784, 0.92, 0.36, 0.16, 'sine'],
-        [988, 1.08, 0.36, 0.16, 'sine'],
-        [1046, 1.26, 0.95, 0.22, 'triangle'],
-        [1318, 1.26, 0.9, 0.15, 'sine'],
-        [1568, 1.4, 0.85, 0.14, 'sine']
-      ]
-      melody.forEach(([f, d, dur, v, w]) => playTone(f, dur, v, w, d))
-      // Coin sparkle chimes
-      [1760, 2093, 2349, 2637, 2093].forEach((f, i) => playTone(f, 0.28, 0.09, 'sine', 0.85 + i * 0.18))
+    if (ctx.state === 'suspended') {
+      ctx.resume().then(() => scheduleSfx(ctx, type)).catch(() => {})
+    } else {
+      scheduleSfx(ctx, type)
     }
   } catch {
     // ignore audio failures on restricted browsers

@@ -413,7 +413,7 @@ function NotificationCard({ notif, onDismiss }) {
 
         maxWidth: '90vw',
 
-        padding: '18px 14px 0', 
+        padding: '18px 0 0', 
 
         textAlign: 'center',
 
@@ -558,7 +558,7 @@ function NotificationCard({ notif, onDismiss }) {
 
       maxWidth: '90vw',
 
-      padding: '18px 14px 0', 
+      padding: '18px 0 0', 
 
       textAlign: 'center',
 

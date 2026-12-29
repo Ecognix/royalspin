@@ -117,6 +117,62 @@ function BigWinOverlay({ win, bet, onClose }) {
 }
 
 // =========================================================================
+// Small Win Popup (centered compact golden hit banner for wins < 5× bet)
+// =========================================================================
+function SmallWinPopup({ win, bet }) {
+  if (!win || win <= 0) return null
+  const mult = bet > 0 ? win / bet : 0
+  return (
+    <div className="slot-smallwin-overlay" aria-live="polite">
+      <div className="slot-smallwin-pill">
+        <span className="slot-smallwin-label">WIN</span>
+        <strong className="slot-smallwin-amt">₹{f(win)}</strong>
+        <small>{f(mult)}×</small>
+      </div>
+    </div>
+  )
+}
+
+// =========================================================================
+// Slot Settings Modal (Gear Button in Bottom Dock)
+// =========================================================================
+function SlotSettingsModal({ meta, sound, onToggleSound, stopOnBigWin, onToggleStopOnBigWin, onTestSound, onOpenRules, onClose }) {
+  return (
+    <div className="slot-modal-overlay" onClick={onClose}>
+      <div className="slot-modal slot-settings-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Slot settings">
+        <div className="slot-modal-head">
+          <h3>{meta.title} — Settings</h3>
+          <button type="button" onClick={onClose} aria-label="Close">×</button>
+        </div>
+        <div className="slot-modal-body slot-settings-list">
+          <div className="slot-setting-row">
+            <div><b>Sound Effects</b><small>Spin, reel stop, and win chimes</small></div>
+            <button type="button" className={`slot-toggle-btn${sound ? ' is-on' : ''}`} onClick={onToggleSound}>
+              {sound ? 'ON' : 'OFF'}
+            </button>
+          </div>
+          <div className="slot-setting-row">
+            <div><b>Stop Auto on Big Win</b><small>Pause auto-spin on wins ≥ 5× bet</small></div>
+            <button type="button" className={`slot-toggle-btn${stopOnBigWin ? ' is-on' : ''}`} onClick={onToggleStopOnBigWin}>
+              {stopOnBigWin ? 'ON' : 'OFF'}
+            </button>
+          </div>
+          <div className="slot-setting-row">
+            <div><b>Test Audio</b><small>Verify sound volume on your device</small></div>
+            <button type="button" className="slot-setting-action" onClick={onTestSound}>
+              ▶ Play
+            </button>
+          </div>
+          <button type="button" className="slot-settings-rules-btn" onClick={() => { onClose(); onOpenRules() }}>
+            ⓘ View Game Rules &amp; Paytable
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// =========================================================================
 // Paytable / Rules Info Modal
 // =========================================================================
 function SlotInfoModal({ gameKey, meta, onClose }) {
@@ -316,7 +372,7 @@ function MarketControlBar({
       </div>
 
       <div className="slot-dock-buttons">
-        <button type="button" className="slot-dock-icon" onClick={onOpenInfo} aria-label="Paytable and rules" title="Info">
+        <button type="button" className="slot-dock-icon" onClick={onOpenInfo} aria-label="Slot settings" title="Settings">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
         </button>
 
@@ -453,8 +509,7 @@ function FortuneGemsGame({ meta, sound, onOpenInfo, onWinBanner }) {
         setWinCells(new Set(scored.lines.flatMap(l => l.cells)))
         setWinAmount(scored.payout)
         playSlotSfx(scored.payout >= amount * 10 ? 'bigwin' : 'win', sound)
-        if (scored.payout >= amount * 5) onWinBanner(scored.payout, amount)
-        notify({ type: 'win', title: meta.title, message: `Win ₹${f(scored.payout)}`, details: `${scored.lines.length} line(s) × ${scored.reelMult}× reel` })
+        onWinBanner(scored.payout, amount)
       }
       setAutoLeft(prev => (prev > 0 ? prev - 1 : 0))
     }, stops[3]))
@@ -654,8 +709,7 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
             setWinCells(new Set())
             if (result.won) {
               playSlotSfx(result.payout >= amount * 10 ? 'bigwin' : 'win', sound)
-              if (result.payout >= amount * 5) onWinBanner(result.payout, amount)
-              notify({ type: 'win', title: meta.title, message: `Win ₹${f(result.payout)}`, details: `${result.steps.length} cascade(s) · 1024 ways` })
+              onWinBanner(result.payout, amount)
             }
             if (freeSpinsLeft > 0) setFreeSpinsLeft(n => Math.max(0, n - 1))
             setAutoLeft(prev => (prev > 0 ? prev - 1 : 0))
@@ -807,8 +861,7 @@ function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
         setLastHitSymbol(scored.winningSymbol)
         if (scored.won) {
           playSlotSfx(scored.payout >= amount * 10 ? 'bigwin' : 'win', sound)
-          if (scored.payout >= amount * 5) onWinBanner(scored.payout, amount)
-          notify({ type: 'win', title: meta.title, message: `Win ₹${f(scored.payout)}`, details: `${scored.winningSymbol.toUpperCase()} · ${scored.multiplier}×` })
+          onWinBanner(scored.payout, amount)
         }
         return
       }
@@ -979,8 +1032,7 @@ function Strike777Game({ meta, sound, onOpenInfo, onWinBanner }) {
             setWinCells(new Set(scored.lines.flatMap(l => l.cells)))
             setWinAmount(scored.payout)
             playSlotSfx(scored.payout >= amount * 10 ? 'bigwin' : 'win', sound)
-            if (scored.payout >= amount * 5) onWinBanner(scored.payout, amount)
-            notify({ type: 'win', title: meta.title, message: `Win ₹${f(scored.payout)}`, details: `${scored.lines.length} line(s) · ${f(scored.multiplier)}×` })
+            onWinBanner(scored.payout, amount)
           }
           setAutoLeft(prev => (prev > 0 ? prev - 1 : 0))
         }
@@ -1146,13 +1198,7 @@ function MoneyComingGame({ meta, sound, onOpenInfo, onWinBanner }) {
             setWinCells(new Set(scored.lines.flatMap(l => l.cells)))
             setWinAmount(scored.payout)
             playSlotSfx(scored.payout >= amount * 10 || scored.willBurst ? 'bigwin' : 'win', sound)
-            if (scored.payout >= amount * 5 || scored.willBurst) onWinBanner(scored.payout, amount)
-            notify({
-              type: 'win',
-              title: meta.title,
-              message: `Win ₹${f(scored.payout)}`,
-              details: scored.willBurst ? 'Golden Vault Bonus!' : `${scored.lines.length} line(s) · 20 lines`
-            })
+            onWinBanner(scored.payout, amount)
           }
           setAutoLeft(prev => (prev > 0 ? prev - 1 : 0))
         }
@@ -1247,8 +1293,18 @@ export function SlotExperience({ game, onBack }) {
   const [progress, setProgress] = useState(0)
   const [ready, setReady] = useState(false)
   const [sound, setSound] = useState(true)
+  const [stopOnBigWin, setStopOnBigWin] = useState(true)
+  const [settingsOpen, setSettingsOpen] = useState(false)
   const [infoOpen, setInfoOpen] = useState(false)
   const [bigWin, setBigWin] = useState(null)
+  const [smallWin, setSmallWin] = useState(null)
+  const bigTimerRef = useRef(null)
+  const smallTimerRef = useRef(null)
+
+  useEffect(() => () => {
+    clearTimeout(bigTimerRef.current)
+    clearTimeout(smallTimerRef.current)
+  }, [])
 
   useEffect(() => {
     setProgress(0)
@@ -1267,8 +1323,18 @@ export function SlotExperience({ game, onBack }) {
   }, [game])
 
   const handleWinBanner = useCallback((win, bet) => {
-    setBigWin({ win, bet })
-    setTimeout(() => setBigWin(null), 4600)
+    if (!win || win <= 0) return
+    const mult = bet > 0 ? win / bet : 0
+    if (mult >= 5) {
+      setSmallWin(null)
+      setBigWin({ win, bet })
+      clearTimeout(bigTimerRef.current)
+      bigTimerRef.current = setTimeout(() => setBigWin(null), 4600)
+    } else {
+      setSmallWin({ win, bet })
+      clearTimeout(smallTimerRef.current)
+      smallTimerRef.current = setTimeout(() => setSmallWin(null), 1700)
+    }
   }, [])
 
   if (!meta) return null
@@ -1298,25 +1364,38 @@ export function SlotExperience({ game, onBack }) {
 
           <div className="slot-stage-frame">
             {game === 'fortune_gems' && (
-              <FortuneGemsGame meta={meta} sound={sound} onOpenInfo={() => setInfoOpen(true)} onWinBanner={handleWinBanner} />
+              <FortuneGemsGame meta={meta} sound={sound} onOpenInfo={() => setSettingsOpen(true)} onWinBanner={handleWinBanner} />
             )}
             {game === 'super_ace' && (
-              <SuperAceGame meta={meta} sound={sound} onOpenInfo={() => setInfoOpen(true)} onWinBanner={handleWinBanner} />
+              <SuperAceGame meta={meta} sound={sound} onOpenInfo={() => setSettingsOpen(true)} onWinBanner={handleWinBanner} />
             )}
             {game === 'fruit_mania' && (
               <FruitManiaGame meta={meta} sound={sound} onOpenInfo={() => setInfoOpen(true)} onWinBanner={handleWinBanner} />
             )}
             {game === 'strike_777' && (
-              <Strike777Game meta={meta} sound={sound} onOpenInfo={() => setInfoOpen(true)} onWinBanner={handleWinBanner} />
+              <Strike777Game meta={meta} sound={sound} onOpenInfo={() => setSettingsOpen(true)} onWinBanner={handleWinBanner} />
             )}
             {game === 'money_coming' && (
-              <MoneyComingGame meta={meta} sound={sound} onOpenInfo={() => setInfoOpen(true)} onWinBanner={handleWinBanner} />
+              <MoneyComingGame meta={meta} sound={sound} onOpenInfo={() => setSettingsOpen(true)} onWinBanner={handleWinBanner} />
             )}
           </div>
         </div>
       )}
 
+      {smallWin && !bigWin && <SmallWinPopup win={smallWin.win} bet={smallWin.bet} />}
       {bigWin && <BigWinOverlay win={bigWin.win} bet={bigWin.bet} onClose={() => setBigWin(null)} />}
+      {settingsOpen && (
+        <SlotSettingsModal
+          meta={meta}
+          sound={sound}
+          onToggleSound={() => setSound(s => !s)}
+          stopOnBigWin={stopOnBigWin}
+          onToggleStopOnBigWin={() => setStopOnBigWin(v => !v)}
+          onTestSound={() => playSlotSfx('bigwin', true)}
+          onOpenRules={() => setInfoOpen(true)}
+          onClose={() => setSettingsOpen(false)}
+        />
+      )}
       {infoOpen && <SlotInfoModal gameKey={game} meta={meta} onClose={() => setInfoOpen(false)} />}
     </div>
   )
