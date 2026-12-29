@@ -884,7 +884,7 @@ function Auth({ onIn }) {
           </form>
 
           <p className="auth-footnote">
-            {m === 'login' ? 'New to Royal Spin?' : 'Already have an account?'}
+            {m === 'login' ? 'New to SpinMaster 123?' : 'Already have an account?'}
             <button type="button" onClick={() => setM(m === 'login' ? 'signup' : 'login')}>
               {m === 'login' ? 'Create account' : 'Log in'}
             </button>
@@ -967,9 +967,9 @@ function Main() {
 
   if (me && !u) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14 }}>
-        <div className="logo" style={{ fontSize: 28, fontWeight: 800 }}>♠ Royal Spin</div>
-        <div style={{ color: 'var(--mut)', fontSize: 13 }}>Loading account...</div>
+      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, background: '#0d0d11' }}>
+        <SpinMasterLogo size="md" centered />
+        <div style={{ color: '#d8d8e2', fontSize: 13 }}>Loading account...</div>
       </div>
     )
   }

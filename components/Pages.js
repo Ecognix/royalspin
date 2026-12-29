@@ -7,6 +7,7 @@ import {
   calculateWithdrawalFee, WITHDRAWAL_FEE_PERCENT, MIN_WITHDRAWAL_AMOUNT
 } from '../lib/supabase-db'
 import { GAMES } from './meta'
+import { SpinMasterLogo } from './SpinMasterLogo'
 
 function playerRequestStatus(status) {
   const normalized = String(status || 'pending').toLowerCase()
@@ -112,7 +113,7 @@ export function Wallet({ u, me, initialTab = 'd' }) {
     }
   }
 
-  const link = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=RoyalSpin&am=${dq}&cu=INR`
+  const link = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=SpinMaster123&am=${dq}&cu=INR`
   const withdrawalAmount = Math.max(0, Number(wa) || 0)
   const withdrawalFee = calculateWithdrawalFee(withdrawalAmount)
   const withdrawalPayout = Number((withdrawalAmount - withdrawalFee).toFixed(2))
@@ -436,18 +437,64 @@ function RewardsLanding({ u, onNavigate, title }) {
 
   const comingSoon = () => toast('Coming soon')
   const shortcuts = [
-    { icon: 'account', label: 'Invite bonus', action: () => onNavigate('referral') },
-    { icon: 'activity', label: 'Betting rebate', action: comingSoon },
-    { icon: 'vip', label: 'Super jackpot', action: comingSoon },
-    { icon: 'gift', label: 'First gift', action: comingSoon },
-    { icon: 'promotion', label: 'Invite wheel', action: comingSoon }
+    { icon: 'invite', label: 'Invite bonus', action: () => onNavigate('referral') },
+    { icon: 'rebate', label: 'Betting rebate', action: comingSoon },
+    { icon: 'jackpot', label: 'Super jackpot', action: comingSoon },
+    { icon: 'firstgift', label: 'First gift', action: comingSoon },
+    { icon: 'wheel', label: 'Invite wheel', action: comingSoon }
   ]
+
+  const renderRewardShortcutIcon = (kind) => {
+    switch (kind) {
+      case 'invite':
+        return (
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="11" cy="10" r="4" />
+            <path d="M4 22a7 7 0 0 1 14 0" />
+            <path d="M21 9v6M18 12h6" />
+          </svg>
+        )
+      case 'rebate':
+        return (
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="14" cy="14" r="10" />
+            <path d="M10.5 17.5l7-7" />
+            <circle cx="10.5" cy="10.5" r="1.4" fill="currentColor" stroke="none" />
+            <circle cx="17.5" cy="17.5" r="1.4" fill="currentColor" stroke="none" />
+          </svg>
+        )
+      case 'jackpot':
+        return (
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 20l2-11 5.5 4.5L14 6l2.5 7.5L22 9l2 11H4z" />
+            <path d="M6 23h16" />
+          </svg>
+        )
+      case 'firstgift':
+        return (
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="4" y="11" width="20" height="4" rx="1" />
+            <path d="M6 15v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8" />
+            <path d="M14 11v13" />
+            <path d="M14 11H9.5a2.5 2.5 0 1 1 2-4c1.2 1.2 2.5 4 2.5 4zm0 0h4.5a2.5 2.5 0 1 0-2-4c-1.2 1.2-2.5 4-2.5 4z" />
+          </svg>
+        )
+      default:
+        return (
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="14" cy="14" r="10" />
+            <circle cx="14" cy="14" r="2.6" fill="currentColor" stroke="none" />
+            <path d="M14 4v7.4M14 16.6V24M4 14h7.4M16.6 14H24M6.9 6.9l5.2 5.2M15.9 15.9l5.2 5.2M21.1 6.9l-5.2 5.2M12.1 15.9l-5.2 5.2" />
+          </svg>
+        )
+    }
+  }
 
   return (
     <div className="rewards-page">
       <div className="page-title"><div><h2>{title}</h2><p>Rewards, offers and activity</p></div></div>
       <section className="rewards-hero">
-        <div className="rewards-brand"><span>♠</span> ROYAL SPIN REWARDS</div>
+        <div className="rewards-brand"><SpinMasterLogo size="sm" /> <span className="rewards-brand-sub">REWARDS</span></div>
         <div className="rewards-totals">
           <div><small>Today's bonus</small><strong>₹{f(todayBonus)}</strong></div>
           <div><small>Total bonus</small><strong>₹{f(u.bonus_balance || 0)}</strong></div>
@@ -459,10 +506,11 @@ function RewardsLanding({ u, onNavigate, title }) {
         </div>
       </section>
 
-      <section className="rewards-shortcuts" aria-label="Bonus options">
+      <section className="rewards-shortcuts sm-rewards-grid" aria-label="Bonus options">
         {shortcuts.map((item, index) => (
           <button key={item.label} className={'reward-shortcut reward-shortcut-' + index} onClick={item.action}>
-            <span><HubIcon name={item.icon} /></span><b>{item.label}</b>
+            <span className="sm-reward-tile">{renderRewardShortcutIcon(item.icon)}</span>
+            <b>{item.label}</b>
           </button>
         ))}
       </section>
@@ -484,7 +532,7 @@ function RewardsLanding({ u, onNavigate, title }) {
 
       <button className="reward-event" onClick={comingSoon}>
         <span><HubIcon name="vip" /></span>
-        <div><b>Special events</b><small>New Royal Spin events and rewards will appear here.</small></div>
+        <div><b>Special events</b><small>New SpinMaster 123 events and rewards will appear here.</small></div>
         <strong>›</strong>
       </button>
     </div>
@@ -788,7 +836,7 @@ export function AccountHub({ u, isAdmin, onWallet, onActivity, onNavigate, onMes
     { icon: 'feedback', label: 'Feedback', action: comingSoon },
     { icon: 'support', label: 'Customer service', action: onSupport },
     { icon: 'guide', label: 'Beginner guide', action: comingSoon },
-    { icon: 'about', label: 'About Royal Spin', action: comingSoon }
+    { icon: 'about', label: 'About SpinMaster 123', action: comingSoon }
   ]
 
   return (
@@ -796,7 +844,7 @@ export function AccountHub({ u, isAdmin, onWallet, onActivity, onNavigate, onMes
       <section className="account-hero">
         <div className="account-user">
           <div className="account-avatar">{String(u.username || u.name || 'R').slice(0, 1).toUpperCase()}</div>
-          <div><b>{u.username || u.name || 'Royal Spin Player'}</b><small>+91 {u.phone}</small></div>
+          <div><b>{u.username || u.name || 'SpinMaster Player'}</b><small>+91 {u.phone}</small></div>
           <span className="account-tier">PLAYER</span>
         </div>
         <div className="account-balance">
@@ -960,7 +1008,7 @@ export function PromotionHub({ u, onNavigate, onSupport }) {
   return (
     <div className="promotion-page agency-page">
       <div className="agency-hero">
-        <div className="agency-eyebrow">ROYAL SPIN · AGENCY</div>
+        <div className="agency-eyebrow"><SpinMasterLogo size="sm" /> <span className="agency-eyebrow-sub">AGENCY</span></div>
         <h2>Agency</h2>
         <p>Invite players and track your referral activity.</p>
         <div className="agency-yesterday">
@@ -1200,10 +1248,9 @@ export function Support({ u, onBack }) {
       <section className="support-chat-card">
         <header className="support-header">
           <button type="button" className="support-back" onClick={onBack} aria-label="Back to the site">‹</button>
-          <div className="support-avatar">♠</div>
           <div className="support-header-copy">
-            <b>Royal Spin Support</b>
-            <small>We’re here to help</small>
+            <SpinMasterLogo size="sm" />
+            <small>Support · We’re here to help</small>
           </div>
           <button type="button" className="support-history-toggle" onClick={() => setHistoryOpen(open => !open)}>
             {historyOpen ? 'Close history' : `History (${conversations.length})`}
@@ -1489,7 +1536,7 @@ export function NotificationCenter({ u, announcements = [], initialTab = 'notifi
   const notifications = [
     {
       id: 'welcome',
-      heading: 'Welcome to Royal Spin',
+      heading: 'Welcome to SpinMaster 123',
       body: 'Thanks for joining us. Explore the games, review your account activity, and contact support whenever you need help.',
       created_at: u.created_at || new Date().toISOString()
     },
@@ -1510,7 +1557,7 @@ export function NotificationCenter({ u, announcements = [], initialTab = 'notifi
 
   return (
     <div className="notification-page">
-      <div className="page-title"><div><h2>{tab === 'notifications' ? 'Notification' : 'Announcements'}</h2><p>Updates about your account and Royal Spin.</p></div></div>
+      <div className="page-title"><div><h2>{tab === 'notifications' ? 'Notification' : 'Announcements'}</h2><p>Updates about your account and SpinMaster 123.</p></div></div>
       <div className="notification-tabs" role="tablist" aria-label="Messages">
         <button type="button" role="tab" aria-selected={tab === 'notifications'} className={tab === 'notifications' ? 'selected' : ''} onClick={() => setTab('notifications')}>Notifications</button>
         <button type="button" role="tab" aria-selected={tab === 'announcements'} className={tab === 'announcements' ? 'selected' : ''} onClick={() => setTab('announcements')}>Announcements</button>
