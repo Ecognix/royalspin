@@ -1498,9 +1498,9 @@ export function Support({ u, onBack }) {
           />
           <button type="submit" className="support-send" disabled={!u?.id || creating || sending || loadingMessages || !draft.trim()} aria-label="Send message">
             {sending ? '…' : (
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M22 2L11 13" />
-                <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="M13 6l6 6-6 6" />
               </svg>
             )}
           </button>
@@ -1558,14 +1558,31 @@ export function Vault({ u }) {
 }
 
 export function Wager({ u, me }) {
+  const needed = Math.max(0, Number(u.bonus_needed || 0))
+  const wagered = Math.max(0, Number(u.total_wagered || 0))
+  const target = Math.max(1, wagered + needed)
+  const pct = Math.min(100, Math.round((wagered / target) * 100))
+  const unlocked = needed <= 0
+
   return (
-    <div className="card"><b>Wager Requirement</b>
-      <div className="big">₹{f(u.bonus_needed || 0)}</div>
-      <p className="small">Amount you still need to wager before withdrawals are available.</p>
-      <div className="bar" style={{ margin: '14px 0' }}>
-        <i style={{ width: Math.min(100, ((u.total_wagered || 0) / Math.max(1, (u.total_wagered || 0) + (u.bonus_needed || 0))) * 100) + '%' }} />
+    <div className="wager-page">
+      <div className="page-title"><div><h2>Wager</h2><p>Track your withdrawal unlock progress.</p></div></div>
+      <section className="wager-hero">
+        <span className={`wager-status-pill${unlocked ? ' is-open' : ''}`}>{unlocked ? 'WITHDRAWAL UNLOCKED' : 'LOCKED'}</span>
+        <small>Remaining to wager</small>
+        <strong>₹{f(needed)}</strong>
+        <div className="wager-progress-track">
+          <div className="wager-progress-fill" style={{ width: `${unlocked ? 100 : pct}%` }} />
+        </div>
+        <div className="wager-stats-row">
+          <div><small>Wagered</small><b>₹{f(wagered)}</b></div>
+          <div><small>Progress</small><b>{unlocked ? '100%' : `${pct}%`}</b></div>
+        </div>
+      </section>
+      <div className="card wager-note-card">
+        <b>How wagering works</b>
+        <p className="small">Place bets across any game to complete your remaining wager requirement. Once it reaches ₹0.00, withdrawals are unlocked automatically.</p>
       </div>
-      <p className="small">Total wagered so far: <b>₹{f(u.total_wagered || 0)}</b></p>
     </div>
   )
 }
@@ -1642,16 +1659,18 @@ export function Bonus({ u }) {
     }
   }
 
+  const available = Number(u.bonus_balance || 0)
   return (
     <div className="bonus-details-page">
-      <div className="page-title"><div><h2>Bonus details</h2><p>Claim your approved deposit bonus.</p></div></div>
-      <section className="bonus-claim-card">
+      <div className="page-title"><div><h2>Bonus details</h2><p>Claim eligible bonuses straight to your wallet.</p></div></div>
+      <section className="bonus-claim-card bonus-hero-v2">
         <span className="bonus-claim-icon"><HubIcon name="bonus" /></span>
+        <span className={`wager-status-pill${available > 0 ? ' is-open' : ''}`}>{available > 0 ? 'READY TO CLAIM' : 'NO PENDING BONUS'}</span>
         <small>Available to claim</small>
-        <strong>₹{f(u.bonus_balance || 0)}</strong>
-        <p>Deposit bonuses are kept here until you claim them to your wallet.</p>
-        <button className="wallet-submit" onClick={claimBonus} disabled={claiming || Number(u.bonus_balance || 0) <= 0}>
-          {claiming ? 'Claiming…' : Number(u.bonus_balance || 0) > 0 ? 'Claim bonus' : 'No bonus available'}
+        <strong>₹{f(available)}</strong>
+        <p>Eligible bonuses appear here until you claim them into your main wallet balance.</p>
+        <button className="wallet-submit" onClick={claimBonus} disabled={claiming || available <= 0}>
+          {claiming ? 'Claiming…' : available > 0 ? 'Claim bonus' : 'No bonus available'}
         </button>
       </section>
     </div>

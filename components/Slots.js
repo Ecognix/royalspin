@@ -1345,15 +1345,20 @@ export function SlotExperience({ game, onBack }) {
   const handleWinBanner = useCallback((win, bet) => {
     if (!win || win <= 0) return
     const mult = bet > 0 ? win / bet : 0
+    clearTimeout(bigTimerRef.current)
+    clearTimeout(smallTimerRef.current)
+    // Short dramatic delay so player sees the final landed symbols highlight before announcement
     if (mult >= 5) {
       setSmallWin(null)
-      setBigWin({ win, bet })
-      clearTimeout(bigTimerRef.current)
-      bigTimerRef.current = setTimeout(() => setBigWin(null), 4600)
+      bigTimerRef.current = setTimeout(() => {
+        setBigWin({ win, bet })
+        bigTimerRef.current = setTimeout(() => setBigWin(null), 4600)
+      }, 320)
     } else {
-      setSmallWin({ win, bet })
-      clearTimeout(smallTimerRef.current)
-      smallTimerRef.current = setTimeout(() => setSmallWin(null), 1700)
+      smallTimerRef.current = setTimeout(() => {
+        setSmallWin({ win, bet })
+        smallTimerRef.current = setTimeout(() => setSmallWin(null), 1700)
+      }, 280)
     }
   }, [])
 
