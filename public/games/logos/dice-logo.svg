@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100">
+  <defs>
+    <linearGradient id="dcG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4f1ff"/>
+      <stop offset="50%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </linearGradient>
+  </defs>
+  <text x="160" y="74" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="74" font-weight="900" letter-spacing="5" fill="url(#dcG)" stroke="#fff3a0" stroke-width="5" paint-order="stroke">DICE</text>
+</svg>

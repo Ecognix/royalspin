@@ -2704,3 +2704,108 @@ button,a,input,select,textarea{
   font-weight:600 !important;
 }
 .arcade-game-mount .small{color:#d8d8e2 !important}
+
+/* =========================================================================
+   BIGGER SPLASH LOGOS, VEGAS-STYLE ARCADE SPLASH, CASH DELUXE MONEY COMING
+   & MATCHED IN-GAME BALANCE FONT WEIGHT
+   ========================================================================= */
+
+/* 1. Bigger bare SpinMaster logo & typography logos on ALL loading pages */
+.slot-splash-brand-bare .sm-logo{
+  --sm-scale:0.95 !important;
+  transform:scale(0.95) !important;
+  transform-origin:center center !important;
+}
+.slot-splash-game-logo,
+.arcade-splash-big-logo{
+  max-width:300px !important;
+  max-height:112px !important;
+  width:auto !important;
+  height:auto !important;
+  margin:0 auto 10px !important;
+}
+.arcade-slot-splash .slot-splash-backdrop{
+  background:radial-gradient(ellipse at 50% 28%,#5c3a0d 0%,#1d150c 48%,#0a0a0e 100%);
+}
+.arcade-fullscreen.theme-crash .arcade-slot-splash .slot-splash-backdrop{
+  background:radial-gradient(ellipse at 50% 28%,#7a1842 0%,#1d1124 48%,#0a0a0e 100%);
+}
+.arcade-fullscreen.theme-dice .arcade-slot-splash .slot-splash-backdrop{
+  background:radial-gradient(ellipse at 50% 28%,#0d4e9c 0%,#0f1a2e 48%,#0a0a0e 100%);
+}
+.arcade-fullscreen.theme-mines .arcade-slot-splash .slot-splash-backdrop{
+  background:radial-gradient(ellipse at 50% 28%,#0d6e43 0%,#0e1f19 48%,#0a0a0e 100%);
+}
+.arcade-fullscreen.theme-limbo .arcade-slot-splash .slot-splash-backdrop{
+  background:radial-gradient(ellipse at 50% 28%,#a14b0c 0%,#21160d 48%,#0a0a0e 100%);
+}
+.arcade-fullscreen.theme-keno .arcade-slot-splash .slot-splash-backdrop{
+  background:radial-gradient(ellipse at 50% 28%,#5c269c 0%,#1a1129 48%,#0a0a0e 100%);
+}
+
+/* 2. Money Coming — Vegas-Style 5×3 Ruby/Gold/Chrome Cash Slot */
+.mc-vegas-stage{
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  min-height:0;
+  background:radial-gradient(ellipse at 50% 40%,#8f1d2c 0%,#4d0c16 54%,#1f0308 100%);
+}
+.mc-brand-emblem{
+  border-color:#ffd04d !important;
+  background:linear-gradient(180deg,#2b1014,#0f0507) !important;
+}
+.mc-boost-bar{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  margin:2px 8px 4px;
+  padding:5px 10px;
+  border-radius:999px;
+  background:rgba(15,6,8,.72);
+  border:1.5px solid rgba(255,208,77,.42);
+}
+.mc-boost-label{
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:1.2px;
+  color:#fde68a;
+  margin-right:2px;
+}
+.mc-boost-chip{
+  padding:2px 9px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  color:#cbd5e1;
+  border:1px solid rgba(255,255,255,.15);
+}
+.mc-boost-chip.is-active{
+  background:linear-gradient(180deg,#ffe07a,#f5b727);
+  color:#1f1200;
+  border-color:#fff3a0;
+  box-shadow:0 0 10px rgba(245,183,39,.65);
+}
+.mc-lines-pill{
+  margin-left:auto;
+  font-size:10px;
+  font-weight:600;
+  color:#ffd86b;
+  letter-spacing:.6px;
+}
+.mc-vegas-reels{
+  border-color:#ffd04d !important;
+  background:#42280c !important;
+}
+
+/* 3. Match in-game balance font thickness to main website wallet pill (600) */
+.slot-bal-right strong,
+.slot-win-val,
+.slot-balance-footer b,
+.fm-led-box b,
+.arcade-top-wallet,
+.arcade-top-wallet b,
+.slot-dock-bet b{
+  font-weight:600 !important;
+}

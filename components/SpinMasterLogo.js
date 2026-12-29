@@ -124,7 +124,13 @@ export const GAME_LOGO_SRC = {
   super_ace: '/games/logos/super-ace-logo.svg',
   fruit_mania: '/games/logos/fruit-mania-logo.svg',
   strike_777: '/games/logos/strike-777-logo.svg',
-  money_coming: '/games/logos/money-coming-logo.svg'
+  money_coming: '/games/logos/money-coming-logo.svg',
+  crash: '/games/logos/crash-logo.svg',
+  dice: '/games/logos/dice-logo.svg',
+  mines: '/games/logos/mines-logo.svg',
+  limbo: '/games/logos/limbo-logo.svg',
+  keno: '/games/logos/keno-logo.svg',
+  flip: '/games/logos/flip-logo.svg'
 }
 
 export function GameWordmark({ gameKey, fallbackLabel, height = 22 }) {

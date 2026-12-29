@@ -10,11 +10,8 @@ import {
   FG_SYMBOLS,
   FRUIT_BET_BOXES,
   FRUIT_BOARD,
-  MC_REEL_1,
-  MC_REEL_2,
-  MC_REEL_3,
-  MC_SPECIAL_REEL,
-  MC_WHEEL_PRIZES,
+  MC_BOOST_MULTS,
+  MC_SYMBOLS,
   SA_MULTIPLIERS_BASE,
   SA_MULTIPLIERS_FREE,
   SA_SYMBOLS,
@@ -22,6 +19,7 @@ import {
   SLOT_META,
   evaluateFortuneGems,
   evaluateFruitBoardSpin,
+  evaluateMoneyComing,
   evaluateStrike777,
   getFruitBoardCoords,
   makeFortuneGemsSpin,
@@ -33,6 +31,7 @@ import {
 import {
   FortuneGemSymbol,
   FruitArcadeIcon,
+  MoneyComingSymbol,
   Strike777Symbol,
   SuperAceCard,
   playSlotSfx
@@ -50,7 +49,7 @@ function SlotSplashLoader({ meta, progress }) {
       <div className="slot-splash-backdrop" />
       <div className="slot-splash-content">
         <div className="slot-splash-brand-bare">
-          <SpinMasterLogo size="sm" centered />
+          <SpinMasterLogo size="md" centered />
         </div>
 
         <div className="slot-splash-banner">
@@ -160,12 +159,13 @@ function SlotInfoModal({ gameKey, meta, onClose }) {
           )}
           {gameKey === 'money_coming' && (
             <>
-              <p>3 numeric reels read left-to-right to form your win amount (e.g. <b>10 | 0</b> = ₹100)! The <b>4th Special Reel</b> multiplies your win (<b>2× / 5× / 10×</b>) or triggers the <b>Lucky Wheel</b> (₹25 – ₹500) when Bet ≥ ₹5.</p>
+              <p>5×3 Vegas-style cash slot with <b>20 fixed paylines</b> paying left-to-right. Every winning spin can trigger a random <b>Cash Boost (×1 · ×2 · ×3 · ×5)</b>! <b>Vault Wild</b> substitutes all symbols and pays <b>100×</b> for 5 of a kind.</p>
               <div className="slot-modal-grid">
-                {MC_WHEEL_PRIZES.map((p, i) => (
-                  <div key={i} className="slot-modal-item">
-                    <b>Wheel</b>
-                    <span>₹{p}</span>
+                {MC_SYMBOLS.map(s => (
+                  <div key={s.id} className="slot-modal-item">
+                    <div className="slot-modal-icon"><MoneyComingSymbol id={s.id} /></div>
+                    <b>{s.label}</b>
+                    <span>{s.pays[5]}× max</span>
                   </div>
                 ))}
               </div>
@@ -991,29 +991,32 @@ function Strike777Game({ meta, sound, onOpenInfo, onWinBanner }) {
 }
 
 // =========================================================================
-// 5. MONEY COMING EXPANDED BETS (Lucky Wheel + 3 Number Reels + 4th Special)
+// 5. MONEY COMING (5×3 Vegas-Style Cash Deluxe · 20 Paylines · Boost Bar)
 // =========================================================================
 function MoneyComingGame({ meta, sound, onOpenInfo, onWinBanner }) {
   const [bet, setBet] = useState(meta.defaultBet)
-  const [reels, setReels] = useState(['10', '5', '0'])
-  const [special, setSpecial] = useState('2x')
-  const [rollingCols, setRollingCols] = useState([false, false, false, false])
-  const [wheelDeg, setWheelDeg] = useState(0)
-  const [wheelSpinning, setWheelSpinning] = useState(false)
+  const [grid, setGrid] = useState(() => [
+    ['queen', 'coin', 'bars', 'jack', 'ace'],
+    ['cash', 'bars', 'vault', 'bag', 'coin'],
+    ['crown', 'king', 'queen', 'cash', 'bars']
+  ])
+  const [rollingCols, setRollingCols] = useState([false, false, false, false, false])
+  const [landedCols, setLandedCols] = useState([false, false, false, false, false])
+  const [drumStrips, setDrumStrips] = useState(() => {
+    const ids = MC_SYMBOLS.map(s => s.id)
+    return Array.from({ length: 5 }, () => Array.from({ length: 12 }, () => randItem(ids)))
+  })
+  const [activeBoost, setActiveBoost] = useState(1)
   const [spinning, setSpinning] = useState(false)
   const [turbo, setTurbo] = useState(false)
   const [autoLeft, setAutoLeft] = useState(0)
   const [winAmount, setWinAmount] = useState(0)
-  const [statusNote, setStatusNote] = useState('')
-  const ivRefs = useRef([])
+  const [winCells, setWinCells] = useState(new Set())
   const timersRef = useRef([])
 
   const curUser = user()
-  const wheelUnlocked = Number(bet) >= 5
-  const mult5Unlocked = Number(bet) >= 1
 
   useEffect(() => () => {
-    ivRefs.current.forEach(clearInterval)
     timersRef.current.forEach(clearTimeout)
   }, [])
 
@@ -1023,144 +1026,120 @@ function MoneyComingGame({ meta, sound, onOpenInfo, onWinBanner }) {
     const placed = placeDemoBet('money_coming', bet)
     if (!placed) { setAutoLeft(0); return }
     const { amount, outcome } = placed
-    const result = makeMoneyComingSpin(outcome.won, amount, E('money_coming'))
+    const next = makeMoneyComingSpin(outcome.won)
+    const scored = evaluateMoneyComing(next.grid, amount, next.boostMult, E('money_coming'))
+
+    const ids = MC_SYMBOLS.map(s => s.id)
+    setDrumStrips(Array.from({ length: 5 }, () =>
+      Array.from({ length: 12 }, () => randItem(ids))
+    ))
 
     setSpinning(true)
     setWinAmount(0)
-    setStatusNote('')
-    setRollingCols([true, true, true, true])
+    setWinCells(new Set())
+    setActiveBoost(1)
+    setLandedCols([false, false, false, false, false])
+    setRollingCols([true, true, true, true, true])
     playSlotSfx('spin', sound)
 
-    const pools = [MC_REEL_1, MC_REEL_2, MC_REEL_3]
-    ivRefs.current.forEach(clearInterval)
     timersRef.current.forEach(clearTimeout)
     timersRef.current = []
 
-    const stops = turbo ? [240, 380, 520, 680] : [500, 760, 1020, 1380]
-
-    for (let c = 0; c < 3; c++) {
-      ivRefs.current[c] = setInterval(() => {
-        setReels(prev => prev.map((v, i) => (i === c ? randItem(pools[c]) : v)))
-      }, 65)
+    const stops = turbo ? [280, 420, 560, 700, 840] : [580, 840, 1100, 1360, 1640]
+    for (let c = 0; c < 5; c++) {
       timersRef.current.push(setTimeout(() => {
-        clearInterval(ivRefs.current[c])
-        setReels(prev => prev.map((v, i) => (i === c ? result.reels[c] : v)))
+        setGrid(prev => prev.map((row, r) => row.map((v, colIdx) => (colIdx === c ? next.grid[r][c] : v))))
         setRollingCols(prev => prev.map((v, i) => (i === c ? false : v)))
+        setLandedCols(prev => prev.map((v, i) => (i === c ? true : v)))
         playSlotSfx('stop', sound)
+        if (c === 4) {
+          setSpinning(false)
+          setActiveBoost(next.boostMult)
+          if (scored.won) {
+            setWinCells(new Set(scored.lines.flatMap(l => l.cells)))
+            setWinAmount(scored.payout)
+            playSlotSfx(scored.payout >= amount * 10 ? 'bigwin' : 'win', sound)
+            if (scored.payout >= amount * 5) onWinBanner(scored.payout, amount)
+            notify({
+              type: 'win',
+              title: meta.title,
+              message: `Win ₹${f(scored.payout)}`,
+              details: `${scored.lines.length} line(s) · Boost ×${next.boostMult}`
+            })
+          }
+          setAutoLeft(prev => (prev > 0 ? prev - 1 : 0))
+        }
       }, stops[c]))
     }
 
-    ivRefs.current[3] = setInterval(() => {
-      setSpecial(randItem(MC_SPECIAL_REEL))
-    }, 65)
-    timersRef.current.push(setTimeout(() => {
-      clearInterval(ivRefs.current[3])
-      setSpecial(result.special)
-      setRollingCols([false, false, false, false])
-      playSlotSfx('stop', sound)
-
-      const finish = () => {
-        setSpinning(false)
-        setWinAmount(result.payout)
-        if (result.won) {
-          playSlotSfx(result.payout >= amount * 10 ? 'bigwin' : 'win', sound)
-          if (result.payout >= amount * 5) onWinBanner(result.payout, amount)
-          const detail = result.wheelTriggered
-            ? `Lucky Wheel ₹${result.wheelBonus}!`
-            : `${result.baseNumber} × ${result.specialMult}×`
-          setStatusNote(detail)
-          notify({ type: 'win', title: meta.title, message: `Win ₹${f(result.payout)}`, details: detail })
-        }
-        setAutoLeft(prev => (prev > 0 ? prev - 1 : 0))
-      }
-
-      if (result.wheelTriggered) {
-        setWheelSpinning(true)
-        setStatusNote('LUCKY WHEEL SPINNING!')
-        const idx = Math.max(0, MC_WHEEL_PRIZES.indexOf(result.wheelBonus))
-        const slice = 360 / MC_WHEEL_PRIZES.length
-        setWheelDeg(prev => prev + 1080 + (MC_WHEEL_PRIZES.length - idx) * slice)
-        timersRef.current.push(setTimeout(() => {
-          setWheelSpinning(false)
-          finish()
-        }, turbo ? 700 : 1400))
-      } else {
-        finish()
-      }
-    }, stops[3]))
-
-    pay('money_coming', amount, result.payout, undefined, {
+    pay('money_coming', amount, scored.payout, undefined, {
       slot_title: meta.title,
-      slot_number: result.baseNumber,
-      slot_special: result.special,
-      slot_wheel: result.wheelBonus
+      slot_lines: scored.lines.length,
+      slot_boost: next.boostMult,
+      slot_multiplier: scored.multiplier
     })
   }, [spinning, bet, sound, turbo, meta.title, onWinBanner])
 
   useEffect(() => {
     if (autoLeft > 0 && !spinning) {
-      const t = setTimeout(spin, turbo ? 280 : 680)
+      const t = setTimeout(spin, turbo ? 260 : 620)
       return () => clearTimeout(t)
     }
   }, [autoLeft, spinning, spin, turbo])
 
   return (
-    <div className="mc-stage">
-      {/* Top Lucky Wheel */}
-      <div className="mc-wheel-section">
-        <div className="mc-wheel-housing">
-          <div className="mc-wheel-pointer">▼</div>
-          <div
-            className={`mc-wheel${wheelSpinning ? ' is-spinning' : ''}`}
-            style={{ transform: `rotate(${wheelDeg}deg)` }}
-          >
-            {MC_WHEEL_PRIZES.map((val, i) => {
-              const angle = (360 / MC_WHEEL_PRIZES.length) * i
-              return (
-                <div key={i} className="mc-wheel-slice-label" style={{ transform: `rotate(${angle}deg)` }}>
-                  <span>{val}</span>
-                </div>
-              )
-            })}
-            <div className="mc-wheel-hub">$</div>
-          </div>
-          {!wheelUnlocked && (
-            <div className="mc-wheel-lock">
-              <b>Bet 5 Up Game</b>
-              <span>To unlock Lucky Wheel</span>
-            </div>
-          )}
+    <div className="mc-vegas-stage">
+      {/* Inline Paytable Strip above the chrome reels */}
+      <div className="s777-top-paytable">
+        <div className="s777-brand-emblem mc-brand-emblem">
+          <img src={meta.logo} alt={meta.title} className="slot-header-logo-img" />
         </div>
-        <img src={meta.logo} alt={meta.title} className="mc-logo-img" />
-      </div>
-
-      {/* Unlock ribbons */}
-      <div className="mc-unlock-bars">
-        <div className={`mc-unlock-pill${wheelUnlocked ? ' is-open' : ''}`}>
-          Bet <b>5</b> {wheelUnlocked ? 'UNLOCKED' : 'unlock'} <span className="mc-scatter-tag">SCATTER</span>
-        </div>
-        <div className={`mc-unlock-pill${mult5Unlocked ? ' is-open' : ''}`}>
-          Bet <b>1</b> {mult5Unlocked ? 'UNLOCKED' : 'unlock'} <span className="mc-5x-tag">5×</span>
-        </div>
-        {statusNote && <div className="mc-status-note">{statusNote}</div>}
-      </div>
-
-      {/* 3 Numeric Green Reels + 4th Golden Special Reel */}
-      <div className="mc-machine">
-        <div className="mc-reels-row">
-          {reels.map((val, i) => (
-            <div key={i} className={`mc-num-reel${rollingCols[i] ? ' is-rolling' : ''}`}>
-              <span className="mc-ghost-num top">5</span>
-              <strong className="mc-main-num">{val === '' ? '—' : val}</strong>
-              <span className="mc-ghost-num bot">0</span>
+        <div className="s777-pay-grid">
+          {MC_SYMBOLS.map(sym => (
+            <div key={sym.id} className="s777-pay-item">
+              <div className="s777-pay-icon"><MoneyComingSymbol id={sym.id} /></div>
+              <div className="s777-pay-nums">
+                {sym.pays[5] && <span>×{sym.pays[5]}</span>}
+                {sym.pays[4] && <span>×{sym.pays[4]}</span>}
+                {sym.pays[3] && <span>×{sym.pays[3]}</span>}
+              </div>
             </div>
           ))}
-          <div className={`mc-special-reel${rollingCols[3] ? ' is-rolling' : ''}`}>
-            <span className="mc-spec-ghost">2×</span>
-            <strong className="mc-spec-main">{special === 'WHEEL' ? '★' : special.toUpperCase()}</strong>
-            <span className="mc-spec-ghost">5×</span>
-          </div>
         </div>
+      </div>
+
+      {/* Cash Boost Multiplier Bar */}
+      <div className="mc-boost-bar">
+        <span className="mc-boost-label">CASH BOOST</span>
+        {MC_BOOST_MULTS.map(m => (
+          <span key={m} className={`mc-boost-chip${activeBoost === m ? ' is-active' : ''}`}>×{m}</span>
+        ))}
+        <span className="mc-lines-pill">20 LINES</span>
+      </div>
+
+      {/* 5 Independent Vertical Drum Reels */}
+      <div className="s777-reels mc-vegas-reels">
+        {Array.from({ length: 5 }, (_, c) => (
+          <div className={`s777-col-viewport${landedCols[c] ? ' is-landed' : ''}`} key={c}>
+            {rollingCols[c] ? (
+              <div className="s777-drum-track" style={{ animationDuration: `${0.36 + c * 0.04}s` }}>
+                {drumStrips[c].map((symId, idx) => (
+                  <div key={idx} className="s777-drum-cell">
+                    <MoneyComingSymbol id={symId} />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="s777-col-static">
+                {[0, 1, 2].map(r => (
+                  <div key={`${r}:${c}`} className={`s777-cell${winCells.has(`${r}:${c}`) ? ' is-win' : ''}`}>
+                    <MoneyComingSymbol id={grid[r][c]} />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
       </div>
 
       <MarketControlBar

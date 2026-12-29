@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 100">
+  <defs>
+    <linearGradient id="flG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8c4"/>
+      <stop offset="50%" stop-color="#f5b727"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+  </defs>
+  <text x="195" y="72" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="64" font-weight="900" letter-spacing="2" fill="url(#flG)" stroke="#1f1200" stroke-width="6" paint-order="stroke">COIN FLIP</text>
+</svg>

@@ -1,21 +1,22 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { SpinMasterLogo, GameWordmark } from './SpinMasterLogo'
+import { SpinMasterLogo, GameWordmark, GAME_LOGO_SRC } from './SpinMasterLogo'
 
 const ARCADE_META = {
-  crash: { title: 'Aviator Crash', subtitle: 'Multiplier Flight · Cash Out Before Crash', theme: 'crash', art: '/games/aviator.png' },
-  dice: { title: 'Dice', subtitle: 'Roll Over / Under · Instant Payouts', theme: 'dice', art: '/games/dice.png' },
-  mines: { title: 'Mines', subtitle: 'Uncover Gems · Avoid Hidden Mines', theme: 'mines', art: '/games/mines.png' },
-  limbo: { title: 'Limbo', subtitle: 'Pick Target Multiplier · Up To 1000×', theme: 'limbo', art: '/games/limbo.png' },
-  keno: { title: 'Keno', subtitle: 'Pick Lucky Numbers · Classic Draw', theme: 'keno', art: '/games/keno.png' },
-  flip: { title: 'Coin Flip', subtitle: 'Heads or Tails · Double Instant Win', theme: 'flip', art: '/games/flip.png' }
+  crash: { title: 'Aviator', maxWin: '300×', subtitle: 'Live Multiplier Flight · Cash Out Anytime', theme: 'crash' },
+  dice: { title: 'Dice', maxWin: '49.5×', subtitle: 'Roll Over / Under · Instant Payouts', theme: 'dice' },
+  mines: { title: 'Mines', maxWin: '24×', subtitle: 'Uncover Diamonds · Dodge Hidden Mines', theme: 'mines' },
+  limbo: { title: 'Limbo', maxWin: '1000×', subtitle: 'Set Target Multiplier · Sky-High Wins', theme: 'limbo' },
+  keno: { title: 'Keno', maxWin: '200×', subtitle: 'Pick Lucky Numbers · Classic Draw', theme: 'keno' },
+  flip: { title: 'Coin Flip', maxWin: '2×', subtitle: 'Heads or Tails · Double Instant Win', theme: 'flip' }
 }
 
 export const isArcadeFullGame = (key) => Boolean(ARCADE_META[key])
 
 export function ArcadeGameShell({ game, balance, onBack, onWallet, children }) {
-  const meta = ARCADE_META[game] || { title: game, subtitle: 'Instant Game', theme: 'crash', art: '' }
+  const meta = ARCADE_META[game] || { title: game, maxWin: '100×', subtitle: 'Instant Game', theme: 'crash' }
+  const logoSrc = GAME_LOGO_SRC[game]
   const [progress, setProgress] = useState(0)
   const [ready, setReady] = useState(false)
 
@@ -40,22 +41,29 @@ export function ArcadeGameShell({ game, balance, onBack, onWallet, children }) {
       <div className="arcade-ambient-bg" aria-hidden="true" />
 
       {!ready ? (
-        <div className="arcade-splash" role="status" aria-live="polite">
-          <div className="slot-splash-brand-bare">
-            <SpinMasterLogo size="sm" centered />
-          </div>
-          <div className="arcade-splash-card">
-            {meta.art && <img src={meta.art} alt={meta.title} className="arcade-splash-art" />}
-            <div className="arcade-splash-wordmark">
-              <GameWordmark gameKey={game} fallbackLabel={meta.title} height={28} />
+        <div className="slot-splash arcade-slot-splash" role="status" aria-live="polite">
+          <div className="slot-splash-backdrop" />
+          <div className="slot-splash-content">
+            <div className="slot-splash-brand-bare">
+              <SpinMasterLogo size="md" centered />
             </div>
-            <p className="arcade-splash-sub">{meta.subtitle}</p>
-          </div>
-          <div className="slot-splash-progress-wrap arcade-progress-wrap">
-            <div className="slot-splash-bar">
-              <div className="slot-splash-bar-fill" style={{ width: `${progress}%` }} />
+
+            <div className="slot-splash-banner">
+              {logoSrc && (
+                <img src={logoSrc} alt={meta.title} className="slot-splash-game-logo arcade-splash-big-logo" />
+              )}
+              <div className="slot-splash-sub">WIN UP TO</div>
+              <div className="slot-splash-maxwin">{meta.maxWin}</div>
+              <div className="slot-splash-sub">YOUR BET!</div>
+              <div className="slot-splash-feature">{meta.subtitle}</div>
             </div>
-            <div className="slot-splash-pct">Loading {Math.round(progress)}%</div>
+
+            <div className="slot-splash-progress-wrap">
+              <div className="slot-splash-bar">
+                <div className="slot-splash-bar-fill" style={{ width: `${progress}%` }} />
+              </div>
+              <div className="slot-splash-pct">Loading {Math.round(progress)}%</div>
+            </div>
           </div>
         </div>
       ) : (
@@ -65,7 +73,7 @@ export function ArcadeGameShell({ game, balance, onBack, onWallet, children }) {
               ← <span>Lobby</span>
             </button>
             <div className="arcade-top-center">
-              <GameWordmark gameKey={game} fallbackLabel={meta.title} height={22} />
+              <GameWordmark gameKey={game} fallbackLabel={meta.title} height={24} />
             </div>
             <button type="button" className="arcade-top-wallet" onClick={onWallet}>
               <span className="arcade-coin">₹</span>

@@ -369,3 +369,74 @@ export function Strike777Symbol({ id }) {
     }
   }
 }
+
+// =========================================================================
+// 5. Money Coming (Cash Deluxe 5×3 Vegas-Style Symbols)
+// =========================================================================
+export function MoneyComingSymbol({ id }) {
+  switch (id) {
+    case 'vault':
+      return (
+        <svg viewBox="0 0 100 100" className="s777-sym-svg" aria-label="Vault Wild">
+          <rect x="10" y="14" width="80" height="72" rx="12" fill="#1e293b" stroke="#facc15" strokeWidth="4" />
+          <circle cx="50" cy="46" r="21" fill="#0f172a" stroke="#ffd60a" strokeWidth="3.5" />
+          <circle cx="50" cy="46" r="6" fill="#ffd60a" />
+          <path d="M50 25v11M50 56v11M29 46h11M60 46h11" stroke="#fde047" strokeWidth="3.5" strokeLinecap="round" />
+          <rect x="18" y="69" width="64" height="17" rx="8" fill="#b91c1c" stroke="#ffe066" strokeWidth="2" />
+          <text x="50" y="81.5" textAnchor="middle" fontSize="11.5" fontWeight="900" fill="#fff4b8" letterSpacing="1">WILD</text>
+        </svg>
+      )
+    case 'cash':
+      return (
+        <svg viewBox="0 0 100 100" className="s777-sym-svg" aria-label="Cash Stack">
+          <rect x="10" y="34" width="80" height="44" rx="7" fill="#15803d" stroke="#052e16" strokeWidth="3" />
+          <rect x="14" y="24" width="76" height="42" rx="7" fill="#22c55e" stroke="#dcfce7" strokeWidth="3" />
+          <circle cx="52" cy="45" r="14" fill="#166534" stroke="#bbf7d0" strokeWidth="2" />
+          <text x="52" y="52" textAnchor="middle" fontFamily="Georgia,serif" fontSize="22" fontWeight="900" fill="#fef08a">$</text>
+        </svg>
+      )
+    case 'bars':
+      return (
+        <svg viewBox="0 0 100 100" className="s777-sym-svg" aria-label="Gold Bars">
+          <polygon points="18,74 30,52 70,52 82,74" fill="#f59e0b" stroke="#78350f" strokeWidth="3" />
+          <polygon points="28,54 38,34 62,34 72,54" fill="#fde047" stroke="#78350f" strokeWidth="3" />
+          <polygon points="34,38 66,38 62,48 38,48" fill="#fff7b2" opacity="0.7" />
+          <text x="50" y="69" textAnchor="middle" fontSize="12" fontWeight="900" fill="#451a03">GOLD</text>
+        </svg>
+      )
+    case 'bag':
+      return (
+        <svg viewBox="0 0 100 100" className="s777-sym-svg" aria-label="Cash Bag">
+          <path d="M36 22 L42 12 L58 12 L64 22 Z" fill="#d97706" stroke="#451a03" strokeWidth="3" />
+          <path d="M34 26 Q14 48 20 76 Q50 92 80 76 Q86 48 66 26 Z" fill="#eab308" stroke="#451a03" strokeWidth="3.5" />
+          <text x="50" y="67" textAnchor="middle" fontFamily="Georgia,serif" fontSize="34" fontWeight="900" fill="#14532d">$</text>
+        </svg>
+      )
+    case 'coin':
+      return (
+        <svg viewBox="0 0 100 100" className="s777-sym-svg" aria-label="Gold Coin">
+          <circle cx="50" cy="50" r="36" fill="#f59e0b" stroke="#78350f" strokeWidth="4" />
+          <circle cx="50" cy="50" r="28" fill="#fde047" stroke="#b45309" strokeWidth="2.5" />
+          <text x="50" y="62" textAnchor="middle" fontFamily="Georgia,serif" fontSize="38" fontWeight="900" fill="#78350f">$</text>
+        </svg>
+      )
+    case 'crown':
+      return (
+        <svg viewBox="0 0 100 100" className="s777-sym-svg" aria-label="VIP Crown">
+          <path d="M14 70 L20 30 L38 48 L50 20 L62 48 L80 30 L86 70 Z" fill="#facc15" stroke="#78350f" strokeWidth="3.5" strokeLinejoin="round" />
+          <rect x="14" y="70" width="72" height="12" rx="4" fill="#d97706" stroke="#451a03" strokeWidth="3" />
+          <circle cx="50" cy="55" r="5" fill="#e11d48" />
+        </svg>
+      )
+    default: {
+      const map = { ace: ['A', '#dc2626'], king: ['K', '#15803d'], queen: ['Q', '#9333ea'], jack: ['J', '#0284c7'] }
+      const [ch, col] = map[id] || ['A', '#dc2626']
+      return (
+        <svg viewBox="0 0 100 100" className="s777-sym-svg" aria-label={ch}>
+          <circle cx="50" cy="50" r="34" fill="#0f172a" stroke="#facc15" strokeWidth="3" />
+          <text x="50" y="66" textAnchor="middle" fontFamily="Georgia,serif" fontSize="54" fontWeight="900" fill={col} stroke="#ffe066" strokeWidth="3" paintOrder="stroke">{ch}</text>
+        </svg>
+      )
+    }
+  }
+}

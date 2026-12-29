@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 100">
+  <defs>
+    <linearGradient id="crG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff8fa3"/>
+      <stop offset="50%" stop-color="#ff1e4e"/>
+      <stop offset="100%" stop-color="#800020"/>
+    </linearGradient>
+  </defs>
+  <text x="190" y="72" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="68" font-weight="900" font-style="italic" letter-spacing="2" fill="url(#crG)" stroke="#ffffff" stroke-width="5" paint-order="stroke">AVIATOR</text>
+</svg>
