@@ -1,10 +1,10 @@
 'use client'
 
 // =========================================================================
-// Subtle Web Audio synthesizer for casino slot feedback (zero external files)
+// Rich Web Audio synthesizer for slots & arcade games (zero external files)
 // =========================================================================
 let audioCtx = null
-function getCtx() {
+export function unlockGameAudio() {
   if (typeof window === 'undefined') return null
   if (!audioCtx) {
     const AC = window.AudioContext || window.webkitAudioContext
@@ -18,37 +18,55 @@ function getCtx() {
 export function playSlotSfx(type, enabled = true) {
   if (!enabled) return
   try {
-    const ctx = getCtx()
+    const ctx = unlockGameAudio()
     if (!ctx) return
     const now = ctx.currentTime
-    const playTone = (freq, dur, vol = 0.06, wave = 'triangle', delay = 0, slide = null) => {
+    const playTone = (freq, dur, vol = 0.16, wave = 'triangle', delay = 0, slide = null) => {
       const osc = ctx.createOscillator()
       const gain = ctx.createGain()
       osc.type = wave
       osc.frequency.setValueAtTime(freq, now + delay)
-      if (slide) osc.frequency.exponentialRampToValueAtTime(slide, now + delay + dur)
-      gain.gain.setValueAtTime(vol, now + delay)
+      if (slide) osc.frequency.exponentialRampToValueAtTime(Math.max(40, slide), now + delay + dur)
+      gain.gain.setValueAtTime(0.001, now + delay)
+      gain.gain.linearRampToValueAtTime(vol, now + delay + 0.015)
       gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur)
       osc.connect(gain)
       gain.connect(ctx.destination)
       osc.start(now + delay)
-      osc.stop(now + delay + dur)
+      osc.stop(now + delay + dur + 0.02)
     }
 
     if (type === 'spin') {
-      playTone(220, 0.12, 0.07, 'sine', 0, 440)
+      playTone(180, 0.16, 0.16, 'sine', 0, 520)
+      playTone(320, 0.12, 0.1, 'triangle', 0.05, 680)
     } else if (type === 'stop') {
-      playTone(160, 0.08, 0.08, 'triangle', 0, 90)
+      playTone(170, 0.11, 0.2, 'triangle', 0, 75)
     } else if (type === 'tick') {
-      playTone(680, 0.035, 0.03, 'square', 0, 520)
+      playTone(760, 0.05, 0.1, 'triangle', 0, 480)
     } else if (type === 'cascade') {
-      playTone(523, 0.12, 0.06, 'triangle', 0)
-      playTone(659, 0.14, 0.06, 'triangle', 0.06)
-      playTone(784, 0.18, 0.06, 'triangle', 0.12)
+      playTone(523, 0.16, 0.15, 'triangle', 0)
+      playTone(659, 0.18, 0.15, 'triangle', 0.08)
+      playTone(784, 0.22, 0.16, 'triangle', 0.16)
     } else if (type === 'win') {
-      [523, 659, 784, 1046].forEach((n, i) => playTone(n, 0.22, 0.07, 'triangle', i * 0.07))
-    } else if (type === 'bigwin') {
-      [523, 659, 784, 1046, 1318, 1568].forEach((n, i) => playTone(n, 0.3, 0.08, 'triangle', i * 0.08))
+      [523, 659, 784, 1046].forEach((n, i) => playTone(n, 0.34, 0.18, 'triangle', i * 0.1))
+      playTone(1046, 0.5, 0.12, 'sine', 0.38)
+    } else if (type === 'bigwin' || type === 'bonus') {
+      // Grand, slower casino celebration fanfare with warm chord swells & sparkles
+      const melody = [
+        [392, 0.0, 0.42, 0.16, 'triangle'],
+        [523, 0.16, 0.42, 0.18, 'triangle'],
+        [659, 0.32, 0.45, 0.18, 'triangle'],
+        [784, 0.48, 0.55, 0.2, 'triangle'],
+        [1046, 0.68, 0.72, 0.22, 'triangle'],
+        [784, 0.92, 0.36, 0.16, 'sine'],
+        [988, 1.08, 0.36, 0.16, 'sine'],
+        [1046, 1.26, 0.95, 0.22, 'triangle'],
+        [1318, 1.26, 0.9, 0.15, 'sine'],
+        [1568, 1.4, 0.85, 0.14, 'sine']
+      ]
+      melody.forEach(([f, d, dur, v, w]) => playTone(f, dur, v, w, d))
+      // Coin sparkle chimes
+      [1760, 2093, 2349, 2637, 2093].forEach((f, i) => playTone(f, 0.28, 0.09, 'sine', 0.85 + i * 0.18))
     }
   } catch {
     // ignore audio failures on restricted browsers

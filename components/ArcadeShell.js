@@ -5,12 +5,77 @@ import { SpinMasterLogo, GameWordmark, GAME_LOGO_SRC } from './SpinMasterLogo'
 import { playSlotSfx } from './SlotArt'
 
 const ARCADE_META = {
-  crash: { title: 'Aviator', maxWin: '300×', subtitle: 'Live Multiplier Flight · Cash Out Anytime', theme: 'crash' },
-  dice: { title: 'Dice', maxWin: '49.5×', subtitle: 'Roll Over / Under · Instant Payouts', theme: 'dice' },
-  mines: { title: 'Mines', maxWin: '24×', subtitle: 'Uncover Diamonds · Dodge Hidden Mines', theme: 'mines' },
-  limbo: { title: 'Limbo', maxWin: '1000×', subtitle: 'Set Target Multiplier · Sky-High Wins', theme: 'limbo' },
-  keno: { title: 'Keno', maxWin: '200×', subtitle: 'Pick Lucky Numbers · Classic Draw', theme: 'keno' },
-  flip: { title: 'Coin Flip', maxWin: '2×', subtitle: 'Heads or Tails · Double Instant Win', theme: 'flip' }
+  crash: {
+    title: 'Aviator',
+    maxWin: '300×',
+    subtitle: 'Live Multiplier Flight · Cash Out Anytime',
+    theme: 'crash',
+    rules: [
+      'Place your bet during the countdown before the plane takes off.',
+      'Watch the multiplier climb from 1.00× upward in real time.',
+      'Tap Cash Out before the plane flies away to lock in Bet × Multiplier.',
+      'If the plane crashes before you cash out, the bet is lost.'
+    ]
+  },
+  dice: {
+    title: 'Dice',
+    maxWin: '49.5×',
+    subtitle: 'Roll Over / Under · Instant Payouts',
+    theme: 'dice',
+    rules: [
+      'Choose Roll Over or Roll Under and slide the target number (2–98).',
+      'Lower win chance gives a higher payout multiplier (up to 49.5×).',
+      'Tap Roll to generate a random result between 0.00 and 100.00.',
+      'Land in the green zone to win instantly!'
+    ]
+  },
+  mines: {
+    title: 'Mines',
+    maxWin: '24×',
+    subtitle: 'Uncover Diamonds · Dodge Hidden Mines',
+    theme: 'mines',
+    rules: [
+      'Select how many hidden mines to place on the 5×5 grid.',
+      'Tap tiles to uncover diamonds — each safe gem boosts your multiplier.',
+      'Cash out anytime to collect your accumulated winnings.',
+      'Hitting a mine ends the round and loses the stake.'
+    ]
+  },
+  limbo: {
+    title: 'Limbo',
+    maxWin: '1000×',
+    subtitle: 'Set Target Multiplier · Sky-High Wins',
+    theme: 'limbo',
+    rules: [
+      'Enter your target multiplier (for example 2.00× or 10.00×).',
+      'Tap Bet to launch — if the rolled multiplier is equal or higher, you win!',
+      'Payout equals your Bet × Target Multiplier.',
+      'Higher targets pay more with lower hit frequency.'
+    ]
+  },
+  keno: {
+    title: 'Keno',
+    maxWin: '200×',
+    subtitle: 'Pick Lucky Numbers · Classic Draw',
+    theme: 'keno',
+    rules: [
+      'Select your lucky numbers from the Keno board (or use Quick Pick).',
+      'Tap Bet to draw winning balls randomly.',
+      'More matched numbers increase your payout multiplier.',
+      'Clear your selection anytime to pick a new combination.'
+    ]
+  },
+  flip: {
+    title: 'Coin Flip',
+    maxWin: '2×',
+    subtitle: 'Heads or Tails · Double Instant Win',
+    theme: 'flip',
+    rules: [
+      'Pick Heads or Tails before tossing the golden coin.',
+      'Tap Flip to watch the coin spin in mid-air.',
+      'Match the winning side to receive an instant ~2× payout.'
+    ]
+  }
 }
 
 export const isArcadeFullGame = (key) => Boolean(ARCADE_META[key])
@@ -21,6 +86,7 @@ export function ArcadeGameShell({ game, balance, onBack, onWallet, children }) {
   const [progress, setProgress] = useState(0)
   const [ready, setReady] = useState(false)
   const [soundOn, setSoundOn] = useState(true)
+  const [infoOpen, setInfoOpen] = useState(false)
 
   useEffect(() => {
     const onNotif = (e) => {
@@ -102,6 +168,9 @@ export function ArcadeGameShell({ game, balance, onBack, onWallet, children }) {
               <button type="button" className="slot-top-icon" onClick={() => setSoundOn(s => !s)} aria-label="Toggle sound">
                 {soundOn ? '🔊' : '🔇'}
               </button>
+              <button type="button" className="slot-top-icon" onClick={() => setInfoOpen(true)} aria-label="Game rules">
+                i
+              </button>
               <button type="button" className="arcade-top-wallet" onClick={onWallet}>
                 <span className="arcade-coin">₹</span>
                 <b>{balance}</b>
@@ -111,6 +180,24 @@ export function ArcadeGameShell({ game, balance, onBack, onWallet, children }) {
           <div className="arcade-body">
             {children}
           </div>
+          {infoOpen && (
+            <div className="slot-modal-overlay" onClick={() => setInfoOpen(false)}>
+              <div className="slot-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={`${meta.title} rules`}>
+                <div className="slot-modal-head">
+                  <h3>{meta.title} — How to Play</h3>
+                  <button type="button" onClick={() => setInfoOpen(false)} aria-label="Close">×</button>
+                </div>
+                <div className="slot-modal-body">
+                  <div className="slot-rules-box">
+                    <b>Game Instructions &amp; Rules</b>
+                    <ul>
+                      {(meta.rules || []).map((line, i) => <li key={i}>{line}</li>)}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>

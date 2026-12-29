@@ -2935,3 +2935,151 @@ button,a,input,select,textarea{
 .slot-modal-card-svg{width:38px;height:48px;display:flex;align-items:stretch}
 .slot-modal-card-svg .sa-card{font-size:10px}
 .arcade-top-right{display:flex;align-items:center;gap:6px}
+
+/* =========================================================================
+   CENTERED MODAL CLOSE ×, GRAND BIG-WIN CELEBRATION WITH SKIP,
+   & HIDE OLD INLINE ARCADE INSTRUCTIONS
+   ========================================================================= */
+
+/* 1. Perfectly centered × cross inside the circular close button */
+.slot-modal-head button{
+  display:grid !important;
+  place-items:center !important;
+  width:32px !important;
+  height:32px !important;
+  padding:0 !important;
+  margin:0 !important;
+  border-radius:50% !important;
+  background:rgba(255,255,255,.14) !important;
+  color:#fff !important;
+  font-size:20px !important;
+  font-weight:400 !important;
+  line-height:1 !important;
+  text-align:center !important;
+}
+
+/* 2. Grand, slower Big Win / Bonus celebration overlay with Skip button */
+.slot-bigwin-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:290;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:rgba(6,4,2,.76);
+  backdrop-filter:blur(4px);
+  animation:slotCelebrateFade .45s ease both;
+}
+@keyframes slotCelebrateFade{
+  from{opacity:0}
+  to{opacity:1}
+}
+.slot-bigwin-rays{
+  position:absolute;
+  width:150vmax;
+  height:150vmax;
+  background:repeating-conic-gradient(from 0deg,rgba(255,212,77,.18) 0deg 14deg,transparent 14deg 30deg);
+  animation:slotRaySpin 14s linear infinite;
+  pointer-events:none;
+}
+@keyframes slotRaySpin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+.slot-bigwin-confetti{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+.slot-coin-particle{
+  position:absolute;
+  top:-20px;
+  left:calc(6% + var(--i) * 6.5%);
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff9c4,#f5b727 60%,#b45309);
+  box-shadow:0 0 8px rgba(255,208,77,.8);
+  animation:slotCoinFall calc(2.4s + (var(--i) * 0.11s)) linear infinite;
+  animation-delay:calc(var(--i) * -0.18s);
+}
+@keyframes slotCoinFall{
+  0%{transform:translateY(-20px) rotate(0deg);opacity:1}
+  85%{opacity:1}
+  100%{transform:translateY(105vh) rotate(540deg);opacity:0}
+}
+.slot-bigwin-card{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  width:min(330px,88vw);
+  padding:28px 20px 22px;
+  border-radius:24px;
+  border:3px solid #ffe07a;
+  background:radial-gradient(ellipse at 50% 25%,#5c3306 0%,#1f1003 65%,#0f0802 100%);
+  box-shadow:0 20px 60px rgba(0,0,0,.78),0 0 40px rgba(245,183,39,.45);
+  text-align:center;
+  animation:slotCelebratePop .65s cubic-bezier(.18,1.25,.35,1) both;
+}
+@keyframes slotCelebratePop{
+  0%{transform:scale(.45);opacity:0}
+  65%{transform:scale(1.06);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+.slot-bigwin-crown{
+  font-size:38px;
+  line-height:1;
+  color:#ffe066;
+  filter:drop-shadow(0 4px 10px rgba(245,183,39,.8));
+  animation:slotCrownBob 1.6s ease-in-out infinite alternate;
+}
+@keyframes slotCrownBob{
+  from{transform:translateY(0)}
+  to{transform:translateY(-6px)}
+}
+.slot-bigwin-tier{
+  font-family:Georgia,serif;
+  font-size:30px;
+  font-weight:900;
+  letter-spacing:2.5px;
+  color:#fff4b8;
+  text-shadow:0 3px 14px rgba(245,158,11,.9);
+}
+.slot-bigwin-amount{
+  font-family:Georgia,serif;
+  font-size:clamp(42px,13vw,60px);
+  font-weight:900;
+  line-height:1.05;
+  background:linear-gradient(180deg,#fff9cc 0%,#ffd04d 55%,#d97706 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 4px 10px #000);
+}
+.slot-bigwin-mult{
+  font-size:15px;
+  font-weight:700;
+  color:#4ade80;
+  letter-spacing:1.4px;
+}
+.slot-bigwin-skip{
+  margin-top:14px;
+  padding:8px 22px;
+  border-radius:999px;
+  border:1.5px solid rgba(255,224,122,.6);
+  background:rgba(255,255,255,.1);
+  color:#fff4b8;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.6px;
+}
+
+/* 3. Hide old inline instruction paragraphs inside Arcade games (moved to i popup) */
+.arcade-game-mount p.small{
+  display:none !important;
+}

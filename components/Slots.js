@@ -78,15 +78,41 @@ function SlotSplashLoader({ meta, progress }) {
 // Win Banner Overlay
 // =========================================================================
 function BigWinOverlay({ win, bet, onClose }) {
+  const [displayWin, setDisplayWin] = useState(0)
+
+  useEffect(() => {
+    if (!win || win <= 0) return
+    const start = Date.now()
+    const duration = 1800
+    const iv = setInterval(() => {
+      const p = Math.min(1, (Date.now() - start) / duration)
+      const eased = 1 - Math.pow(1 - p, 3)
+      setDisplayWin(Number((win * eased).toFixed(2)))
+      if (p >= 1) clearInterval(iv)
+    }, 30)
+    return () => clearInterval(iv)
+  }, [win])
+
   if (!win || win <= 0) return null
   const mult = bet > 0 ? win / bet : 0
-  const tier = mult >= 25 ? 'MEGA WIN' : mult >= 10 ? 'BIG WIN' : 'WIN'
+  const tier = mult >= 25 ? 'JACKPOT!' : mult >= 10 ? 'MEGA WIN' : 'BIG WIN'
+
   return (
-    <button type="button" className={`slot-bigwin ${mult >= 10 ? 'is-mega' : ''}`} onClick={onClose}>
-      <span className="slot-bigwin-tier">{tier}</span>
-      <strong className="slot-bigwin-amount">₹{f(win)}</strong>
-      <small>{f(mult)}× BET</small>
-    </button>
+    <div className="slot-bigwin-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label={tier}>
+      <div className="slot-bigwin-rays" aria-hidden="true" />
+      <div className="slot-bigwin-confetti" aria-hidden="true">
+        {Array.from({ length: 14 }, (_, i) => (
+          <span key={i} className="slot-coin-particle" style={{ '--i': i }} />
+        ))}
+      </div>
+      <div className={`slot-bigwin-card ${mult >= 10 ? 'is-mega' : ''}`} onClick={(e) => e.stopPropagation()}>
+        <span className="slot-bigwin-crown" aria-hidden="true">♛</span>
+        <span className="slot-bigwin-tier">{tier}</span>
+        <strong className="slot-bigwin-amount">₹{f(displayWin)}</strong>
+        <small className="slot-bigwin-mult">{f(mult)}× BET</small>
+        <button type="button" className="slot-bigwin-skip" onClick={onClose}>Skip ×</button>
+      </div>
+    </div>
   )
 }
 
@@ -1242,7 +1268,7 @@ export function SlotExperience({ game, onBack }) {
 
   const handleWinBanner = useCallback((win, bet) => {
     setBigWin({ win, bet })
-    setTimeout(() => setBigWin(null), 2600)
+    setTimeout(() => setBigWin(null), 4600)
   }, [])
 
   if (!meta) return null
