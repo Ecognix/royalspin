@@ -49,7 +49,7 @@ function SlotSplashLoader({ meta, progress }) {
     <div className={`slot-splash theme-${meta.theme}`} role="status" aria-live="polite">
       <div className="slot-splash-backdrop" />
       <div className="slot-splash-content">
-        <div className="slot-splash-brand-wrap">
+        <div className="slot-splash-brand-bare">
           <SpinMasterLogo size="sm" centered />
         </div>
 

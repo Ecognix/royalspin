@@ -1018,8 +1018,10 @@ export function PromotionHub({ u, onNavigate, onSupport }) {
   return (
     <div className="promotion-page agency-page">
       <div className="agency-hero">
-        <div className="agency-eyebrow agency-logo-right"><SpinMasterLogo size="sm" /></div>
-        <h2>Agency</h2>
+        <div className="agency-eyebrow agency-logo-split">
+          <SpinMasterLogo size="sm" />
+          <span className="agency-white-word">AGENCY</span>
+        </div>
         <p>Invite players and track your referral activity.</p>
         <div className="agency-yesterday">
           <span>Yesterday&apos;s commission</span>

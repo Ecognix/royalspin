@@ -159,6 +159,7 @@ import { GAMES } from './meta'
 import { Dice, Limbo, Mines, Keno, Flip, Crash, Color, ColorPeriodTabs } from './Games'
 import { SlotExperience } from './Slots'
 import { isSlotGame } from '../lib/slot-games.mjs'
+import { ArcadeGameShell, isArcadeFullGame } from './ArcadeShell'
 import { SiteSplashLoader, SpinMasterLogo, GameWordmark } from './SpinMasterLogo'
 
 import { Wallet, Support, Activity, ActivityHistory, GameStatistics, NotificationCenter, AccountHub, PromotionHub, HubIcon, Vault, Wager, Bonus, Referral, Profile, Settings } from './Pages'
@@ -1033,6 +1034,42 @@ function Main() {
   const inSlotFullPage = view === 'game' && isSlotGame(game)
   if (inSlotFullPage) {
     return <SlotExperience key={game} game={game} onBack={() => go('home', null)} />
+  }
+  const inArcadeFullPage = view === 'game' && isArcadeFullGame(game) && Boolean(Game)
+  if (inArcadeFullPage) {
+    return (
+      <ArcadeGameShell
+        key={game}
+        game={game}
+        balance={u.hide_balance ? '••••' : `₹${f(u.balance)}`}
+        onBack={() => go('home', null)}
+        onWallet={() => openWallet('d')}
+      >
+        <div className="arcade-stage-card">
+          <div className="arcade-bet-panel">
+            <div className="arcade-bet-head">
+              <label>Bet amount</label>
+              <span className="arcade-edge-pill">Edge {cfg.edge?.[game] || 0}%</span>
+            </div>
+            <div className="row">
+              <input type="number" min="1" max="100000" value={amt} onChange={(e) => setAmt(e.target.value)} />
+              <button type="button" onClick={() => setAmt(Math.max(1, Math.floor((+amt || 10) / 2)))}>½</button>
+              <button type="button" onClick={() => setAmt((+amt || 10) * 2)}>2×</button>
+            </div>
+            <div className="row arcade-quick-bets">
+              {[10, 50, 100, 500, 1000].map(v => (
+                <button key={v} type="button" onClick={() => setAmt(v)}>₹{v}</button>
+              ))}
+              <button type="button" onClick={() => setAmt(Math.min(100000, Math.floor(u?.balance || 10)))}>Max</button>
+            </div>
+          </div>
+          <div className="arcade-game-mount">
+            <Game key={game} amt={amt} periodKey={colorPeriodKey} />
+          </div>
+          <GameHistory game={game} />
+        </div>
+      </ArcadeGameShell>
+    )
   }
   const scrollRecentGames = direction => {
     const list = recentListRef.current

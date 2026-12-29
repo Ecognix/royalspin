@@ -2428,3 +2428,279 @@ button,a,input,select,textarea{
   gap:8px !important;
   margin-bottom:10px !important;
 }
+
+/* =========================================================================
+   AGENCY SPLIT HEADER, BARE SLOT SPLASH LOGO, FULLSCREEN ARCADE GAMES,
+   ZERO WHITE HISTORY ROWS & 3+2 ACTIVITY SHORTCUT GRID
+   ========================================================================= */
+
+/* 1. Agency hero: logo left, crisp white AGENCY word right */
+.agency-eyebrow.agency-logo-split{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:12px !important;
+  width:100% !important;
+  margin-bottom:8px !important;
+}
+.agency-eyebrow.agency-logo-split .sm-logo{
+  transform-origin:left center !important;
+}
+.agency-white-word{
+  color:#ffffff !important;
+  font-size:15px !important;
+  font-weight:600 !important;
+  letter-spacing:2.4px !important;
+  text-transform:uppercase !important;
+  line-height:1 !important;
+}
+
+/* 2. Slot loading page: NO box around top SpinMaster logo */
+.slot-splash-brand-bare{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:4px 0;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+
+/* 3. Activity 2nd section: 3 icons on row 1, 2 on row 2, taller box, 1-line labels */
+.player-shell:not(.admin-shell) .rewards-shortcuts.sm-rewards-grid{
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:14px 8px !important;
+  padding:18px 12px !important;
+  min-height:192px !important;
+  align-content:center !important;
+}
+.player-shell:not(.admin-shell) .sm-rewards-grid .reward-shortcut b{
+  white-space:nowrap !important;
+  font-size:12px !important;
+  font-weight:500 !important;
+  color:#f5f5f7 !important;
+}
+.player-shell:not(.admin-shell) .sm-rewards-grid .reward-shortcut .sm-reward-tile{
+  width:50px !important;
+  height:50px !important;
+}
+
+/* 4. Zero white backgrounds inside Transaction / Deposit / Withdrawal history */
+.player-shell:not(.admin-shell) .history-record-details>div{
+  background:#1d1d26 !important;
+  color:#e5e7eb !important;
+  border-radius:8px !important;
+  padding:7px 10px !important;
+}
+.player-shell:not(.admin-shell) .history-record-details span{
+  color:#d4d4dc !important;
+}
+.player-shell:not(.admin-shell) .history-record-details b{
+  color:#ffffff !important;
+}
+.player-shell:not(.admin-shell) .wallet-request-row{
+  background:#1d1d26 !important;
+  border:1px solid rgba(245,183,39,.18) !important;
+  border-radius:10px !important;
+  padding:12px !important;
+  margin-top:8px !important;
+}
+.player-shell:not(.admin-shell) .wallet-request-row b{
+  color:#ffffff !important;
+}
+.player-shell:not(.admin-shell) .wallet-request-row small{
+  color:#d4d4dc !important;
+}
+.player-shell:not(.admin-shell) .wallet-request-status.status-completed{
+  background:rgba(34,197,94,.18) !important;
+  color:#4ade80 !important;
+}
+.player-shell:not(.admin-shell) .wallet-request-status.status-pending,
+.player-shell:not(.admin-shell) .wallet-request-status.status-processing{
+  background:rgba(245,183,39,.18) !important;
+  color:#ffd86b !important;
+}
+.player-shell:not(.admin-shell) .wallet-request-status.status-rejected{
+  background:rgba(239,68,68,.18) !important;
+  color:#f87171 !important;
+}
+.player-shell:not(.admin-shell) .wallet-history-section,
+.player-shell:not(.admin-shell) .wallet-history-heading{
+  background:transparent !important;
+  color:#f9fafb !important;
+}
+.player-shell:not(.admin-shell) .activity-row strong.positive{color:#4ade80 !important}
+.player-shell:not(.admin-shell) .activity-row strong.negative{color:#f87171 !important}
+
+/* 5. Fullscreen Arcade Games (Dice, Crash/Aviator, Mines, Limbo, Keno, Coin Flip) */
+.arcade-fullscreen{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#0a0a0e;
+  color:#fff;
+  overflow:hidden;
+}
+.arcade-ambient-bg{
+  position:absolute;
+  inset:-24px;
+  background:radial-gradient(ellipse at 50% 18%,#3a280a 0%,#121017 55%,#070709 100%);
+  filter:blur(20px);
+  z-index:0;
+}
+.arcade-fullscreen.theme-crash .arcade-ambient-bg{background:radial-gradient(ellipse at 50% 20%,#4c1438 0%,#130f1a 55%,#070709 100%)}
+.arcade-fullscreen.theme-dice .arcade-ambient-bg{background:radial-gradient(ellipse at 50% 20%,#0b3b75 0%,#0d111a 55%,#070709 100%)}
+.arcade-fullscreen.theme-mines .arcade-ambient-bg{background:radial-gradient(ellipse at 50% 20%,#0b4d32 0%,#0d1412 55%,#070709 100%)}
+.arcade-fullscreen.theme-limbo .arcade-ambient-bg{background:radial-gradient(ellipse at 50% 20%,#5c3208 0%,#12100d 55%,#070709 100%)}
+.arcade-fullscreen.theme-keno .arcade-ambient-bg{background:radial-gradient(ellipse at 50% 20%,#3c1d6b 0%,#120e1a 55%,#070709 100%)}
+.arcade-splash{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:22px;
+  width:min(380px,90vw);
+  text-align:center;
+}
+.arcade-splash-card{
+  width:100%;
+  padding:22px 18px;
+  border-radius:20px;
+  border:2px solid rgba(245,183,39,.55);
+  background:rgba(16,14,12,.86);
+  box-shadow:0 16px 40px rgba(0,0,0,.6);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+.arcade-splash-art{
+  width:108px;
+  height:108px;
+  border-radius:18px;
+  object-fit:cover;
+  border:2px solid rgba(255,212,77,.6);
+  box-shadow:0 8px 22px rgba(0,0,0,.55);
+}
+.arcade-splash-wordmark{display:flex;justify-content:center}
+.arcade-splash-sub{margin:0;font-size:12px;color:#d8d8e2}
+.arcade-progress-wrap{width:100%}
+.arcade-shell{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  width:min(520px,100vw);
+  height:100dvh;
+  background:#0d0d11;
+  box-shadow:0 0 60px rgba(0,0,0,.85);
+  overflow:hidden;
+}
+.arcade-topbar{
+  position:relative !important;
+  top:auto !important;
+  left:auto !important;
+  right:auto !important;
+  transform:none !important;
+  width:100% !important;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;
+  background:#111116;
+  border-bottom:1px solid rgba(245,183,39,.34);
+}
+.arcade-top-center{display:flex;align-items:center;justify-content:center}
+.arcade-top-wallet{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 10px 5px 5px;
+  border-radius:999px;
+  border:1px solid rgba(245,183,39,.55);
+  background:#191712;
+  color:#fff;
+  font-size:13px;
+  font-weight:600;
+}
+.arcade-coin{
+  display:grid;
+  place-items:center;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#fff099,#f5b727);
+  color:#0a0a0d;
+  font-size:12px;
+  font-weight:700;
+}
+.arcade-body{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  padding:12px 12px calc(24px + env(safe-area-inset-bottom,0px));
+}
+.arcade-stage-card{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.arcade-bet-panel{
+  padding:12px;
+  border-radius:14px;
+  background:#17171e;
+  border:1px solid rgba(245,183,39,.24);
+}
+.arcade-bet-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:6px;
+}
+.arcade-bet-head label{margin:0;color:#e5e7eb;font-size:12px}
+.arcade-edge-pill{
+  padding:2px 8px;
+  border-radius:999px;
+  background:rgba(245,183,39,.14);
+  color:#ffd86b;
+  font-size:11px;
+}
+.arcade-bet-panel input{
+  background:#0d0d11;
+  color:#fff;
+  border:1px solid rgba(245,183,39,.3);
+  font-size:16px;
+}
+.arcade-quick-bets{
+  margin-top:8px;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.arcade-quick-bets button{
+  padding:6px 10px;
+  font-size:12px;
+  flex:1 1 auto;
+  background:#23232d;
+  border:1px solid rgba(245,183,39,.22);
+  color:#f9fafb;
+}
+.arcade-game-mount{
+  padding:14px;
+  border-radius:16px;
+  background:#17171e;
+  border:1px solid rgba(245,183,39,.24);
+}
+.arcade-game-mount button.p{
+  background:linear-gradient(180deg,#ffe07a,#f5b727) !important;
+  color:#141008 !important;
+  font-weight:600 !important;
+}
+.arcade-game-mount .small{color:#d8d8e2 !important}
