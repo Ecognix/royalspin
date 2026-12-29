@@ -118,3 +118,54 @@ export function SiteSplashLoader({ onDone }) {
     </div>
   )
 }
+
+export const GAME_LOGO_SRC = {
+  fortune_gems: '/games/logos/fortune-gems-logo.svg',
+  super_ace: '/games/logos/super-ace-logo.svg',
+  fruit_mania: '/games/logos/fruit-mania-logo.svg',
+  strike_777: '/games/logos/strike-777-logo.svg',
+  money_coming: '/games/logos/money-coming-logo.svg'
+}
+
+export function GameWordmark({ gameKey, fallbackLabel, height = 22 }) {
+  const key = String(gameKey || '').toLowerCase()
+  const logoSrc = GAME_LOGO_SRC[key]
+  if (logoSrc) {
+    return (
+      <img
+        src={logoSrc}
+        alt={fallbackLabel || key}
+        className="game-wordmark-img"
+        style={{ height, width: 'auto', maxWidth: 118, display: 'block', objectFit: 'contain' }}
+      />
+    )
+  }
+  const badgeColors = {
+    crash: ['#ff4d6d', '#fff'],
+    color: ['#22c55e', '#fff'],
+    dice: ['#38bdf8', '#082f49'],
+    mines: ['#4ade80', '#052e16'],
+    limbo: ['#fbbf24', '#2b1400'],
+    keno: ['#c084fc', '#2e1065'],
+    flip: ['#f5b727', '#1f1200']
+  }
+  const labels = {
+    crash: 'CRASH',
+    color: 'WIN GO',
+    dice: 'DICE',
+    mines: 'MINES',
+    limbo: 'LIMBO',
+    keno: 'KENO',
+    flip: 'COIN FLIP'
+  }
+  const [bg, fg] = badgeColors[key] || ['rgba(245,183,39,.2)', '#ffe07a']
+  const text = labels[key] || fallbackLabel || String(gameKey || 'GAME').toUpperCase()
+  return (
+    <span
+      className="game-wordmark-pill"
+      style={{ background: bg, color: fg }}
+    >
+      {text}
+    </span>
+  )
+}

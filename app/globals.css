@@ -2178,3 +2178,253 @@ button,a,input,select,textarea{
   font-size:13px !important;
   font-weight:600 !important;
 }
+
+/* =========================================================================
+   AUTH LOGO, REWARDS/AGENCY HERO, FULLSCREEN KEYBOARD-AWARE SUPPORT,
+   HISTORY DARK-THEME CONTRAST & GAME WORDMARKS
+   ========================================================================= */
+
+/* 1. Login / Signup: bigger logo inside same box size */
+.auth-brand{
+  padding:16px 24px 10px !important;
+  overflow:visible !important;
+}
+.auth-brand .sm-logo{
+  --sm-scale:0.86 !important;
+  transform:scale(0.86) !important;
+  transform-origin:center center !important;
+}
+
+/* 2. Rewards hero: no divider line, joined centered logo + REWARDS, gap above buttons */
+.rewards-brand{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:8px !important;
+  margin-bottom:6px !important;
+}
+.rewards-brand-sub{
+  padding:0 !important;
+  border:0 !important;
+  border-left:0 !important;
+  background:transparent !important;
+  color:#ffd86b !important;
+  font-size:12px !important;
+  font-weight:600 !important;
+  letter-spacing:2px !important;
+  text-transform:uppercase !important;
+}
+.rewards-totals{
+  margin:16px 0 22px !important;
+  padding:12px 0 !important;
+}
+.rewards-actions{
+  margin-top:4px !important;
+  gap:12px !important;
+}
+
+/* 3. Agency hero: logo aligned cleanly to the right (no AGENCY word/line) */
+.agency-eyebrow.agency-logo-right{
+  display:flex !important;
+  justify-content:flex-end !important;
+  align-items:center !important;
+  margin-bottom:2px !important;
+}
+.agency-eyebrow.agency-logo-right .sm-logo{
+  transform-origin:right center !important;
+}
+
+/* 4. Customer Support: true 100% fullscreen, fixed distinct dark-emerald/gold header,
+      scrollable messages, keyboard-aware fixed bottom composer */
+.player-shell.support-fullscreen .support-page{
+  position:fixed !important;
+  left:0 !important;
+  right:0 !important;
+  top:0;
+  height:100dvh;
+  width:100% !important;
+  max-width:none !important;
+  display:flex !important;
+  flex-direction:column !important;
+  background:#0b0e10 !important;
+  z-index:220 !important;
+  overflow:hidden !important;
+}
+.player-shell.support-fullscreen .support-chat-card{
+  flex:1 !important;
+  min-height:0 !important;
+  height:100% !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  background:#0d1012 !important;
+  overflow:hidden !important;
+}
+.player-shell.support-fullscreen .support-header{
+  flex-shrink:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:10px !important;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px !important;
+  background:linear-gradient(120deg,#0f2a20 0%,#14231d 55%,#262010 100%) !important;
+  border-bottom:1.5px solid rgba(245,183,39,.42) !important;
+  box-shadow:0 4px 16px rgba(0,0,0,.45) !important;
+  color:#fff !important;
+}
+.player-shell.support-fullscreen .support-back{
+  width:34px !important;
+  height:34px !important;
+  display:grid !important;
+  place-items:center !important;
+  padding:0 !important;
+  border-radius:50% !important;
+  background:rgba(255,255,255,.1) !important;
+  border:1px solid rgba(245,183,39,.32) !important;
+  color:#ffd86b !important;
+  font-size:24px !important;
+  line-height:1 !important;
+  flex-shrink:0 !important;
+}
+.player-shell.support-fullscreen .support-history-toggle,
+.player-shell.support-fullscreen .support-new-chat{
+  padding:7px 10px !important;
+  border-radius:9px !important;
+  background:rgba(255,255,255,.08) !important;
+  border:1px solid rgba(245,183,39,.32) !important;
+  color:#f9fafb !important;
+  font-size:11px !important;
+  font-weight:600 !important;
+  white-space:nowrap !important;
+}
+.player-shell.support-fullscreen .support-new-chat{
+  background:linear-gradient(180deg,#ffe07a,#f5b727) !important;
+  color:#141008 !important;
+  border-color:#f5b727 !important;
+}
+.player-shell.support-fullscreen .support-messages{
+  flex:1 !important;
+  min-height:0 !important;
+  overflow-y:auto !important;
+  -webkit-overflow-scrolling:touch !important;
+  padding:14px 12px !important;
+  background:#0d1012 !important;
+}
+.player-shell.support-fullscreen .support-compose{
+  flex-shrink:0 !important;
+  display:flex !important;
+  align-items:flex-end !important;
+  gap:8px !important;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px)) !important;
+  background:#121618 !important;
+  border-top:1px solid rgba(245,183,39,.32) !important;
+}
+.player-shell.support-fullscreen .support-compose textarea{
+  flex:1 !important;
+  min-height:44px !important;
+  max-height:120px !important;
+  background:#0a0d0e !important;
+  color:#fff !important;
+  border:1px solid rgba(245,183,39,.35) !important;
+  border-radius:12px !important;
+  font-size:16px !important;
+}
+.player-shell.support-fullscreen .support-compose button{
+  min-height:44px !important;
+  padding:0 16px !important;
+  border-radius:12px !important;
+  background:linear-gradient(180deg,#ffe07a,#f5b727) !important;
+  color:#141008 !important;
+  font-weight:600 !important;
+}
+.player-shell.support-fullscreen .support-history-drawer{
+  background:#121618 !important;
+  border-bottom:1px solid rgba(245,183,39,.25) !important;
+}
+.player-shell.support-fullscreen .support-conversation{
+  background:#191e21 !important;
+  color:#f9fafb !important;
+  border:1px solid rgba(245,183,39,.2) !important;
+}
+.player-shell.support-fullscreen .support-conversation span,
+.player-shell.support-fullscreen .support-conversation time{
+  color:#d4d4dc !important;
+}
+
+/* 5. Fix ALL remaining black/grey text & white mini-cards inside History / Activity */
+.player-shell:not(.admin-shell) .history-record{
+  background:#17171e !important;
+  border:1px solid rgba(245,183,39,.24) !important;
+}
+.player-shell:not(.admin-shell) .history-record-details{
+  background:#14141a !important;
+}
+.player-shell:not(.admin-shell) .history-record-details>div{
+  color:#d8d8e2 !important;
+}
+.player-shell:not(.admin-shell) .history-record-details span{
+  color:#d4d4dc !important;
+}
+.player-shell:not(.admin-shell) .history-record-details b{
+  color:#f9fafb !important;
+  font-weight:500 !important;
+}
+.player-shell:not(.admin-shell) .history-record-details b.history-balance.positive{
+  color:#4ade80 !important;
+}
+.player-shell:not(.admin-shell) .history-record-details b.history-balance.negative{
+  color:#f87171 !important;
+}
+.player-shell:not(.admin-shell) .activity-row{
+  background:#17171e !important;
+  color:#f9fafb !important;
+  border-bottom:1px solid rgba(255,255,255,.08) !important;
+}
+.player-shell:not(.admin-shell) .activity-row b{
+  color:#f9fafb !important;
+}
+.player-shell:not(.admin-shell) .activity-row small{
+  color:#d4d4dc !important;
+}
+.player-shell:not(.admin-shell) .wallet-request,
+.player-shell:not(.admin-shell) .wallet-history,
+.player-shell:not(.admin-shell) .wallet-bet-row{
+  background:#17171e !important;
+  color:#f9fafb !important;
+  border-color:rgba(245,183,39,.2) !important;
+}
+.player-shell:not(.admin-shell) .wallet-request b,
+.player-shell:not(.admin-shell) .wallet-request span,
+.player-shell:not(.admin-shell) .wallet-request small{
+  color:#f3f4f6 !important;
+}
+
+/* 6. Game written logo wordmarks inside history & stats */
+.history-game-title{
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:6px !important;
+  flex-wrap:wrap;
+}
+.game-wordmark-img{
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.65));
+}
+.game-wordmark-pill{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 8px;
+  border-radius:6px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.7px;
+  line-height:1.25;
+}
+.statistics-game-heading{
+  display:flex !important;
+  align-items:center !important;
+  gap:8px !important;
+  margin-bottom:10px !important;
+}

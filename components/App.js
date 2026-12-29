@@ -66,7 +66,10 @@ export function GameHistory({ game }) {
   return (
     <div className="card" style={{ marginTop: 14, background: 'var(--bg)', borderRadius: 12 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-        <b>{gameLabel} Bet History</b>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+          <GameWordmark gameKey={game} fallbackLabel={gameLabel} height={24} />
+          <b>Bet History</b>
+        </span>
         <button onClick={() => loadBets(page)} style={{ padding: '3px 8px', fontSize: 11, background: 'var(--c2)' }}>Refresh</button>
       </div>
       <table style={{ width: '100%', fontSize: 13, borderCollapse: 'collapse' }}>
@@ -156,7 +159,7 @@ import { GAMES } from './meta'
 import { Dice, Limbo, Mines, Keno, Flip, Crash, Color, ColorPeriodTabs } from './Games'
 import { SlotExperience } from './Slots'
 import { isSlotGame } from '../lib/slot-games.mjs'
-import { SiteSplashLoader, SpinMasterLogo } from './SpinMasterLogo'
+import { SiteSplashLoader, SpinMasterLogo, GameWordmark } from './SpinMasterLogo'
 
 import { Wallet, Support, Activity, ActivityHistory, GameStatistics, NotificationCenter, AccountHub, PromotionHub, HubIcon, Vault, Wager, Bonus, Referral, Profile, Settings } from './Pages'
 
@@ -1059,7 +1062,7 @@ function Main() {
 
       <div className={`${view === 'admin' ? 'player-shell admin-shell' : 'player-shell'}${view === 'support' ? ' support-fullscreen' : ''}`}>
 
-      {view !== 'admin' && <header className="player-header">
+      {view !== 'admin' && view !== 'support' && <header className="player-header">
 
         <span className="logo" style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }} onClick={() => go('home')}><SpinMasterLogo size="sm" /></span>
 

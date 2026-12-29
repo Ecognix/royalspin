@@ -7,7 +7,7 @@ import {
   calculateWithdrawalFee, WITHDRAWAL_FEE_PERCENT, MIN_WITHDRAWAL_AMOUNT
 } from '../lib/supabase-db'
 import { GAMES } from './meta'
-import { SpinMasterLogo } from './SpinMasterLogo'
+import { SpinMasterLogo, GameWordmark } from './SpinMasterLogo'
 
 function playerRequestStatus(status) {
   const normalized = String(status || 'pending').toLowerCase()
@@ -639,7 +639,13 @@ export function ActivityHistory({ u, initialTab = 'bets' }) {
               || String(row.game || 'Game').replace(/[_-]/g, ' ').replace(/^\w/, letter => letter.toUpperCase())
             return (
               <div className="activity-row" key={row.id}>
-                <div><b>{gameLabel} · {net > 0 ? 'Win' : 'Loss'}</b><small>{new Date(row.created_at).toLocaleString()} · Bet ₹{f(row.amount)}</small></div>
+                <div>
+                  <b className="history-game-title">
+                    <GameWordmark gameKey={row.game} fallbackLabel={gameLabel} height={20} />
+                    <span>· {net > 0 ? 'Win' : 'Loss'}</span>
+                  </b>
+                  <small>{new Date(row.created_at).toLocaleString()} · Bet ₹{f(row.amount)}</small>
+                </div>
                 <strong className={net > 0 ? 'positive' : 'negative'}>{net > 0 ? '+' : ''}₹{f(net)}</strong>
               </div>
             )
@@ -808,7 +814,9 @@ export function GameStatistics({ u, onBack }) {
       <section className="statistics-games">
         {gameStats.map(stat => (
           <article className="statistics-game" key={stat.game}>
-            <h3><span><HubIcon name="chart" /></span>{stat.label}</h3>
+            <h3 className="statistics-game-heading">
+              <GameWordmark gameKey={stat.game} fallbackLabel={stat.label} height={24} />
+            </h3>
             <div><span>Total bet</span><strong>₹{f(stat.bet)}</strong></div>
             <div><span>Number of bets</span><strong>{stat.count}</strong></div>
             <div><span>Winning amount</span><strong className="statistics-winning">₹{f(stat.winning)}</strong></div>
@@ -1010,7 +1018,7 @@ export function PromotionHub({ u, onNavigate, onSupport }) {
   return (
     <div className="promotion-page agency-page">
       <div className="agency-hero">
-        <div className="agency-eyebrow"><SpinMasterLogo size="sm" /> <span className="agency-eyebrow-sub">AGENCY</span></div>
+        <div className="agency-eyebrow agency-logo-right"><SpinMasterLogo size="sm" /></div>
         <h2>Agency</h2>
         <p>Invite players and track your referral activity.</p>
         <div className="agency-yesterday">
@@ -1087,6 +1095,25 @@ export function Support({ u, onBack }) {
   const [selectedConversationId, setSelectedConversationId] = useState(null)
   const [historyOpen, setHistoryOpen] = useState(false)
   const [messages, setMessages] = useState([])
+  const [viewportStyle, setViewportStyle] = useState(undefined)
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.visualViewport) return
+    const vv = window.visualViewport
+    const update = () => {
+      setViewportStyle({
+        height: `${Math.round(vv.height)}px`,
+        top: `${Math.round(vv.offsetTop)}px`
+      })
+    }
+    update()
+    vv.addEventListener('resize', update)
+    vv.addEventListener('scroll', update)
+    return () => {
+      vv.removeEventListener('resize', update)
+      vv.removeEventListener('scroll', update)
+    }
+  }, [])
   const [draft, setDraft] = useState('')
   const [sending, setSending] = useState(false)
   const [creating, setCreating] = useState(false)
@@ -1246,7 +1273,7 @@ export function Support({ u, onBack }) {
   }
 
   return (
-    <div className="support-page">
+    <div className="support-page" style={viewportStyle}>
       <section className="support-chat-card">
         <header className="support-header">
           <button type="button" className="support-back" onClick={onBack} aria-label="Back to the site">‹</button>
