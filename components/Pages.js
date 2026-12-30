@@ -5,7 +5,7 @@ import { QRCodeSVG } from 'qrcode.react'
 import { 
   db, toast, f, createRequest, refreshUser, changePassword,
   supabase, REFERRAL_REWARD_PERCENT, DEPOSIT_APPROVAL_BONUS_PERCENT,
-  calculateWithdrawalFee, WITHDRAWAL_FEE_PERCENT, MIN_WITHDRAWAL_AMOUNT
+  DEPOSIT_WAGER_MULTIPLIER, calculateWithdrawalFee, WITHDRAWAL_FEE_PERCENT, MIN_WITHDRAWAL_AMOUNT
 } from '../lib/supabase-db'
 import { GAMES } from './meta'
 import { SpinMasterLogo, GameWordmark } from './SpinMasterLogo'
@@ -17,6 +17,15 @@ function playerRequestStatus(status) {
     className: normalized === 'approved' ? 'completed' : normalized
   }
 }
+
+const DEPOSIT_METHODS = [
+  { id: 'upi', label: 'UPI QR', image: null, channel: 'UPI QR' },
+  { id: 'phonepe', label: 'PhonePe × QR', image: '/payment-logos/phonepe.svg', channel: 'PhonePe QR' },
+  { id: 'gpay', label: 'GPay × QR', image: '/payment-logos/googlepay.svg', channel: 'GPay QR' },
+  { id: 'paytm', label: 'Paytm × QR', image: '/payment-logos/paytm.svg', channel: 'Paytm QR' },
+  { id: 'usdt-trc20', label: 'USDT TRC20', image: '/payment-logos/tether.svg', network: 'TRC20' },
+  { id: 'usdt-bep20', label: 'USDT BEP20', image: '/payment-logos/tether.svg', network: 'BEP20' }
+]
 
 export function HubIcon({ name }) {
   const icons = {
@@ -65,6 +74,8 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
   const [reqPage, setReqPage] = useState(0)
   const [betPage, setBetPage] = useState(0)
   const [upiPoolRaw, setUpiPoolRaw] = useState(() => db().cfg?.upi || '8812862976@ybl')
+  const [upiChannels, setUpiChannels] = useState(() => db().cfg?.upiChannels || {})
+  const [selectedDepositMethod, setSelectedDepositMethod] = useState('upi')
   const [activeUpiId, setActiveUpiId] = useState('8812862976@ybl')
   const [depositStep, setDepositStep] = useState('form') // 'form' | 'pay'
   const [secondsLeft, setSecondsLeft] = useState(300)
@@ -134,6 +145,7 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
         setUpiPoolRaw(cfg.upi)
         setActiveUpiId(prev => parseUpiPool(cfg.upi).includes(prev) ? prev : pickRandomUpi(cfg.upi))
       }
+      if (cfg?.upiChannels) setUpiChannels(cfg.upiChannels)
     } catch (e) {
       const { data: cfgData } = await supabase.from('game_config').select('upi_id').eq('id', 1).maybeSingle()
       if (cfgData?.upi_id) {
@@ -172,21 +184,29 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
   }
 
   const link = `upi://pay?pa=${encodeURIComponent(activeUpiId)}&pn=SpinMaster123&am=${dq}&cu=INR`
+  const activeMethod = DEPOSIT_METHODS.find(method => method.id === selectedDepositMethod) || DEPOSIT_METHODS[0]
+  const configuredPaymentMethods = DEPOSIT_METHODS.map(method => ({
+    ...method,
+    configured: method.id === 'upi' || method.id.startsWith('usdt-') || Boolean(String(upiChannels[method.id] || '').trim())
+  }))
   const withdrawalAmount = Math.max(0, Number(wa) || 0)
   const withdrawalFee = calculateWithdrawalFee(withdrawalAmount)
   const withdrawalPayout = Number((withdrawalAmount - withdrawalFee).toFixed(2))
 
   function continueToPay() {
     if (!(Number(dq) >= 1)) return toast('Enter deposit amount')
-    // Rotate randomly among admin-configured UPI IDs for every deposit
-    setActiveUpiId(pickRandomUpi(upiPoolRaw))
+    const address = selectedDepositMethod === 'upi'
+      ? pickRandomUpi(upiPoolRaw)
+      : String(upiChannels[selectedDepositMethod] || '').trim()
+    if (!address) return toast(`${activeMethod.label} is not configured yet`)
+    setActiveUpiId(address)
     setDepositStep('pay')
   }
 
   async function dsub() {
     if (!/^\d{12}$/.test(utr.trim())) return toast('UTR must be 12 digits')
     if (!(dq >= 1)) return toast('Enter amount')
-    const res = await createRequest('deposit', +dq, utr.trim())
+    const res = await createRequest('deposit', +dq, `${activeMethod.channel}: ${utr.trim()}`)
     if (res.error) return toast(res.error)
     setUtr('')
     setDepositStep('form')
@@ -251,15 +271,32 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
           <div className="wallet-section">
             <h2>Add money</h2>
             <p>Choose an available payment method and enter your deposit amount.</p>
-            <div className="wallet-channel-grid">
-              <div className="wallet-channel selected">
-                <span className="wallet-upi-bare"><UpiBrandLogo size="lg" /></span>
-                <span><b>UPI QR</b><small>Available now</small></span>
-              </div>
-              <button type="button" className="wallet-channel" onClick={() => toast('Other payment methods coming soon')}>
-                <span className="wallet-channel-icon"><HubIcon name="wallet" /></span>
-                <span><b>More methods</b><small>Coming soon</small></span>
-              </button>
+            <div className="wallet-channel-grid wallet-deposit-methods">
+              {configuredPaymentMethods.map(method => {
+                const crypto = method.id.startsWith('usdt-')
+                return (
+                  <button
+                    type="button"
+                    key={method.id}
+                    className={`wallet-channel wallet-deposit-method${selectedDepositMethod === method.id ? ' selected' : ''}${!method.configured ? ' is-unconfigured' : ''}`}
+                    onClick={() => {
+                      if (crypto) return toast('Coming soon')
+                      if (!method.configured) return toast(`${method.label} is not configured yet`)
+                      setSelectedDepositMethod(method.id)
+                    }}
+                    aria-label={crypto ? `${method.label}, coming soon` : method.label}
+                  >
+                    <span className={`wallet-payment-logo${method.id === 'upi' ? ' wallet-upi-bare' : ''}`}>
+                      {method.image ? <img src={method.image} alt="" /> : <UpiBrandLogo size="md" />}
+                    </span>
+                    <span className="wallet-method-copy">
+                      <b>{method.label}</b>
+                      <small>{crypto ? 'Coming soon' : method.configured ? 'Available now' : 'Set up required'}</small>
+                      {crypto && <small className="wallet-network-tag">{method.network}</small>}
+                    </span>
+                  </button>
+                )
+              })}
             </div>
 
             <label className="wallet-field-label">Deposit amount</label>
@@ -272,12 +309,12 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
             <button type="button" className="wallet-submit" onClick={continueToPay}>Continue to Pay ₹{f(Number(dq) || 0)} →</button>
             <div className="wallet-instructions">
               <b>Deposit instructions</b>
-              Tap Continue to open the payment QR page, complete the UPI transfer, and enter your 12-digit UTR. A 2× deposit wager is required before withdrawal.
+              Tap Continue to open the payment QR page, complete the UPI transfer, and enter your 12-digit UTR. A {DEPOSIT_WAGER_MULTIPLIER}× deposit wager is required before withdrawal.
             </div>
           </div>
         ) : (
           typeof document !== 'undefined' ? createPortal(
-          <div className="wallet-pay-fullscreen" role="dialog" aria-modal="true" aria-label="Complete UPI deposit payment">
+          <div className="wallet-pay-fullscreen" role="dialog" aria-modal="true" aria-label={`Complete ${activeMethod.label} payment`}>
             <header className="wallet-pay-topbar">
               <button type="button" className="wallet-pay-back" onClick={() => setShowBackWarn(true)}>← Back</button>
               <b>Complete Payment</b>
@@ -296,10 +333,16 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
               </div>
 
               <div className="wallet-pay-qr-only">
-                <div className="wallet-pay-upi-head"><UpiBrandLogo size="md" /><span>Scan with any UPI app</span></div>
+                <div className="wallet-pay-upi-head">
+                  {activeMethod.image ? <img src={activeMethod.image} alt="" /> : <UpiBrandLogo size="md" />}
+                  <span>Scan with {activeMethod.label.replace(' × QR', '')} or any UPI app</span>
+                </div>
                 <div className="wallet-qr-white-frame"><QRCodeSVG value={link} size={204} /></div>
                 {secondsLeft === 0 && (
-                  <button type="button" className="wallet-timer-refresh" onClick={() => { setActiveUpiId(pickRandomUpi(upiPoolRaw)); setSecondsLeft(300) }}>
+                  <button type="button" className="wallet-timer-refresh" onClick={() => {
+                    setActiveUpiId(selectedDepositMethod === 'upi' ? pickRandomUpi(upiPoolRaw) : String(upiChannels[selectedDepositMethod] || '').trim())
+                    setSecondsLeft(300)
+                  }}>
                     QR Expired — Refresh QR
                   </button>
                 )}

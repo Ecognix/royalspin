@@ -1884,13 +1884,30 @@ function Panel({ onOut }) {
                     ))}
                   </div>
                 )}
+                <h3 style={{ marginTop: 18 }}>Brand-specific UPI QR destinations</h3>
+                <p className="small">Each destination uses the same timed QR and UTR verification flow. Leave a field blank to keep that option unavailable.</p>
+                {[
+                  ['phonepe', 'PhonePe UPI ID'],
+                  ['gpay', 'Google Pay UPI ID'],
+                  ['paytm', 'Paytm UPI ID']
+                ].map(([key, label]) => (
+                  <div key={key}>
+                    <label>{label}</label>
+                    <input
+                      type="text"
+                      value={c.upiChannels?.[key] || ''}
+                      onChange={(e) => updateField('upiChannels', { ...(c.upiChannels || {}), [key]: e.target.value })}
+                      placeholder="merchant@bank"
+                    />
+                  </div>
+                ))}
                 <button
                   className="p"
                   style={{ width: '100%', marginTop: 14, padding: 12 }}
                   onClick={saveConfig}
                   disabled={saving}
                 >
-                  {saving ? 'Saving...' : `💾 Save ${upiList.length || 0} UPI ID${upiList.length === 1 ? '' : 's'}`}
+                  {saving ? 'Saving...' : '💾 Save payment settings'}
                 </button>
               </>
             )
