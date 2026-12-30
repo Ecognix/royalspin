@@ -300,7 +300,9 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
                     aria-label={crypto ? `${method.label}, coming soon` : method.label}
                   >
                     <span className={`wallet-payment-logo${logoClass}`}>
-                      {method.image ? <img src={method.image} alt="" /> : <UpiBrandLogo size="md" />}
+                      {method.id === 'paytm' ? (
+                        <span className="wallet-paytm-wordmark" aria-label="Paytm"><span>pay</span><span>tm</span></span>
+                      ) : method.image ? <img src={method.image} alt="" /> : <UpiBrandLogo size="md" />}
                       {crypto && <CryptoNetworkBadge network={method.network} />}
                     </span>
                     <span className="wallet-method-copy">
@@ -348,7 +350,9 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
                 <div className="wallet-pay-upi-head">
                   {activeMethod.image ? (
                     <span className={`wallet-payment-logo wallet-payment-logo--${activeMethod.id}`}>
-                      <img src={activeMethod.image} alt="" />
+                      {activeMethod.id === 'paytm' ? (
+                        <span className="wallet-paytm-wordmark" aria-label="Paytm"><span>pay</span><span>tm</span></span>
+                      ) : <img src={activeMethod.image} alt="" />}
                     </span>
                   ) : <UpiBrandLogo size="md" />}
                   <span>Scan with {activeMethod.label.replace(' × QR', '')} or any UPI app</span>
