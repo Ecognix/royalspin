@@ -388,8 +388,8 @@ main.player-main{width:100%;max-width:520px;min-height:calc(100vh - 60px);margin
 .home-section-heading h3,.lottery-section-heading h3{margin:0;color:#30394a;font-size:17px}
 .home-section-actions{display:flex;gap:6px}
 .home-scroll-button{width:32px;height:32px;padding:0;border:1px solid #e6e8ed;border-radius:50%;background:#fff;color:#ed555d;font-size:24px;line-height:1}
-.home-view-more{padding:6px 0;background:transparent;color:#ed555d;font-size:12px;font-weight:700}
-.home-view-more span{margin-left:3px;font-size:16px}
+.home-view-more{display:flex;flex:none;align-items:center;justify-content:center;gap:4px;min-width:100px;padding:7px 10px;background:transparent;color:#ed555d;font-size:12px;font-weight:700;white-space:nowrap}
+.home-view-more span{font-size:16px;line-height:1}
 .recent-game-list{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 16px)/3);gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-behavior:smooth;scroll-snap-type:x mandatory;padding:2px 1px 5px;scrollbar-width:none}
 .recent-game-list::-webkit-scrollbar{display:none}
 .home-game-card{position:relative;display:block;width:100%;aspect-ratio:.74;overflow:hidden;padding:0;border:0;border-radius:10px;background:#e8eaf0;text-align:left;box-shadow:none}
