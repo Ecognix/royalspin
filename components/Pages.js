@@ -106,6 +106,10 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
   const [secondsLeft, setSecondsLeft] = useState(300)
   const [showBackWarn, setShowBackWarn] = useState(false)
   const [faqOpen, setFaqOpen] = useState(false)
+  const [submittingDeposit, setSubmittingDeposit] = useState(false)
+  const [submittingWithdraw, setSubmittingWithdraw] = useState(false)
+  const D = useDB()
+  const lockWithdrawUpi = D?.cfg?.lockWithdrawUpi !== false
 
   useEffect(() => {
     if (depositStep !== 'pay') return
@@ -226,17 +230,44 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
   }
 
   async function dsub() {
+    if (submittingDeposit) return
     if (!/^\d{12}$/.test(utr.trim())) return toast('UTR must be 12 digits')
     if (!(dq >= 1)) return toast('Enter amount')
-    const res = await createRequest('deposit', +dq, `${activeMethod.channel}: ${utr.trim()}`)
-    if (res.error) return toast(res.error)
-    setUtr('')
-    setDepositStep('form')
-    toast('Submitted. Awaiting approval')
-    fetchData()
+    setSubmittingDeposit(true)
+    try {
+      const res = await createRequest('deposit', +dq, `${activeMethod.channel}: ${utr.trim()}`)
+      if (res.error) return toast(res.error)
+      setUtr('')
+      setDepositStep('form')
+      toast('Submitted. Awaiting approval')
+      fetchData()
+    } finally {
+      setSubmittingDeposit(false)
+    }
   }
 
+  const lockedWithdrawRef = useMemo(() => {
+    const valid = requests
+      .filter(r => String(r.type || '').toLowerCase() === 'withdraw' && String(r.status || '').toLowerCase() !== 'rejected')
+      .map(r => String(r.upi_id || r.utr || '').trim())
+      .filter(Boolean)
+    return valid.length ? valid[valid.length - 1] : null
+  }, [requests])
+
+  const isWithdrawLockedToAccount = Boolean(lockWithdrawUpi && lockedWithdrawRef)
+
+  useEffect(() => {
+    if (!isWithdrawLockedToAccount || !lockedWithdrawRef) return
+    if (lockedWithdrawRef.startsWith('Bank:')) {
+      setWMethod('bank')
+    } else {
+      setWMethod('upi')
+      setWu(lockedWithdrawRef)
+    }
+  }, [isWithdrawLockedToAccount, lockedWithdrawRef])
+
   async function wsub() {
+    if (submittingWithdraw) return
     const a = Number((Math.round((Number(wa) || 0) * 100) / 100).toFixed(2))
     if (Number(u.bonus_needed || 0) > 0) {
       return toast('Wager ₹' + f(u.bonus_needed) + ' more before withdrawing')
@@ -245,7 +276,9 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
     if (a > u.balance) return toast('Check withdrawal amount')
 
     let withdrawRef = ''
-    if (wMethod === 'upi') {
+    if (isWithdrawLockedToAccount && lockedWithdrawRef) {
+      withdrawRef = lockedWithdrawRef
+    } else if (wMethod === 'upi') {
       if (!wu.trim() || !wu.includes('@')) return toast('Enter valid UPI ID (e.g. name@bank)')
       withdrawRef = wu.trim()
     } else {
@@ -255,21 +288,66 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
       withdrawRef = `Bank: ${bankName.trim() || 'Bank'} | A/C: ${bankAcc.trim()} | IFSC: ${bankIfsc.trim().toUpperCase()} | Name: ${bankHolder.trim()}`
     }
 
-    const res = await createRequest('withdraw', a, withdrawRef)
-    if (res.error) return toast(res.error)
-    setWa('')
-    setWu('')
-    setBankAcc('')
-    setBankIfsc('')
-    setBankHolder('')
-    toast(`Withdrawal requested: ₹${f(a)} · ₹${f(withdrawalFee)} fee · ₹${f(withdrawalPayout)} payout`)
-    await refreshUser()
-    fetchData()
+    setSubmittingWithdraw(true)
+    try {
+      const res = await createRequest('withdraw', a, withdrawRef)
+      if (res.error) return toast(res.error)
+      setWa('')
+      if (!isWithdrawLockedToAccount) {
+        setWu('')
+        setBankAcc('')
+        setBankIfsc('')
+        setBankHolder('')
+      }
+      toast(`Withdrawal requested: ₹${f(a)} · ₹${f(withdrawalFee)} fee · ₹${f(withdrawalPayout)} payout`)
+      await refreshUser()
+      fetchData()
+    } finally {
+      setSubmittingWithdraw(false)
+    }
   }
 
   const PAGE_SIZE = 10
   const requestType = tab === 'd' ? 'deposit' : 'withdraw'
-  const filteredRequests = requests.filter(request => String(request.type || '').toLowerCase() === requestType)
+  const filteredRequests = useMemo(() => {
+    const raw = requests.filter(request => String(request.type || '').toLowerCase() === requestType)
+    const statusRank = (s) => {
+      const v = String(s || '').toLowerCase()
+      return v === 'approved' ? 3 : v === 'rejected' ? 2 : 1
+    }
+    const result = []
+    const seenDepositKeys = new Map()
+    for (const req of raw) {
+      const ref = String(req.upi_id || req.utr || '').trim().toLowerCase()
+      if (requestType === 'deposit' && ref) {
+        const utrMatch = ref.match(/\d{12}/)
+        const key = utrMatch ? utrMatch[0] : `${Number(req.amount || 0)}:${ref}`
+        if (seenDepositKeys.has(key)) {
+          const idx = seenDepositKeys.get(key)
+          if (statusRank(req.status) > statusRank(result[idx].status)) {
+            result[idx] = req
+          }
+          continue
+        }
+        seenDepositKeys.set(key, result.length)
+      } else if (requestType === 'withdraw' && ref) {
+        const ts = req.created_at ? new Date(req.created_at).getTime() : 0
+        const dupIdx = result.findIndex(prev => {
+          const prevRef = String(prev.upi_id || prev.utr || '').trim().toLowerCase()
+          const prevTs = prev.created_at ? new Date(prev.created_at).getTime() : 0
+          return prevRef === ref && Number(prev.amount || 0) === Number(req.amount || 0) && Math.abs(prevTs - ts) < 15000
+        })
+        if (dupIdx >= 0) {
+          if (statusRank(req.status) > statusRank(result[dupIdx].status)) {
+            result[dupIdx] = req
+          }
+          continue
+        }
+      }
+      result.push(req)
+    }
+    return result
+  }, [requests, requestType])
   const reqTotalPages = Math.max(1, Math.ceil(filteredRequests.length / PAGE_SIZE))
   const displayedReqs = filteredRequests.slice(reqPage * PAGE_SIZE, (reqPage + 1) * PAGE_SIZE)
 
@@ -388,8 +466,8 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
                   onChange={(e) => setUtr(e.target.value.replace(/\D/g, '').slice(0, 12))}
                   placeholder="Enter 12-digit UTR after paying"
                 />
-                <button type="button" className="wallet-submit" onClick={dsub} disabled={secondsLeft === 0}>
-                  Submit deposit request
+                <button type="button" className="wallet-submit" onClick={dsub} disabled={secondsLeft === 0 || submittingDeposit}>
+                  {submittingDeposit ? 'Submitting...' : 'Submit deposit request'}
                 </button>
               </div>
 
@@ -454,8 +532,13 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
           {Number(u.bonus_needed || 0) > 0 && (
             <div className="wallet-lock">🔒 Withdrawals are locked</div>
           )}
+          {isWithdrawLockedToAccount && (
+            <div className="wallet-lock" style={{ marginBottom: 10 }}>
+              🔒 Locked withdrawal account: <b>{lockedWithdrawRef}</b>
+            </div>
+          )}
           <div className="wallet-channel-grid">
-            <button type="button" className={`wallet-channel wallet-withdraw-method ${wMethod === 'upi' ? 'selected' : ''}`} onClick={() => setWMethod('upi')}>
+            <button type="button" className={`wallet-channel wallet-withdraw-method ${wMethod === 'upi' ? 'selected' : ''}`} disabled={isWithdrawLockedToAccount && wMethod !== 'upi'} onClick={() => setWMethod('upi')}>
               <span className="wallet-transfer-logo-stack" aria-hidden="true">
                 <span className="wallet-transfer-logo wallet-transfer-logo--upi"><MiniUpiLogo /></span>
                 <span className="wallet-transfer-logo wallet-transfer-logo--phonepe"><img src="/payment-logos/phonepe.svg" alt="" /></span>
@@ -463,12 +546,17 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
                 <span className="wallet-transfer-logo wallet-transfer-logo--paytm"><span className="wallet-paytm-wordmark"><span>pay</span><span>tm</span></span></span>
               </span><span><b>UPI transfer</b><small>Send to a UPI ID</small></span>
             </button>
-            <button type="button" className={`wallet-channel wallet-withdraw-method ${wMethod === 'bank' ? 'selected' : ''}`} onClick={() => setWMethod('bank')}>
+            <button type="button" className={`wallet-channel wallet-withdraw-method ${wMethod === 'bank' ? 'selected' : ''}`} disabled={isWithdrawLockedToAccount && wMethod !== 'bank'} onClick={() => setWMethod('bank')}>
               <span className="wallet-channel-icon"><HubIcon name="wallet" /></span><span><b>Bank transfer</b><small>Send to a bank account</small></span>
             </button>
           </div>
 
-          {wMethod === 'upi' ? (
+          {isWithdrawLockedToAccount ? (
+            <>
+              <label className="wallet-field-label">Registered withdrawal {wMethod === 'upi' ? 'UPI ID' : 'Bank Account'}</label>
+              <input value={lockedWithdrawRef} readOnly disabled style={{ opacity: 0.85 }} />
+            </>
+          ) : wMethod === 'upi' ? (
             <>
               <label className="wallet-field-label">UPI ID</label>
               <input placeholder="name@bank" value={wu} onChange={(e) => setWu(e.target.value)} />
@@ -501,9 +589,11 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
           <button
             className="wallet-submit"
             onClick={wsub}
-            disabled={Number(u.bonus_needed || 0) > 0}
+            disabled={Number(u.bonus_needed || 0) > 0 || submittingWithdraw}
           >
-            {Number(u.bonus_needed || 0) > 0
+            {submittingWithdraw
+              ? 'Submitting...'
+              : Number(u.bonus_needed || 0) > 0
               ? '🔒 Withdrawal locked'
               : withdrawalAmount > 0 ? `Request withdrawal · ₹${f(withdrawalPayout)} net` : 'Request withdrawal'}
           </button>

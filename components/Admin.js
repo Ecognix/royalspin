@@ -1750,6 +1750,29 @@ function Panel({ onOut }) {
           {/* TAB 4: WITHDRAWALS */}
           {at === 'withdrawals' && (
             <>
+              <div className="card" style={{ marginBottom: 12, padding: 12, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                <label style={{ margin: 0, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <input
+                    type="checkbox"
+                    checked={c.lockWithdrawUpi !== false}
+                    onChange={async (e) => {
+                      const nextVal = e.target.checked
+                      const nextConfig = { ...c, lockWithdrawUpi: nextVal }
+                      setC(nextConfig)
+                      const saved = await updateConfig(nextConfig)
+                      toast(saved
+                        ? (nextVal ? 'Locked players to 1 withdrawal UPI/Bank account' : 'Unlocked: players can use multiple withdrawal accounts')
+                        : 'Could not save rule')
+                    }}
+                  />
+                  <div>
+                    <b style={{ display: 'block', fontSize: 13 }}>Single Withdrawal Account Lock</b>
+                    <small style={{ color: 'var(--mut)' }}>
+                      When enabled, each player ID can only withdraw to their first registered UPI / Bank account.
+                    </small>
+                  </div>
+                </label>
+              </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
                 <b>Withdrawals ({withdrawals.length})</b>
                 <div className="chips" style={{ margin: 0 }}>
