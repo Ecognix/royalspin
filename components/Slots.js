@@ -38,6 +38,7 @@ import {
   playSlotSfx,
   preloadSlotSfx
 } from './SlotArt'
+import { DemoModeDisclosure } from './DemoModeDisclosure'
 import { SpinMasterLogo } from './SpinMasterLogo'
 
 const randItem = (arr) => arr[Math.floor(Math.random() * arr.length)]
@@ -188,6 +189,7 @@ function SlotInfoModal({ gameKey, meta, onClose }) {
           <button type="button" onClick={onClose} aria-label="Close">×</button>
         </div>
         <div className="slot-modal-body">
+          <DemoModeDisclosure />
           {gameKey === 'fortune_gems' && (
             <>
               <div className="slot-rules-box">
@@ -237,7 +239,7 @@ function SlotInfoModal({ gameKey, meta, onClose }) {
               <div className="slot-rules-box">
                 <b>How to Play &amp; Rules</b>
                 <ul>
-                  <li>Tap any of the <b>8 symbol bet boxes</b> below to stack chips on multiple fruits at once.</li>
+                  <li>Tap one of the <b>8 symbol bet boxes</b> below to bet on a single fruit. Selecting another symbol replaces your previous selection.</li>
                   <li>Press <b>START</b> to chase the <b>24-tile marquee track</b> around the board.</li>
                   <li>If the light stops on a symbol you bet on, you win <b>Chip × Multiplier</b>.</li>
                   <li>Landing on a <b>×2 bonus tile</b> doubles that symbol&apos;s payout multiplier!</li>

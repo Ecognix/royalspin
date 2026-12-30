@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { SpinMasterLogo, GameWordmark, GAME_LOGO_SRC } from './SpinMasterLogo'
+import { DemoModeDisclosure } from './DemoModeDisclosure'
 import { playArcadeSfx, preloadArcadeSfx } from './SlotArt'
 
 const ARCADE_META = {
@@ -202,6 +203,7 @@ export function ArcadeGameShell({ game, balance, onBack, onWallet, children }) {
                   <button type="button" onClick={() => setInfoOpen(false)} aria-label="Close">×</button>
                 </div>
                 <div className="slot-modal-body">
+                  <DemoModeDisclosure />
                   <div className="slot-rules-box">
                     <b>Game Instructions &amp; Rules</b>
                     <ul>
