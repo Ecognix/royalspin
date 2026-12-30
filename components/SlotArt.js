@@ -212,11 +212,13 @@ function playSoundAsset(assetKey, fallbackType, maxDuration) {
     }
     let audio = pool.find(item => item.paused || item.ended)
     if (!audio) {
-      audio = new window.Audio(src)
-      audio.preload = 'auto'
-      pool.push(audio)
-      if (pool.length > 4) pool.shift()
-      audio.load()
+      if (pool.length < 3) {
+        audio = new window.Audio(src)
+        audio.preload = 'auto'
+        pool.push(audio)
+      } else {
+        audio = pool[0]
+      }
     }
     const previousTimer = audioStopTimers.get(audio)
     if (previousTimer) window.clearTimeout(previousTimer)
@@ -243,6 +245,10 @@ function playSoundAsset(assetKey, fallbackType, maxDuration) {
 
 export function playSlotSfx(type, enabled = true, gameKey = 'fortune_gems') {
   if (!enabled) return
+  if (type === 'tick' && gameKey === 'fruit_mania') {
+    playSynthesizedSfx('tick')
+    return
+  }
   const profile = SLOT_SOUND_PROFILES[gameKey] || SLOT_SOUND_PROFILES.fortune_gems
   playSoundAsset(profile[type], type, SOUND_DURATIONS[type])
 }
