@@ -1670,6 +1670,45 @@ function Panel({ onOut }) {
                 </div>
               </div>
 
+              <div className="card" style={{ marginTop: 14, padding: 14, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                <b style={{ display: 'block', marginBottom: 4 }}>Profit &amp; Risk Limits (All Games)</b>
+                <p className="small" style={{ margin: '0 0 10px' }}>
+                  Controls cumulative profit/loss relative to each player&apos;s last approved deposit across all games.
+                </p>
+                <div className="row">
+                  <div>
+                    <label>Max Profit Limit (%)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      max="500"
+                      step="5"
+                      value={c.maxProfitPct ?? 50}
+                      onChange={(e) => updateField('maxProfitPct', Math.max(0, +e.target.value))}
+                    />
+                  </div>
+                  <div>
+                    <label>Minus / Loss Limit (%)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      max="100"
+                      step="5"
+                      value={c.minLossPct ?? 40}
+                      onChange={(e) => updateField('minLossPct', Math.min(100, Math.max(0, +e.target.value)))}
+                    />
+                  </div>
+                </div>
+                <label style={{ marginTop: 12, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <input
+                    type="checkbox"
+                    checked={c.freeRun !== false}
+                    onChange={(e) => updateField('freeRun', e.target.checked)}
+                  />
+                  <span>Allow game to run freely (can drop to ₹0 balance; max still capped at Max Profit %)</span>
+                </label>
+              </div>
+
               <button 
                 className="p" 
                 style={{ width: '100%', marginTop: 14, padding: 12 }} 

@@ -1114,9 +1114,11 @@ function Main() {
     const list = recentListRef.current
     if (list) list.scrollBy({ left: direction * Math.max(list.clientWidth * 0.8, 160), behavior: 'smooth' })
   }
-  const recentGames = GAMES.map(([gameKey, label]) => ({
-    gameKey, label, image: GAME_ART[gameKey]
-  }))
+  const recentGames = GAMES
+    .filter(([gameKey]) => gameKey !== 'color')
+    .map(([gameKey, label]) => ({
+      gameKey, label, image: GAME_ART[gameKey]
+    }))
   const slotGames = GAMES
     .filter(([gameKey]) => isSlotGame(gameKey))
     .map(([gameKey, label]) => ({ gameKey, label, image: GAME_ART[gameKey] }))

@@ -8,7 +8,7 @@ import {
   E, rnd, BETW, G, BLK, sched, cstate, cpOf, crashMult, COLOR_PERIODS,
   colorPeriodDetails, colorPeriodId, colorPeriodInfo, colorResult, colorResultCache, ballClass
 } from '../lib/fair'
-import { reserveDemoOutcome, rollbackDemoOutcome } from '../lib/demo-outcomes'
+import { adjustOutcomeForProfitCap, capProfitPayout, reserveDemoOutcome, rollbackDemoOutcome } from '../lib/demo-outcomes'
 import { playSlotSfx } from './SlotArt'
 
 const FULL = { width: '100%' }
@@ -19,6 +19,7 @@ const MAX_WINNING_BET = 600
 export function placeDemoBet(game, amount) {
   const outcome = reserveDemoOutcome(game)
   if (!outcome) return null
+  adjustOutcomeForProfitCap(game, amount, outcome, user()?.balance)
   // Any single bet above the limit always loses, regardless of the scheduled outcome
   if (Number(amount) > MAX_WINNING_BET) outcome.won = false
 
@@ -66,7 +67,7 @@ export function Dice({ amt }) {
       setPosition(x)
       setSpin(null)
       setRes({ x, w })
-      const win = w ? a * mult : 0
+      const win = capProfitPayout(a, w ? a * mult : 0, user()?.balance)
       pay('dice', a, win)
       setLastResult({ w, win, a, x })
       if (w) {
@@ -135,7 +136,7 @@ export function Limbo({ amt }) {
       setV(1 + (r - 1) * (1 - Math.pow(1 - p, 3)))
       if (p >= 1) {
         clearInterval(iv); setCol(w ? 'var(--ac)' : 'var(--bad)')
-        const win = w ? a * t : 0
+        const win = capProfitPayout(a, w ? a * t : 0, user()?.balance)
         pay('limbo', a, win)
         setLastResult({ w, win, a })
         if (w) {
@@ -169,7 +170,8 @@ export function Mines({ amt }) {
 
   function settleRound(round, naturalReturn, forceZero = false) {
     if (!round || round.settled || ref.current?.settled) return null
-    const winAmount = forceZero ? 0 : Math.max(0, Number(naturalReturn.toFixed(2)))
+    const rawWin = forceZero ? 0 : Math.max(0, Number(naturalReturn.toFixed(2)))
+    const winAmount = capProfitPayout(round.a, rawWin, user()?.balance)
     const settledRound = { ...round, on: false, settled: true }
     ref.current = settledRound
     pay('mines', round.a, winAmount)
@@ -330,7 +332,7 @@ export function Keno({ amt }) {
 
     d.forEach((x, j) => setTimeout(() => setDrawn((z) => [...z, x]), j * 160))
     setTimeout(() => {
-      const winAmt = a * m
+      const winAmt = capProfitPayout(a, a * m, user()?.balance)
       pay('keno', a, winAmt)
       setLastResult({ win: m > 0, net: winAmt - a, h, p })
       if (m > 0) {
@@ -408,8 +410,9 @@ export function Flip({ amt }) {
     setRot(rot - (rot % 360) + 1800 + (r === 'Tails' ? 180 : 0))
     const el = scene.current; el.classList.remove('toss'); void el.offsetWidth; el.classList.add('toss')
     setTimeout(() => {
-      const w = r === side, win = a * 2 * E('flip')
-      pay('flip', a, w ? win : 0)
+      const w = r === side, rawWin = w ? a * 2 * E('flip') : 0
+      const win = capProfitPayout(a, rawWin, user()?.balance)
+      pay('flip', a, win)
       setLastResult({ w, win, a, r })
       if (w) {
         notify({ type: 'win', title: `Coin Flip - ${side}`, message: `Win ₹${f(win)}`, details: `Result: ${r} · Payout ${f(2 * E('flip'))}×` })
@@ -494,7 +497,7 @@ export function Crash({ amt }) {
       P.out = 1
       setCbet(null)
       if (u) delete u.cbet
-      const w = P.a * st.m
+      const w = capProfitPayout(P.a, P.a * st.m, user()?.balance)
       pay('crash', P.a, w, undefined, { round_id: st.i, multiplier: st.m, status: 'cashed_out' })
       notify({ type: 'win', title: 'Crash - Cashed Out', message: 'Win ₹' + f(w), details: 'Cashed out at ' + f(st.m) + '×' })
       return

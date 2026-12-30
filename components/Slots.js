@@ -38,7 +38,6 @@ import {
   playSlotSfx,
   preloadSlotSfx
 } from './SlotArt'
-import { DemoModeDisclosure } from './DemoModeDisclosure'
 import { SpinMasterLogo } from './SpinMasterLogo'
 
 const randItem = (arr) => arr[Math.floor(Math.random() * arr.length)]
@@ -189,7 +188,6 @@ function SlotInfoModal({ gameKey, meta, onClose }) {
           <button type="button" onClick={onClose} aria-label="Close">×</button>
         </div>
         <div className="slot-modal-body">
-          <DemoModeDisclosure />
           {gameKey === 'fortune_gems' && (
             <>
               <div className="slot-rules-box">
