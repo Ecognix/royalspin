@@ -547,7 +547,9 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
                   aria-expanded={isExpanded}
                   onClick={() => setExpandedRequestId(isExpanded ? null : request.id)}
                 >
-                  {isExpanded ? '⌃' : '⌄'}
+                  <svg className={isExpanded ? 'is-expanded' : ''} viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
                 </button>
               </div>
               {isExpanded && (
