@@ -309,8 +309,8 @@ main.player-main{width:100%;max-width:520px;min-height:calc(100vh - 60px);margin
 .wallet-network-logo svg{width:10px;height:10px;fill:currentColor}
 .wallet-network-logo--trc20{background:#ef0027}
 .wallet-network-logo--bep20{background:#f0b90b}
-.wallet-method-copy{display:block;min-width:0;width:100%;margin-top:5px}
-.wallet-channel .wallet-method-copy b{font-size:11px;font-weight:400;letter-spacing:-.2px;line-height:1.2;white-space:nowrap}
+.wallet-method-copy{display:block;min-width:0;width:100%;margin-top:8px}
+.wallet-channel .wallet-method-copy b{font-size:12px;font-weight:400;letter-spacing:-.2px;line-height:1.2;white-space:nowrap}
 .wallet-deposit-crypto{background:#fff}
 .wallet-deposit-crypto:hover{border-color:#e7e9ef}
 .wallet-channel-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:#fff0f0;color:#ef535b;font-size:22px}
