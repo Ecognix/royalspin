@@ -880,9 +880,13 @@ function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
     const placed = placeDemoBet('fruit_mania', totalBet)
     if (!placed) { setAutoRunning(false); return }
     const { amount, outcome } = placed
-    const targetIdx = makeFruitBoardTarget(outcome.won, bets)
-    const rawScored = evaluateFruitBoardSpin(targetIdx, bets, E('fruit_mania'))
+    let targetIdx = makeFruitBoardTarget(outcome.won, bets)
+    let rawScored = evaluateFruitBoardSpin(targetIdx, bets, E('fruit_mania'))
     const cappedPayout = applySlotProfitCap(amount, rawScored.payout, curUser?.balance)
+    if (cappedPayout <= 0 && rawScored.payout > 0) {
+      targetIdx = makeFruitBoardTarget(false, bets)
+      rawScored = evaluateFruitBoardSpin(targetIdx, bets, E('fruit_mania'))
+    }
     const scored = { ...rawScored, payout: cappedPayout, won: cappedPayout > 0 }
 
     setSpinning(true)
