@@ -27,6 +27,20 @@ const DEPOSIT_METHODS = [
   { id: 'usdt-bep20', label: 'USDT BEP20', image: '/payment-logos/tether.svg', network: 'BEP20' }
 ]
 
+function CryptoNetworkBadge({ network }) {
+  return (
+    <span className={`wallet-network-logo wallet-network-logo--${network.toLowerCase()}`} aria-hidden="true">
+      {network === 'TRC20' ? (
+        <svg viewBox="0 0 24 24"><path d="M5 5h14v3h-5v12h-4V8H5z" /></svg>
+      ) : (
+        <svg viewBox="0 0 24 24">
+          <path d="m12 2 4.2 4.2L12 10.4 7.8 6.2 12 2Zm-5.8 5.8L10.4 12l-4.2 4.2L2 12l4.2-4.2Zm11.6 0L22 12l-4.2 4.2L13.6 12l4.2-4.2ZM12 13.6l4.2 4.2L12 22l-4.2-4.2 4.2-4.2Z" />
+        </svg>
+      )}
+    </span>
+  )
+}
+
 export function HubIcon({ name }) {
   const icons = {
     home: <><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></>,
@@ -185,21 +199,18 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
 
   const link = `upi://pay?pa=${encodeURIComponent(activeUpiId)}&pn=SpinMaster123&am=${dq}&cu=INR`
   const activeMethod = DEPOSIT_METHODS.find(method => method.id === selectedDepositMethod) || DEPOSIT_METHODS[0]
-  const configuredPaymentMethods = DEPOSIT_METHODS.map(method => ({
-    ...method,
-    configured: method.id === 'upi' || method.id.startsWith('usdt-') || Boolean(String(upiChannels[method.id] || '').trim())
-  }))
   const withdrawalAmount = Math.max(0, Number(wa) || 0)
   const withdrawalFee = calculateWithdrawalFee(withdrawalAmount)
   const withdrawalPayout = Number((withdrawalAmount - withdrawalFee).toFixed(2))
 
+  function getDepositAddress(methodId) {
+    if (methodId === 'upi') return pickRandomUpi(upiPoolRaw)
+    return String(upiChannels[methodId] || '').trim() || pickRandomUpi(upiPoolRaw)
+  }
+
   function continueToPay() {
     if (!(Number(dq) >= 1)) return toast('Enter deposit amount')
-    const address = selectedDepositMethod === 'upi'
-      ? pickRandomUpi(upiPoolRaw)
-      : String(upiChannels[selectedDepositMethod] || '').trim()
-    if (!address) return toast(`${activeMethod.label} is not configured yet`)
-    setActiveUpiId(address)
+    setActiveUpiId(getDepositAddress(selectedDepositMethod))
     setDepositStep('pay')
   }
 
@@ -272,27 +283,28 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
             <h2>Add money</h2>
             <p>Choose an available payment method and enter your deposit amount.</p>
             <div className="wallet-channel-grid wallet-deposit-methods">
-              {configuredPaymentMethods.map(method => {
+              {DEPOSIT_METHODS.map(method => {
                 const crypto = method.id.startsWith('usdt-')
+                const logoClass = method.id === 'upi'
+                  ? ' wallet-upi-bare'
+                  : crypto ? ' wallet-payment-logo--crypto' : ` wallet-payment-logo--${method.id}`
                 return (
                   <button
                     type="button"
                     key={method.id}
-                    className={`wallet-channel wallet-deposit-method${selectedDepositMethod === method.id ? ' selected' : ''}${!method.configured ? ' is-unconfigured' : ''}`}
+                    className={`wallet-channel wallet-deposit-method${!crypto && selectedDepositMethod === method.id ? ' selected' : ''}${crypto ? ' wallet-deposit-crypto' : ''}`}
                     onClick={() => {
                       if (crypto) return toast('Coming soon')
-                      if (!method.configured) return toast(`${method.label} is not configured yet`)
                       setSelectedDepositMethod(method.id)
                     }}
                     aria-label={crypto ? `${method.label}, coming soon` : method.label}
                   >
-                    <span className={`wallet-payment-logo${method.id === 'upi' ? ' wallet-upi-bare' : ''}`}>
+                    <span className={`wallet-payment-logo${logoClass}`}>
                       {method.image ? <img src={method.image} alt="" /> : <UpiBrandLogo size="md" />}
+                      {crypto && <CryptoNetworkBadge network={method.network} />}
                     </span>
                     <span className="wallet-method-copy">
                       <b>{method.label}</b>
-                      <small>{crypto ? 'Coming soon' : method.configured ? 'Available now' : 'Set up required'}</small>
-                      {crypto && <small className="wallet-network-tag">{method.network}</small>}
                     </span>
                   </button>
                 )
@@ -334,13 +346,17 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
 
               <div className="wallet-pay-qr-only">
                 <div className="wallet-pay-upi-head">
-                  {activeMethod.image ? <img src={activeMethod.image} alt="" /> : <UpiBrandLogo size="md" />}
+                  {activeMethod.image ? (
+                    <span className={`wallet-payment-logo wallet-payment-logo--${activeMethod.id}`}>
+                      <img src={activeMethod.image} alt="" />
+                    </span>
+                  ) : <UpiBrandLogo size="md" />}
                   <span>Scan with {activeMethod.label.replace(' × QR', '')} or any UPI app</span>
                 </div>
                 <div className="wallet-qr-white-frame"><QRCodeSVG value={link} size={204} /></div>
                 {secondsLeft === 0 && (
                   <button type="button" className="wallet-timer-refresh" onClick={() => {
-                    setActiveUpiId(selectedDepositMethod === 'upi' ? pickRandomUpi(upiPoolRaw) : String(upiChannels[selectedDepositMethod] || '').trim())
+                    setActiveUpiId(getDepositAddress(selectedDepositMethod))
                     setSecondsLeft(300)
                   }}>
                     QR Expired — Refresh QR

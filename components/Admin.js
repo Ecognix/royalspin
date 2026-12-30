@@ -1885,7 +1885,7 @@ function Panel({ onOut }) {
                   </div>
                 )}
                 <h3 style={{ marginTop: 18 }}>Brand-specific UPI QR destinations</h3>
-                <p className="small">Each destination uses the same timed QR and UTR verification flow. Leave a field blank to keep that option unavailable.</p>
+                <p className="small">Each destination uses the same timed QR and UTR verification flow. If blank, the shared rotating UPI pool is used.</p>
                 {[
                   ['phonepe', 'PhonePe UPI ID'],
                   ['gpay', 'Google Pay UPI ID'],
