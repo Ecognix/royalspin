@@ -21,7 +21,7 @@ function playerRequestStatus(status) {
 const DEPOSIT_METHODS = [
   { id: 'upi', label: 'UPI QR', image: null, channel: 'UPI QR' },
   { id: 'phonepe', label: 'PhonePe × QR', image: '/payment-logos/phonepe.svg', channel: 'PhonePe QR' },
-  { id: 'gpay', label: 'GPay × QR', image: '/payment-logos/google-gpay.svg', channel: 'GPay QR' },
+  { id: 'gpay', label: 'GPay × QR', image: '/payment-logos/gpay-logo.png', channel: 'GPay QR' },
   { id: 'paytm', label: 'Paytm × QR', image: '/payment-logos/paytm.svg', channel: 'Paytm QR' },
   { id: 'usdt-trc20', label: 'USDT TRC20', image: '/payment-logos/tether.svg', network: 'TRC20' },
   { id: 'usdt-bep20', label: 'USDT BEP20', image: '/payment-logos/tether.svg', network: 'BEP20' }
