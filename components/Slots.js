@@ -847,7 +847,7 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
 // =========================================================================
 function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
   const [chip, setChip] = useState(meta.defaultBet)
-  const [bets, setBets] = useState({ apple: 10, orange: 10 })
+  const [bets, setBets] = useState({})
   const [activeTile, setActiveTile] = useState(0)
   const [spinning, setSpinning] = useState(false)
   const [autoRunning, setAutoRunning] = useState(false)
@@ -862,7 +862,7 @@ function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
 
   const placeChip = (id) => {
     if (spinning) return
-    setBets(prev => ({ ...prev, [id]: Number(prev[id] || 0) + Number(chip) }))
+    setBets(prev => ({ [id]: Number(prev[id] || 0) + Number(chip) }))
     playSlotSfx('tick', sound, meta.key)
   }
 
@@ -994,6 +994,7 @@ function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
               key={box.id}
               type="button"
               className={`fm-bet-box${staked > 0 ? ' has-bet' : ''}${isHit ? ' is-hit' : ''}`}
+              aria-pressed={staked > 0}
               onClick={() => placeChip(box.id)}
               disabled={spinning}
             >
