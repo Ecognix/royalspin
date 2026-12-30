@@ -576,11 +576,11 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
 
           <label className="wallet-field-label">Withdrawal amount</label>
           <div className="wallet-amount-grid">
-            {[1000, 2000, 5000, 10000].map(amount => (
+            {[500, 1000, 2000, 5000].map(amount => (
               <button type="button" key={amount} className={Number(wa) === amount ? 'selected' : ''} disabled={amount > Number(u.balance || 0)} onClick={() => setWa(amount)}>₹{amount >= 1000 ? `${amount / 1000}k` : amount}</button>
             ))}
           </div>
-          <input type="number" min={MIN_WITHDRAWAL_AMOUNT} value={wa} onChange={(e) => setWa(e.target.value)} placeholder="Minimum ₹1,000" />
+          <input type="number" min={MIN_WITHDRAWAL_AMOUNT} value={wa} onChange={(e) => setWa(e.target.value)} placeholder={`Minimum ₹${MIN_WITHDRAWAL_AMOUNT}`} />
           <p style={{ marginTop: 8, fontSize: 12 }}>Minimum withdrawal: ₹{f(MIN_WITHDRAWAL_AMOUNT)}</p>
           <div className="wallet-withdrawal-fee">
             <span>Platform fee ({WITHDRAWAL_FEE_PERCENT}%)</span><b>₹{f(withdrawalFee)}</b>
