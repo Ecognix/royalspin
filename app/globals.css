@@ -296,7 +296,8 @@ main.player-main{width:100%;max-width:520px;min-height:calc(100vh - 60px);margin
 .wallet-payment-logo.wallet-upi-bare{width:62px;background:#ef535b}
 .wallet-payment-logo.wallet-upi-bare svg{width:56px!important;height:auto!important}
 .wallet-payment-logo--phonepe{background:#6739b7}
-.wallet-payment-logo--gpay{background:linear-gradient(135deg,#4285f4,#34a853 50%,#fbbc04 75%,#ea4335)}
+.wallet-payment-logo--gpay{background:#fff}
+.wallet-payment-logo--gpay img{width:29px;height:29px;filter:none}
 .wallet-payment-logo--paytm{background:#fff;border:1px solid #dce8f4}
 .wallet-paytm-wordmark{font-family:Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:-.6px;white-space:nowrap}
 .wallet-paytm-wordmark span:first-child{color:#002970}
@@ -309,7 +310,7 @@ main.player-main{width:100%;max-width:520px;min-height:calc(100vh - 60px);margin
 .wallet-network-logo--trc20{background:#ef0027}
 .wallet-network-logo--bep20{background:#f0b90b}
 .wallet-method-copy{display:block;min-width:0;width:100%}
-.wallet-method-copy b{font-size:9px;font-weight:500;letter-spacing:-.2px;line-height:1.2;white-space:nowrap}
+.wallet-channel .wallet-method-copy b{font-size:9px;font-weight:400;letter-spacing:-.2px;line-height:1.2;white-space:nowrap}
 .wallet-deposit-crypto{background:#fff}
 .wallet-deposit-crypto:hover{border-color:#e7e9ef}
 .wallet-channel-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:#fff0f0;color:#ef535b;font-size:22px}
