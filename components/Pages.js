@@ -41,6 +41,16 @@ function CryptoNetworkBadge({ network }) {
   )
 }
 
+function MiniUpiLogo() {
+  return (
+    <svg viewBox="0 0 88 28" aria-hidden="true">
+      <text x="2" y="22" fontFamily="Arial,sans-serif" fontSize="23" fontWeight="900" fontStyle="italic" fill="#243b75" letterSpacing="1">UPI</text>
+      <polygon points="56,3 70,14 56,25 62,14" fill="#f58220" />
+      <polygon points="68,3 82,14 68,25 74,14" fill="#138808" />
+    </svg>
+  )
+}
+
 export function HubIcon({ name }) {
   const icons = {
     home: <><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></>,
@@ -445,15 +455,15 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
             <div className="wallet-lock">🔒 Withdrawals are locked</div>
           )}
           <div className="wallet-channel-grid">
-            <button type="button" className={`wallet-channel ${wMethod === 'upi' ? 'selected' : ''}`} onClick={() => setWMethod('upi')}>
+            <button type="button" className={`wallet-channel wallet-withdraw-method ${wMethod === 'upi' ? 'selected' : ''}`} onClick={() => setWMethod('upi')}>
               <span className="wallet-transfer-logo-stack" aria-hidden="true">
-                <span className="wallet-transfer-logo wallet-transfer-logo--upi"><UpiBrandLogo size="sm" /></span>
+                <span className="wallet-transfer-logo wallet-transfer-logo--upi"><MiniUpiLogo /></span>
                 <span className="wallet-transfer-logo wallet-transfer-logo--phonepe"><img src="/payment-logos/phonepe.svg" alt="" /></span>
                 <span className="wallet-transfer-logo wallet-transfer-logo--gpay"><img src="/payment-logos/gpay-logo.png" alt="" /></span>
                 <span className="wallet-transfer-logo wallet-transfer-logo--paytm"><span className="wallet-paytm-wordmark"><span>pay</span><span>tm</span></span></span>
               </span><span><b>UPI transfer</b><small>Send to a UPI ID</small></span>
             </button>
-            <button type="button" className={`wallet-channel ${wMethod === 'bank' ? 'selected' : ''}`} onClick={() => setWMethod('bank')}>
+            <button type="button" className={`wallet-channel wallet-withdraw-method ${wMethod === 'bank' ? 'selected' : ''}`} onClick={() => setWMethod('bank')}>
               <span className="wallet-channel-icon"><HubIcon name="wallet" /></span><span><b>Bank transfer</b><small>Send to a bank account</small></span>
             </button>
           </div>
@@ -517,15 +527,17 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
             : amount
           const requestDate = request.created_at ? new Date(request.created_at) : null
           const hasRequestDate = Boolean(requestDate && Number.isFinite(requestDate.getTime()))
+          const dateLabel = hasRequestDate ? requestDate.toLocaleDateString() : '—'
           const isExpanded = expandedRequestId === request.id
           return (
             <div className="wallet-request-row" key={request.id}>
               <div className="wallet-request-summary">
                 <div className="wallet-request-main">
                   <strong className="wallet-request-amount">₹{f(amount)}</strong>
-                  <small className="wallet-request-payout">
-                    Fee: ₹{f(fee)} · {isWithdrawal ? 'Net payout' : 'Net amount'}: ₹{f(netAmount)}
-                  </small>
+                  <div className="wallet-request-preview-meta">
+                    <span><small>Date</small><b>{dateLabel}</b></span>
+                    <span><small>Platform fee</small><b>₹{f(fee)}</b></span>
+                  </div>
                 </div>
                 <span className={`wallet-request-status status-${status.className}`}>{status.label}</span>
                 <button
@@ -540,9 +552,7 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
               </div>
               {isExpanded && (
                 <div className="wallet-request-details">
-                  <div><span>Date</span><b>{hasRequestDate ? requestDate.toLocaleDateString() : '—'}</b></div>
                   <div><span>Time</span><b>{hasRequestDate ? requestDate.toLocaleTimeString() : '—'}</b></div>
-                  <div><span>Fee</span><b>₹{f(fee)}</b></div>
                   <div><span>{isWithdrawal ? 'Net payout' : 'Net amount'}</span><b>₹{f(netAmount)}</b></div>
                   <div><span>Payment details</span><b>{request.upi_id || request.utr || 'No reference'}</b></div>
                   <div><span>Status</span><b>{status.label}</b></div>
