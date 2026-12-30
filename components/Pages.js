@@ -1,9 +1,9 @@
 'use client'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import { QRCodeSVG } from 'qrcode.react'
 import { 
-  db, toast, f, createRequest, refreshUser, changePassword,
+  db, useDB, toast, f, createRequest, refreshUser, changePassword,
   supabase, REFERRAL_REWARD_PERCENT, DEPOSIT_APPROVAL_BONUS_PERCENT,
   DEPOSIT_WAGER_MULTIPLIER, calculateWithdrawalFee, WITHDRAWAL_FEE_PERCENT, MIN_WITHDRAWAL_AMOUNT
 } from '../lib/supabase-db'
