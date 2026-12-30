@@ -86,6 +86,7 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
   const [requests, setRequests] = useState([])
   const [bets, setBets] = useState([])
   const [reqPage, setReqPage] = useState(0)
+  const [expandedRequestId, setExpandedRequestId] = useState(null)
   const [betPage, setBetPage] = useState(0)
   const [upiPoolRaw, setUpiPoolRaw] = useState(() => db().cfg?.upi || '8812862976@ybl')
   const [upiChannels, setUpiChannels] = useState(() => db().cfg?.upiChannels || {})
@@ -272,8 +273,8 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
         <small>Available balance</small>
         <strong>{u.hide_balance ? '••••••' : `₹${f(u.balance)}`}</strong>
         <div className="wallet-tabs">
-          <button className={tab === 'd' ? 'selected' : ''} onClick={() => { setTab('d'); setReqPage(0) }}>＋ Deposit</button>
-          <button className={tab === 'w' ? 'selected' : ''} onClick={() => { setTab('w'); setReqPage(0) }}>↗ Withdraw</button>
+          <button className={tab === 'd' ? 'selected' : ''} onClick={() => { setTab('d'); setReqPage(0); setExpandedRequestId(null) }}>＋ Deposit</button>
+          <button className={tab === 'w' ? 'selected' : ''} onClick={() => { setTab('w'); setReqPage(0); setExpandedRequestId(null) }}>↗ Withdraw</button>
         </div>
       </div>
 
@@ -445,7 +446,12 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
           )}
           <div className="wallet-channel-grid">
             <button type="button" className={`wallet-channel ${wMethod === 'upi' ? 'selected' : ''}`} onClick={() => setWMethod('upi')}>
-              <span className="wallet-channel-icon"><HubIcon name="withdraw" /></span><span><b>UPI transfer</b><small>Send to a UPI ID</small></span>
+              <span className="wallet-transfer-logo-stack" aria-hidden="true">
+                <span className="wallet-transfer-logo wallet-transfer-logo--upi"><UpiBrandLogo size="sm" /></span>
+                <span className="wallet-transfer-logo wallet-transfer-logo--phonepe"><img src="/payment-logos/phonepe.svg" alt="" /></span>
+                <span className="wallet-transfer-logo wallet-transfer-logo--gpay"><img src="/payment-logos/gpay-logo.png" alt="" /></span>
+                <span className="wallet-transfer-logo wallet-transfer-logo--paytm"><span className="wallet-paytm-wordmark"><span>pay</span><span>tm</span></span></span>
+              </span><span><b>UPI transfer</b><small>Send to a UPI ID</small></span>
             </button>
             <button type="button" className={`wallet-channel ${wMethod === 'bank' ? 'selected' : ''}`} onClick={() => setWMethod('bank')}>
               <span className="wallet-channel-icon"><HubIcon name="wallet" /></span><span><b>Bank transfer</b><small>Send to a bank account</small></span>
@@ -501,16 +507,47 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
         </div>
         {displayedReqs.map(request => {
           const status = playerRequestStatus(request.status)
+          const isWithdrawal = String(request.type || '').toLowerCase() === 'withdraw'
+          const amount = Number(request.amount || 0)
+          const fee = isWithdrawal
+            ? Number(request.withdrawal_fee ?? calculateWithdrawalFee(amount))
+            : 0
+          const netAmount = isWithdrawal
+            ? Number(request.payout_amount ?? (amount - fee))
+            : amount
+          const requestDate = request.created_at ? new Date(request.created_at) : null
+          const hasRequestDate = Boolean(requestDate && Number.isFinite(requestDate.getTime()))
+          const isExpanded = expandedRequestId === request.id
           return (
             <div className="wallet-request-row" key={request.id}>
-              <div>
-                <b>{request.type === 'deposit' ? 'Deposit request' : 'Withdrawal request'} · ₹{f(request.amount)}</b>
-                <small>{new Date(request.created_at).toLocaleString()} · {request.upi_id || request.utr || 'No reference'}</small>
-                {request.type === 'withdraw' && Number(request.withdrawal_fee || 0) > 0 && (
-                  <small>Platform fee ₹{f(request.withdrawal_fee)} · Net payout ₹{f(request.payout_amount)}</small>
-                )}
+              <div className="wallet-request-summary">
+                <div className="wallet-request-main">
+                  <strong className="wallet-request-amount">₹{f(amount)}</strong>
+                  <small className="wallet-request-payout">
+                    Fee: ₹{f(fee)} · {isWithdrawal ? 'Net payout' : 'Net amount'}: ₹{f(netAmount)}
+                  </small>
+                </div>
+                <span className={`wallet-request-status status-${status.className}`}>{status.label}</span>
+                <button
+                  type="button"
+                  className="wallet-request-toggle"
+                  aria-label={`${isExpanded ? 'Hide' : 'Show'} request details`}
+                  aria-expanded={isExpanded}
+                  onClick={() => setExpandedRequestId(isExpanded ? null : request.id)}
+                >
+                  {isExpanded ? '⌃' : '⌄'}
+                </button>
               </div>
-              <span className={`wallet-request-status status-${status.className}`}>{status.label}</span>
+              {isExpanded && (
+                <div className="wallet-request-details">
+                  <div><span>Date</span><b>{hasRequestDate ? requestDate.toLocaleDateString() : '—'}</b></div>
+                  <div><span>Time</span><b>{hasRequestDate ? requestDate.toLocaleTimeString() : '—'}</b></div>
+                  <div><span>Fee</span><b>₹{f(fee)}</b></div>
+                  <div><span>{isWithdrawal ? 'Net payout' : 'Net amount'}</span><b>₹{f(netAmount)}</b></div>
+                  <div><span>Payment details</span><b>{request.upi_id || request.utr || 'No reference'}</b></div>
+                  <div><span>Status</span><b>{status.label}</b></div>
+                </div>
+              )}
             </div>
           )
         })}

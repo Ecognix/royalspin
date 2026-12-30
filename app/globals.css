@@ -315,6 +315,20 @@ main.player-main{width:100%;max-width:520px;min-height:calc(100vh - 60px);margin
 .wallet-deposit-crypto:hover{border-color:#e7e9ef}
 .wallet-channel-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:#fff0f0;color:#ef535b;font-size:22px}
 .wallet-channel-icon svg{width:26px;height:26px}
+.wallet-transfer-logo-stack{position:relative;display:block;width:60px;height:36px;flex:none}
+.wallet-transfer-logo{position:absolute;top:3px;width:30px;height:30px;display:grid;place-items:center;overflow:hidden;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 3px #1f293733}
+.wallet-transfer-logo:nth-child(1){left:0;z-index:1}
+.wallet-transfer-logo:nth-child(2){left:10px;z-index:2}
+.wallet-transfer-logo:nth-child(3){left:20px;z-index:3}
+.wallet-transfer-logo:nth-child(4){left:30px;z-index:4}
+.wallet-transfer-logo img{width:17px;height:17px;object-fit:contain}
+.wallet-transfer-logo--upi{background:#ef535b}
+.wallet-transfer-logo--upi svg{width:26px!important;height:auto!important}
+.wallet-transfer-logo--phonepe{background:#6739b7}
+.wallet-transfer-logo--phonepe img{filter:brightness(0) invert(1)}
+.wallet-transfer-logo--gpay,.wallet-transfer-logo--paytm{background:#fff}
+.wallet-transfer-logo--gpay img{width:24px;height:24px}
+.wallet-transfer-logo--paytm .wallet-paytm-wordmark{font-size:8px;letter-spacing:-.4px}
 .wallet-channel b,.wallet-channel small{display:block}
 .wallet-channel b{font-size:14px}
 .wallet-channel small{margin-top:2px;color:#8a94a5;font-size:11px}
@@ -337,10 +351,17 @@ main.player-main{width:100%;max-width:520px;min-height:calc(100vh - 60px);margin
 .wallet-history-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .wallet-history-heading b{font-size:16px}
 .wallet-history-heading button{padding:7px 10px;background:#fff0f0;color:#e95058;font-size:12px}
-.wallet-request-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #eff0f4}
+.wallet-request-row{padding:12px 0;border-bottom:1px solid #eff0f4}
 .wallet-request-row:last-child{border-bottom:0}
-.wallet-request-row b{display:block;font-size:14px}
-.wallet-request-row small{display:block;margin-top:3px;color:#8390a2;font-size:11px}
+.wallet-request-summary{display:flex;align-items:center;gap:8px}
+.wallet-request-main{min-width:0;flex:1}
+.wallet-request-amount{display:block;color:#273449;font-size:16px;font-weight:700}
+.wallet-request-payout{display:block;margin-top:3px;color:#8390a2;font-size:11px}
+.wallet-request-toggle{width:32px;height:32px;display:grid;place-items:center;flex:none;padding:0;border:1px solid #e6e8ed;border-radius:50%;background:#f8f9fb;color:#657188;font-size:18px;line-height:1}
+.wallet-request-details{display:grid;gap:6px;margin-top:10px;padding:10px;border-radius:10px;background:#f7f8fb}
+.wallet-request-details>div{display:grid;grid-template-columns:82px minmax(0,1fr);align-items:start;gap:8px;font-size:11px}
+.wallet-request-details>div>span{color:#8390a2}
+.wallet-request-details>div>b{min-width:0;color:#39465b;font-size:11px;font-weight:500;overflow-wrap:anywhere}
 .wallet-request-status{flex:none;padding:5px 9px;border-radius:20px;background:#fff0f0;color:#e95058;font-size:11px;font-weight:700;text-transform:capitalize}
 .wallet-request-status.status-completed{background:#e8f6ef;color:#15945b}
 .wallet-request-status.status-pending,.wallet-request-status.status-processing{background:#fff5df;color:#bc7b12}
