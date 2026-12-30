@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { SpinMasterLogo, GameWordmark, GAME_LOGO_SRC } from './SpinMasterLogo'
-import { playArcadeSfx } from './SlotArt'
+import { playArcadeSfx, preloadArcadeSfx } from './SlotArt'
 
 const ARCADE_META = {
   crash: {
@@ -99,6 +99,10 @@ export function ArcadeGameShell({ game, balance, onBack, onWallet, children }) {
   const [ready, setReady] = useState(false)
   const [soundOn, setSoundOn] = useState(true)
   const [infoOpen, setInfoOpen] = useState(false)
+
+  useEffect(() => {
+    preloadArcadeSfx(game)
+  }, [game])
 
   useEffect(() => {
     const onNotif = (e) => {

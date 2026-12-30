@@ -101,6 +101,7 @@ const SOUND_ASSETS = {
 
 const audioPools = new Map()
 const audioStopTimers = new WeakMap()
+const lastArcadeWinAt = new Map()
 
 const SOUND_DURATIONS = {
   spin: 1800,
@@ -112,6 +113,13 @@ const SOUND_DURATIONS = {
   bonus: 1800,
   bet: 700,
   loss: 1200
+}
+
+const ARCADE_SOUND_DURATIONS = {
+  tick: 250,
+  bet: 500,
+  win: 550,
+  loss: 700
 }
 
 const SLOT_SOUND_PROFILES = {
@@ -147,6 +155,34 @@ const ARCADE_SOUND_PROFILES = {
   color: { tick: 'positiveBeep', bet: 'positiveBeep', win: 'payoutDing', loss: 'arcadeClick' }
 }
 
+function preloadSoundAssets(assetKeys) {
+  if (typeof window === 'undefined' || !window.Audio) return
+  for (const assetKey of new Set(assetKeys)) {
+    const src = SOUND_ASSETS[assetKey]
+    if (!src) continue
+    let pool = audioPools.get(assetKey)
+    if (!pool) {
+      pool = [new window.Audio(src)]
+      audioPools.set(assetKey, pool)
+    }
+    const audio = pool[0]
+    if (audio.preload !== 'auto') {
+      audio.preload = 'auto'
+      audio.load()
+    }
+  }
+}
+
+export function preloadSlotSfx(gameKey) {
+  const profile = SLOT_SOUND_PROFILES[gameKey] || SLOT_SOUND_PROFILES.fortune_gems
+  preloadSoundAssets(Object.values(profile))
+}
+
+export function preloadArcadeSfx(gameKey) {
+  const profile = ARCADE_SOUND_PROFILES[gameKey] || ARCADE_SOUND_PROFILES.crash
+  preloadSoundAssets(Object.values(profile))
+}
+
 function playSynthesizedSfx(type) {
   try {
     const ctx = unlockGameAudio()
@@ -177,9 +213,10 @@ function playSoundAsset(assetKey, fallbackType, maxDuration) {
     let audio = pool.find(item => item.paused || item.ended)
     if (!audio) {
       audio = new window.Audio(src)
-      audio.preload = 'none'
+      audio.preload = 'auto'
       pool.push(audio)
       if (pool.length > 4) pool.shift()
+      audio.load()
     }
     const previousTimer = audioStopTimers.get(audio)
     if (previousTimer) window.clearTimeout(previousTimer)
@@ -212,10 +249,16 @@ export function playSlotSfx(type, enabled = true, gameKey = 'fortune_gems') {
 
 export function playArcadeSfx(gameKey, type, enabled = true) {
   if (!enabled) return
+  if (type === 'win') {
+    const now = Date.now()
+    const lastWinAt = lastArcadeWinAt.get(gameKey) || 0
+    if (now - lastWinAt < 1500) return
+    lastArcadeWinAt.set(gameKey, now)
+  }
   const profile = ARCADE_SOUND_PROFILES[gameKey] || ARCADE_SOUND_PROFILES.crash
   const sound = profile[type] || profile.tick
   const fallbackType = type === 'win' ? 'win' : type === 'loss' ? 'stop' : 'tick'
-  playSoundAsset(sound, fallbackType, SOUND_DURATIONS[type])
+  playSoundAsset(sound, fallbackType, ARCADE_SOUND_DURATIONS[type])
 }
 
 // =========================================================================

@@ -35,7 +35,8 @@ import {
   MoneyComingSymbol,
   Strike777Symbol,
   SuperAceCard,
-  playSlotSfx
+  playSlotSfx,
+  preloadSlotSfx
 } from './SlotArt'
 import { SpinMasterLogo } from './SpinMasterLogo'
 
@@ -1347,6 +1348,10 @@ export function SlotExperience({ game, onBack }) {
   const [smallWin, setSmallWin] = useState(null)
   const bigTimerRef = useRef(null)
   const smallTimerRef = useRef(null)
+
+  useEffect(() => {
+    preloadSlotSfx(game)
+  }, [game])
 
   useEffect(() => () => {
     clearTimeout(bigTimerRef.current)
