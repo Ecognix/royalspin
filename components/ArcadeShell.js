@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { SpinMasterLogo, GameWordmark, GAME_LOGO_SRC } from './SpinMasterLogo'
-import { playSlotSfx } from './SlotArt'
+import { playArcadeSfx } from './SlotArt'
 
 const ARCADE_META = {
   crash: {
@@ -104,14 +104,12 @@ export function ArcadeGameShell({ game, balance, onBack, onWallet, children }) {
     const onNotif = (e) => {
       if (!soundOn) return
       const type = e?.detail?.type
-      if (type === 'win') playSlotSfx('win', true)
-      else if (type === 'loss') playSlotSfx('stop', true)
-      else if (type === 'bet') playSlotSfx('tick', true)
+      if (type === 'win' || type === 'loss') playArcadeSfx(game, type, true)
     }
     const onClick = (e) => {
       if (!soundOn) return
       const btn = e.target?.closest?.('button')
-      if (btn && !btn.disabled) playSlotSfx('tick', true)
+      if (btn && !btn.disabled) playArcadeSfx(game, 'tick', true)
     }
     window.addEventListener('rs-notify', onNotif)
     document.addEventListener('pointerdown', onClick, { passive: true })
@@ -119,7 +117,7 @@ export function ArcadeGameShell({ game, balance, onBack, onWallet, children }) {
       window.removeEventListener('rs-notify', onNotif)
       document.removeEventListener('pointerdown', onClick)
     }
-  }, [soundOn])
+  }, [game, soundOn])
 
   useEffect(() => {
     setProgress(0)

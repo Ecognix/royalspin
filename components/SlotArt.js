@@ -1,7 +1,7 @@
 'use client'
 
 // =========================================================================
-// Rich Web Audio synthesizer for slots & arcade games (zero external files)
+// Local sound effects with synthesized fallbacks for restricted browsers.
 // Properly awaits resume() on mobile/desktop so audio is ALWAYS audible!
 // =========================================================================
 let audioCtx = null
@@ -84,8 +84,70 @@ function scheduleSfx(ctx, type) {
   }
 }
 
-export function playSlotSfx(type, enabled = true) {
-  if (!enabled) return
+const SOUND_ASSETS = {
+  slotWheel: '/audio/slot-wheel.wav',
+  randomWheel: '/audio/slot-wheel-random.wav',
+  payoutDing: '/audio/payout-ding.wav',
+  magicalCoin: '/audio/magical-coin.wav',
+  slotWinAlert: '/audio/slot-win-alert.wav',
+  coinsHandling: '/audio/coins-handling.wav',
+  cardFlick: '/audio/card-flick.wav',
+  rouletteBall: '/audio/roulette-ball.wav',
+  arcadeClick: '/audio/arcade-click.wav',
+  positiveBeep: '/audio/positive-beep.wav',
+  gameOver: '/audio/game-over.wav',
+  coinFlutter: '/audio/coin-flutter.wav'
+}
+
+const audioPools = new Map()
+const audioStopTimers = new WeakMap()
+
+const SOUND_DURATIONS = {
+  spin: 1800,
+  stop: 450,
+  tick: 300,
+  cascade: 900,
+  win: 1800,
+  bigwin: 3000,
+  bonus: 1800,
+  bet: 700,
+  loss: 1200
+}
+
+const SLOT_SOUND_PROFILES = {
+  fortune_gems: {
+    spin: 'slotWheel', stop: 'payoutDing', tick: 'arcadeClick',
+    cascade: 'coinsHandling', win: 'magicalCoin', bigwin: 'slotWinAlert'
+  },
+  super_ace: {
+    spin: 'cardFlick', stop: 'arcadeClick', tick: 'payoutDing',
+    cascade: 'magicalCoin', win: 'payoutDing', bigwin: 'slotWinAlert'
+  },
+  fruit_mania: {
+    spin: 'randomWheel', stop: 'coinsHandling', tick: 'coinFlutter',
+    cascade: 'magicalCoin', win: 'magicalCoin', bigwin: 'slotWinAlert'
+  },
+  strike_777: {
+    spin: 'slotWheel', stop: 'payoutDing', tick: 'positiveBeep',
+    cascade: 'coinsHandling', win: 'payoutDing', bigwin: 'slotWinAlert'
+  },
+  money_coming: {
+    spin: 'randomWheel', stop: 'coinFlutter', tick: 'arcadeClick',
+    cascade: 'coinsHandling', win: 'magicalCoin', bigwin: 'slotWinAlert'
+  }
+}
+
+const ARCADE_SOUND_PROFILES = {
+  crash: { tick: 'randomWheel', bet: 'randomWheel', win: 'slotWinAlert', loss: 'gameOver' },
+  dice: { tick: 'rouletteBall', bet: 'rouletteBall', win: 'payoutDing', loss: 'coinsHandling' },
+  mines: { tick: 'arcadeClick', bet: 'arcadeClick', win: 'magicalCoin', loss: 'gameOver' },
+  limbo: { tick: 'slotWheel', bet: 'slotWheel', win: 'slotWinAlert', loss: 'positiveBeep' },
+  keno: { tick: 'cardFlick', bet: 'cardFlick', win: 'payoutDing', loss: 'coinsHandling' },
+  flip: { tick: 'coinFlutter', bet: 'coinFlutter', win: 'magicalCoin', loss: 'gameOver' },
+  color: { tick: 'positiveBeep', bet: 'positiveBeep', win: 'payoutDing', loss: 'arcadeClick' }
+}
+
+function playSynthesizedSfx(type) {
   try {
     const ctx = unlockGameAudio()
     if (!ctx) return
@@ -95,8 +157,65 @@ export function playSlotSfx(type, enabled = true) {
       scheduleSfx(ctx, type)
     }
   } catch {
-    // ignore audio failures on restricted browsers
+    // Audio is optional on browsers that restrict playback.
   }
+}
+
+function playSoundAsset(assetKey, fallbackType, maxDuration) {
+  const src = SOUND_ASSETS[assetKey]
+  if (typeof window === 'undefined' || !src || !window.Audio) {
+    playSynthesizedSfx(fallbackType)
+    return
+  }
+
+  try {
+    let pool = audioPools.get(assetKey)
+    if (!pool) {
+      pool = []
+      audioPools.set(assetKey, pool)
+    }
+    let audio = pool.find(item => item.paused || item.ended)
+    if (!audio) {
+      audio = new window.Audio(src)
+      audio.preload = 'none'
+      pool.push(audio)
+      if (pool.length > 4) pool.shift()
+    }
+    const previousTimer = audioStopTimers.get(audio)
+    if (previousTimer) window.clearTimeout(previousTimer)
+    audio.volume = 0.7
+    if (audio.ended || audio.currentTime > 0) audio.currentTime = 0
+    const playback = audio.play()
+    const limitPlayback = () => {
+      const timer = window.setTimeout(() => {
+        audio.pause()
+        audioStopTimers.delete(audio)
+      }, maxDuration)
+      audioStopTimers.set(audio, timer)
+    }
+    if (playback && typeof playback.catch === 'function') {
+      const request = maxDuration ? playback.then(limitPlayback) : playback
+      request.catch(() => playSynthesizedSfx(fallbackType))
+    } else if (maxDuration) {
+      limitPlayback()
+    }
+  } catch {
+    playSynthesizedSfx(fallbackType)
+  }
+}
+
+export function playSlotSfx(type, enabled = true, gameKey = 'fortune_gems') {
+  if (!enabled) return
+  const profile = SLOT_SOUND_PROFILES[gameKey] || SLOT_SOUND_PROFILES.fortune_gems
+  playSoundAsset(profile[type], type, SOUND_DURATIONS[type])
+}
+
+export function playArcadeSfx(gameKey, type, enabled = true) {
+  if (!enabled) return
+  const profile = ARCADE_SOUND_PROFILES[gameKey] || ARCADE_SOUND_PROFILES.crash
+  const sound = profile[type] || profile.tick
+  const fallbackType = type === 'win' ? 'win' : type === 'loss' ? 'stop' : 'tick'
+  playSoundAsset(sound, fallbackType, SOUND_DURATIONS[type])
 }
 
 // =========================================================================

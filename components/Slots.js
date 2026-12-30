@@ -109,7 +109,10 @@ function BigWinOverlay({ win, bet, onClose }) {
         <span className="slot-bigwin-crown" aria-hidden="true">♛</span>
         <span className="slot-bigwin-tier">{tier}</span>
         <strong className="slot-bigwin-amount">₹{f(displayWin)}</strong>
-        <small className="slot-bigwin-mult">{f(mult)}× BET</small>
+        <div className="slot-bigwin-mult-card">
+          <span>BET MULTIPLIER</span>
+          <strong>{f(mult)}×</strong>
+        </div>
         <button type="button" className="slot-bigwin-skip" onClick={onClose}>Skip ×</button>
       </div>
     </div>
@@ -471,7 +474,7 @@ function FortuneGemsGame({ meta, sound, onOpenInfo, onWinBanner }) {
     setWinCells(new Set())
     setLandedCols([false, false, false, false])
     setRollingCols([true, true, true, true])
-    playSlotSfx('spin', sound)
+    playSlotSfx('spin', sound, meta.key)
 
     const allIds = FG_SYMBOLS.map(s => s.id)
     const multPool = extraBet ? FG_MULT_EXTRA : FG_MULT_STANDARD
@@ -491,7 +494,7 @@ function FortuneGemsGame({ meta, sound, onOpenInfo, onWinBanner }) {
         setGrid(prev => prev.map((row, r) => row.map((v, colIdx) => (colIdx === c ? next.grid[r][c] : v))))
         setRollingCols(prev => prev.map((v, i) => (i === c ? false : v)))
         setLandedCols(prev => prev.map((v, i) => (i === c ? true : v)))
-        playSlotSfx('stop', sound)
+        playSlotSfx('stop', sound, meta.key)
       }, stops[c]))
     }
 
@@ -502,11 +505,11 @@ function FortuneGemsGame({ meta, sound, onOpenInfo, onWinBanner }) {
       setRollingCols([false, false, false, false])
       setLandedCols([false, false, false, true])
       setSpinning(false)
-      playSlotSfx('stop', sound)
+      playSlotSfx('stop', sound, meta.key)
       if (scored.won) {
         setWinCells(new Set(scored.lines.flatMap(l => l.cells)))
         setWinAmount(scored.payout)
-        playSlotSfx(scored.payout >= amount * 10 ? 'bigwin' : 'win', sound)
+        playSlotSfx(scored.payout >= amount * 10 ? 'bigwin' : 'win', sound, meta.key)
         onWinBanner(scored.payout, amount)
       }
       setAutoLeft(prev => (prev > 0 ? prev - 1 : 0))
@@ -682,7 +685,7 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
     setRowDirs(Array.from({ length: 4 }, () => (Math.random() < 0.5 ? 'ltr' : 'rtl')))
     setLandedRows([false, false, false, false])
     setRollingRows([true, true, true, true])
-    playSlotSfx('spin', sound)
+    playSlotSfx('spin', sound, meta.key)
 
     ivRefs.current.forEach(clearInterval)
     timersRef.current.forEach(clearTimeout)
@@ -697,7 +700,7 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
         setGrid(prev => prev.map((row, rowIdx) => (rowIdx === r ? firstGrid[r] : row)))
         setRollingRows(prev => prev.map((v, i) => (i === r ? false : v)))
         setLandedRows(prev => prev.map((v, i) => (i === r ? true : v)))
-        playSlotSfx('stop', sound)
+        playSlotSfx('stop', sound, meta.key)
       }, stops[r]))
     }
 
@@ -722,7 +725,7 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
           runningWin += amount * step.stepWinMult * E('super_ace')
           setWinAmount(Number(runningWin.toFixed(2)))
           setComboText(`COMBO ×${step.comboMult}`)
-          playSlotSfx('cascade', sound)
+          playSlotSfx('cascade', sound, meta.key)
         } else {
           setWinCells(new Set())
         }
@@ -733,7 +736,7 @@ function SuperAceGame({ meta, sound, onOpenInfo, onWinBanner }) {
             setWinAmount(result.payout)
             setWinCells(new Set())
             if (result.won) {
-              playSlotSfx(result.payout >= amount * 10 ? 'bigwin' : 'win', sound)
+              playSlotSfx(result.payout >= amount * 10 ? 'bigwin' : 'win', sound, meta.key)
               onWinBanner(result.payout, amount)
             }
             if (freeSpinsLeft > 0) setFreeSpinsLeft(n => Math.max(0, n - 1))
@@ -859,7 +862,7 @@ function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
   const placeChip = (id) => {
     if (spinning) return
     setBets(prev => ({ ...prev, [id]: Number(prev[id] || 0) + Number(chip) }))
-    playSlotSfx('tick', sound)
+    playSlotSfx('tick', sound, meta.key)
   }
 
   const clearBets = () => {
@@ -884,7 +887,7 @@ function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
     setSpinning(true)
     setLastWin(0)
     setLastHitSymbol(null)
-    playSlotSfx('spin', sound)
+    playSlotSfx('spin', sound, meta.key)
 
     pay('fruit_mania', amount, scored.payout, undefined, {
       slot_title: meta.title,
@@ -898,13 +901,13 @@ function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
     const advance = () => {
       step++
       setActiveTile(prev => (prev + 1) % 24)
-      playSlotSfx('tick', sound)
+      playSlotSfx('tick', sound, meta.key)
       if (step >= totalSteps) {
         setSpinning(false)
         setLastWin(scored.payout)
         setLastHitSymbol(scored.winningSymbol)
         if (scored.won) {
-          playSlotSfx(scored.payout >= amount * 10 ? 'bigwin' : 'win', sound)
+          playSlotSfx(scored.payout >= amount * 10 ? 'bigwin' : 'win', sound, meta.key)
           onWinBanner(scored.payout, amount)
         }
         return
@@ -1057,7 +1060,7 @@ function Strike777Game({ meta, sound, onOpenInfo, onWinBanner }) {
     setWinCells(new Set())
     setLandedCols([false, false, false, false, false])
     setRollingCols([true, true, true, true, true])
-    playSlotSfx('spin', sound)
+    playSlotSfx('spin', sound, meta.key)
 
     timersRef.current.forEach(clearTimeout)
     timersRef.current = []
@@ -1069,13 +1072,13 @@ function Strike777Game({ meta, sound, onOpenInfo, onWinBanner }) {
         setGrid(prev => prev.map((row, r) => row.map((v, colIdx) => (colIdx === c ? finalGrid[r][c] : v))))
         setRollingCols(prev => prev.map((v, i) => (i === c ? false : v)))
         setLandedCols(prev => prev.map((v, i) => (i === c ? true : v)))
-        playSlotSfx('stop', sound)
+        playSlotSfx('stop', sound, meta.key)
         if (c === 4) {
           setSpinning(false)
           if (scored.won) {
             setWinCells(new Set(scored.lines.flatMap(l => l.cells)))
             setWinAmount(scored.payout)
-            playSlotSfx(scored.payout >= amount * 10 ? 'bigwin' : 'win', sound)
+            playSlotSfx(scored.payout >= amount * 10 ? 'bigwin' : 'win', sound, meta.key)
             onWinBanner(scored.payout, amount)
           }
           setAutoLeft(prev => (prev > 0 ? prev - 1 : 0))
@@ -1218,7 +1221,7 @@ function MoneyComingGame({ meta, sound, onOpenInfo, onWinBanner }) {
     setVaultBurst(false)
     setLandedCols([false, false, false, false, false])
     setRollingCols([true, true, true, true, true])
-    playSlotSfx('spin', sound)
+    playSlotSfx('spin', sound, meta.key)
 
     timersRef.current.forEach(clearTimeout)
     timersRef.current = []
@@ -1229,7 +1232,7 @@ function MoneyComingGame({ meta, sound, onOpenInfo, onWinBanner }) {
         setGrid(prev => prev.map((row, r) => row.map((v, colIdx) => (colIdx === c ? next.grid[r][c] : v))))
         setRollingCols(prev => prev.map((v, i) => (i === c ? false : v)))
         setLandedCols(prev => prev.map((v, i) => (i === c ? true : v)))
-        playSlotSfx('stop', sound)
+        playSlotSfx('stop', sound, meta.key)
         if (c === 4) {
           setSpinning(false)
           if (scored.willBurst) {
@@ -1241,7 +1244,7 @@ function MoneyComingGame({ meta, sound, onOpenInfo, onWinBanner }) {
           if (scored.won) {
             setWinCells(new Set(scored.lines.flatMap(l => l.cells)))
             setWinAmount(scored.payout)
-            playSlotSfx(scored.payout >= amount * 10 || scored.willBurst ? 'bigwin' : 'win', sound)
+            playSlotSfx(scored.payout >= amount * 10 || scored.willBurst ? 'bigwin' : 'win', sound, meta.key)
             onWinBanner(scored.payout, amount)
           }
           setAutoLeft(prev => (prev > 0 ? prev - 1 : 0))
@@ -1440,7 +1443,7 @@ export function SlotExperience({ game, onBack }) {
           onToggleSound={() => setSound(s => !s)}
           stopOnBigWin={stopOnBigWin}
           onToggleStopOnBigWin={() => setStopOnBigWin(v => !v)}
-          onTestSound={() => playSlotSfx('bigwin', true)}
+          onTestSound={() => playSlotSfx('bigwin', true, game)}
           onOpenRules={() => setInfoOpen(true)}
           onClose={() => setSettingsOpen(false)}
         />
