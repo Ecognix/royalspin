@@ -347,13 +347,28 @@ main.player-main{width:100%;max-width:520px;min-height:calc(100vh - 60px);margin
 .wallet-submit{width:100%;min-height:50px;margin-top:12px;border-radius:26px;background:linear-gradient(100deg,#ff585f,#ff9285);color:#fff;font-size:16px;font-weight:800}
 .wallet-submit:disabled{background:#d7d9e2;color:#7b8494}
 .wallet-lock{margin:10px 0;padding:12px;border:1px solid #ffd9a8;border-radius:11px;background:#fff9ef;color:#856122;font-size:13px;font-weight:700}
-.wallet-wager-status{margin:10px 0;padding:12px;border:1px solid #ffd9a8;border-radius:11px;background:#fff9ef;color:#856122;font-size:12px}
-.wallet-wager-status.is-unlocked{border-color:#a8e7c1;background:#effcf4;color:#286342}
+.player-shell:not(.admin-shell) .wallet-wager-status{
+  margin:10px 0;
+  padding:12px;
+  border:1px solid rgba(245,183,39,.42) !important;
+  border-radius:11px;
+  background:linear-gradient(145deg,#241b0b,#17171e 72%,#302308) !important;
+  color:#f8e7b0 !important;
+  font-size:12px;
+}
+.player-shell:not(.admin-shell) .wallet-wager-status.is-unlocked{
+  border-color:rgba(74,222,128,.48) !important;
+  background:linear-gradient(145deg,#10251a,#17171e 72%,#12311e) !important;
+  color:#d5f7df !important;
+}
 .wallet-wager-status-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
-.wallet-wager-status-heading strong{font-size:10px;letter-spacing:.5px}
-.wallet-wager-status p{margin:6px 0;color:#6e7a8d}
-.wallet-wager-status small{display:block;margin-top:6px;color:#6e7a8d}
-.wallet-wager-progress{height:6px;overflow:hidden;border-radius:999px;background:#e6e9ef}
+.wallet-wager-status-heading strong{color:#ffd86b;font-size:10px;letter-spacing:.5px}
+.wallet-wager-status.is-unlocked .wallet-wager-status-heading strong{color:#4ade80}
+.player-shell:not(.admin-shell) .wallet-wager-status p,
+.player-shell:not(.admin-shell) .wallet-wager-status small{color:#d4d4dc !important}
+.wallet-wager-status p{margin:6px 0}
+.wallet-wager-status small{display:block;margin-top:6px}
+.wallet-wager-progress{height:6px;overflow:hidden;border-radius:999px;background:#0d0d11;border:1px solid rgba(245,183,39,.22)}
 .wallet-wager-progress span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#f3aa43,#48bd7b);transition:width .2s ease}
 .wallet-withdrawal-total{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px;border-radius:11px;background:#f7f8fb;color:#6e7a8d;font-size:13px}
 .wallet-withdrawal-total b{color:#263247;text-align:right}
