@@ -886,6 +886,9 @@ function FruitManiaGame({ meta, sound, onOpenInfo, onWinBanner }) {
     if (cappedPayout <= 0 && rawScored.payout > 0) {
       targetIdx = makeFruitBoardTarget(false, bets)
       rawScored = evaluateFruitBoardSpin(targetIdx, bets, E('fruit_mania'))
+    } else if (cappedPayout > 0 && rawScored.payout <= 0) {
+      targetIdx = makeFruitBoardTarget(true, bets)
+      rawScored = evaluateFruitBoardSpin(targetIdx, bets, E('fruit_mania'))
     }
     const scored = { ...rawScored, payout: cappedPayout, won: cappedPayout > 0 }
 

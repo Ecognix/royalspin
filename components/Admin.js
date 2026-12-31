@@ -1707,6 +1707,41 @@ function Panel({ onOut }) {
                   />
                   <span>Allow game to run freely (can drop to ₹0 balance; max still capped at Max Profit %)</span>
                 </label>
+
+                <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+                  <label style={{ margin: '0 0 8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <input
+                      type="checkbox"
+                      checked={Boolean(c.milestoneJackpotEnabled)}
+                      onChange={(e) => updateField('milestoneJackpotEnabled', e.target.checked)}
+                    />
+                    <span><b>Slot Bet Milestone Jackpot</b> (separate temporary bonus above normal cap)</span>
+                  </label>
+                  <div className="row">
+                    <div>
+                      <label>Trigger After Slot Bets</label>
+                      <input
+                        type="number"
+                        min="1"
+                        max="500"
+                        step="1"
+                        value={c.milestoneBets ?? 25}
+                        onChange={(e) => updateField('milestoneBets', Math.max(1, Math.round(+e.target.value || 25)))}
+                      />
+                    </div>
+                    <div>
+                      <label>Jackpot Multiplier (× Last Deposit)</label>
+                      <input
+                        type="number"
+                        min="1"
+                        max="100"
+                        step="1"
+                        value={c.milestoneMult ?? 15}
+                        onChange={(e) => updateField('milestoneMult', Math.max(1, +e.target.value || 15))}
+                      />
+                    </div>
+                  </div>
+                </div>
               </div>
 
               <button 
