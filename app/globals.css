@@ -4080,7 +4080,14 @@ b.negative{
 .wager-stats-row div{display:flex;flex-direction:column;gap:2px}
 .wager-stats-row small{font-size:11px;color:#d4d4dc}
 .wager-stats-row b{font-size:15px;font-weight:600;color:#fff}
-.wager-note-card b{display:block;font-size:14px;color:#ffe07a;margin-bottom:4px}
+.player-shell:not(.admin-shell) .wager-page .wager-hero,
+.player-shell:not(.admin-shell) .wager-page .wager-note-card{
+  background:linear-gradient(145deg,#211a0d 0%,#17171e 72%,#352608 145%) !important;
+  border:1px solid rgba(245,183,39,.32) !important;
+  color:#f4f4f5 !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.4) !important;
+}
+.wager-note-card b{display:block;font-size:14px;color:#ffe07a !important;margin-bottom:4px}
 .wager-note-card p{margin:0;color:#e5e7eb !important}
 
 /* Bonus Page v2 */
