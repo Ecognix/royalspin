@@ -606,7 +606,7 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
               ? 'Submitting...'
               : wagerRemaining > 0
               ? '🔒 Withdrawal locked'
-              : withdrawalAmount > 0 ? `Request withdrawal · ₹${f(withdrawalAmount)}` : 'Request withdrawal'}
+              : 'Request withdrawal'}
           </button>
         </div>
       )}
