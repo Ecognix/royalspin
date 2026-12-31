@@ -3,8 +3,7 @@
 import { useEffect, useState } from 'react'
 import {
   useDB, adminLogin, toast, f, addtx, supabase, updateConfig,
-  DEPOSIT_APPROVAL_BONUS_PERCENT, DEPOSIT_WAGER_MULTIPLIER, REFERRAL_REWARD_PERCENT,
-  calculateWithdrawalFee
+  DEPOSIT_APPROVAL_BONUS_PERCENT, DEPOSIT_WAGER_MULTIPLIER, REFERRAL_REWARD_PERCENT
 } from '../lib/supabase-db'
 import { GAMES } from './meta'
 import { Notifications } from './App'
@@ -964,7 +963,7 @@ function Panel({ onOut }) {
           }
           if (isDeposit) {
             updates.bonus_balance = bonusBalance + depositBonus
-            updates.bonus_needed = wagerRemaining + reqAmount * DEPOSIT_WAGER_MULTIPLIER
+            updates.bonus_needed = Number((wagerRemaining + reqAmount * DEPOSIT_WAGER_MULTIPLIER).toFixed(2))
           }
 
           let balanceQuery = supabase
@@ -1096,10 +1095,6 @@ function Panel({ onOut }) {
         status: newStatus,
         updated_at: new Date().toISOString()
       }
-      if (isWithdraw && !ok) {
-        finalRequestUpdate.withdrawal_fee = 0
-        finalRequestUpdate.payout_amount = 0
-      }
       const { data: finalizedRequest, error: statusError } = await supabase
         .from('requests')
         .update(finalRequestUpdate)
@@ -1119,9 +1114,7 @@ function Panel({ onOut }) {
       } else if (isWithdraw && !ok) {
         toast(followUpWarning || ('Withdrawal rejected & ₹' + f(reqAmount) + ' refunded'))
       } else if (isWithdraw && ok) {
-        const withdrawalFee = Number(r.withdrawal_fee ?? calculateWithdrawalFee(reqAmount))
-        const payoutAmount = Number(r.payout_amount ?? (reqAmount - withdrawalFee))
-        toast(`Withdrawal approved · pay ₹${f(payoutAmount)} after ₹${f(withdrawalFee)} platform fee`)
+        toast(`Withdrawal approved · pay ₹${f(reqAmount)}`)
       } else {
         toast('Deposit rejected')
       }
@@ -1285,11 +1278,6 @@ function Panel({ onOut }) {
     const userPhone = r.users?.phone || usersList.find(x => x.id === r.user_id)?.phone || 'Unknown'
     const userBal = r.users?.balance ?? usersList.find(x => x.id === r.user_id)?.balance ?? 0
     const userName = r.users?.name || usersList.find(x => x.id === r.user_id)?.name
-    const withdrawalFee = Number(r.withdrawal_fee || 0)
-    const payoutAmount = status === 'rejected'
-      ? null
-      : Number(r.payout_amount || (Number(r.amount || 0) - withdrawalFee))
-
     const badgeColor = isApproved ? 'var(--ac)' : isPending || isProcessing ? '#f59e0b' : 'var(--bad)'
     const badgeBg = isApproved ? '#2ee67a22' : isPending || isProcessing ? '#f59e0b22' : '#ff5a5a22'
 
@@ -1343,7 +1331,7 @@ function Panel({ onOut }) {
               </div>
               {!isDep && (
                 <div className="small" style={{ color: 'var(--mut)', fontSize: 10 }}>
-                  Fee ₹{f(withdrawalFee)} · Pay {payoutAmount == null ? '—' : `₹${f(payoutAmount)}`}
+                  Pay ₹{f(r.amount)}
                 </div>
               )}
               <span style={{ 
@@ -1420,16 +1408,10 @@ function Panel({ onOut }) {
                 <div style={{ fontWeight: 700 }}>₹{f(userBal)}</div>
               </div>
               {!isDep && (
-                <>
-                  <div>
-                    <span className="small" style={{ color: 'var(--mut)' }}>Platform Fee</span>
-                    <div style={{ fontWeight: 700 }}>₹{f(withdrawalFee)}</div>
-                  </div>
-                  <div>
-                    <span className="small" style={{ color: 'var(--mut)' }}>Net Payout</span>
-                    <div style={{ fontWeight: 700 }}>{payoutAmount == null ? '—' : `₹${f(payoutAmount)}`}</div>
-                  </div>
-                </>
+                <div>
+                  <span className="small" style={{ color: 'var(--mut)' }}>Payout</span>
+                  <div style={{ fontWeight: 700 }}>₹{f(r.amount)}</div>
+                </div>
               )}
               <div>
                 <span className="small" style={{ color: 'var(--mut)' }}>{isDep ? 'UTR / Txn Ref' : 'Withdrawal UPI / Details'}</span>

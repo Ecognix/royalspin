@@ -5,7 +5,7 @@ import { QRCodeSVG } from 'qrcode.react'
 import { 
   db, useDB, toast, f, createRequest, refreshUser, changePassword,
   supabase, REFERRAL_REWARD_PERCENT, DEPOSIT_APPROVAL_BONUS_PERCENT,
-  DEPOSIT_WAGER_MULTIPLIER, calculateWithdrawalFee, WITHDRAWAL_FEE_PERCENT, MIN_WITHDRAWAL_AMOUNT
+  DEPOSIT_WAGER_MULTIPLIER, MIN_WITHDRAWAL_AMOUNT
 } from '../lib/supabase-db'
 import { GAMES } from './meta'
 import { SpinMasterLogo, GameWordmark } from './SpinMasterLogo'
@@ -110,6 +110,12 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
   const [submittingWithdraw, setSubmittingWithdraw] = useState(false)
   const D = useDB()
   const lockWithdrawUpi = D?.cfg?.lockWithdrawUpi !== false
+  const wagerRemaining = Math.max(0, Number(db().users?.[me]?.bonus_needed ?? u.bonus_needed ?? 0))
+  const depositWagerTarget = useMemo(() => requests
+    .filter(request => String(request.type || '').toLowerCase() === 'deposit' && String(request.status || '').toLowerCase() === 'approved')
+    .reduce((total, request) => total + Number(request.amount || 0) * DEPOSIT_WAGER_MULTIPLIER, 0), [requests])
+  const wagerTarget = Math.max(depositWagerTarget, wagerRemaining)
+  const wagerCompleted = Math.max(0, wagerTarget - wagerRemaining)
 
   useEffect(() => {
     if (depositStep !== 'pay') return
@@ -215,8 +221,6 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
   const link = `upi://pay?pa=${encodeURIComponent(activeUpiId)}&pn=SpinMaster123&am=${dq}&cu=INR`
   const activeMethod = DEPOSIT_METHODS.find(method => method.id === selectedDepositMethod) || DEPOSIT_METHODS[0]
   const withdrawalAmount = Math.max(0, Number(wa) || 0)
-  const withdrawalFee = calculateWithdrawalFee(withdrawalAmount)
-  const withdrawalPayout = Number((withdrawalAmount - withdrawalFee).toFixed(2))
 
   function getDepositAddress(methodId) {
     if (methodId === 'upi') return pickRandomUpi(upiPoolRaw)
@@ -269,8 +273,8 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
   async function wsub() {
     if (submittingWithdraw) return
     const a = Number((Math.round((Number(wa) || 0) * 100) / 100).toFixed(2))
-    if (Number(u.bonus_needed || 0) > 0) {
-      return toast('Wager ₹' + f(u.bonus_needed) + ' more before withdrawing')
+    if (wagerRemaining > 0) {
+      return toast('Wager ₹' + f(wagerRemaining) + ' more before withdrawing')
     }
     if (a < MIN_WITHDRAWAL_AMOUNT) return toast('Minimum withdrawal is ₹' + f(MIN_WITHDRAWAL_AMOUNT))
     if (a > u.balance) return toast('Check withdrawal amount')
@@ -299,7 +303,7 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
         setBankIfsc('')
         setBankHolder('')
       }
-      toast(`Withdrawal requested: ₹${f(a)} · ₹${f(withdrawalFee)} fee · ₹${f(withdrawalPayout)} payout`)
+      toast(`Withdrawal requested: ₹${f(a)}`)
       await refreshUser()
       fetchData()
     } finally {
@@ -529,9 +533,17 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
         <div className="wallet-section">
           <h2>Withdraw funds</h2>
           <p>Choose where you want to receive your withdrawal.</p>
-          {Number(u.bonus_needed || 0) > 0 && (
-            <div className="wallet-lock">🔒 Withdrawals are locked</div>
-          )}
+          <div className={`wallet-wager-status${wagerRemaining > 0 ? ' is-locked' : ' is-unlocked'}`} role="status">
+            <div className="wallet-wager-status-heading">
+              <b>{wagerRemaining > 0 ? 'Withdrawal wager remaining' : 'Withdrawal wager complete'}</b>
+              <strong>{wagerRemaining > 0 ? 'LOCKED' : 'UNLOCKED'}</strong>
+            </div>
+            <p>Requirement: {DEPOSIT_WAGER_MULTIPLIER}× approved deposits · ₹{f(wagerTarget)} total</p>
+            <div className="wallet-wager-progress" aria-label={`${f(wagerCompleted)} of ${f(wagerTarget)} wagered`}>
+              <span style={{ width: `${wagerTarget > 0 ? Math.min(100, (wagerCompleted / wagerTarget) * 100) : 100}%` }} />
+            </div>
+            <small>Wagered ₹{f(wagerCompleted)} · Remaining ₹{f(wagerRemaining)}</small>
+          </div>
           {isWithdrawLockedToAccount && (
             <div className="wallet-lock" style={{ marginBottom: 10 }}>
               🔒 Locked withdrawal account: <b>{lockedWithdrawRef}</b>
@@ -582,20 +594,19 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
           </div>
           <input type="number" min={MIN_WITHDRAWAL_AMOUNT} value={wa} onChange={(e) => setWa(e.target.value)} placeholder={`Minimum ₹${MIN_WITHDRAWAL_AMOUNT}`} />
           <p style={{ marginTop: 8, fontSize: 12 }}>Minimum withdrawal: ₹{f(MIN_WITHDRAWAL_AMOUNT)}</p>
-          <div className="wallet-withdrawal-fee">
-            <span>Platform fee ({WITHDRAWAL_FEE_PERCENT}%)</span><b>₹{f(withdrawalFee)}</b>
-            <span>You will receive</span><b>₹{f(withdrawalPayout)}</b>
+          <div className="wallet-withdrawal-total">
+            <span>You will receive</span><b>₹{f(withdrawalAmount)}</b>
           </div>
           <button
             className="wallet-submit"
             onClick={wsub}
-            disabled={Number(u.bonus_needed || 0) > 0 || submittingWithdraw}
+            disabled={wagerRemaining > 0 || submittingWithdraw}
           >
             {submittingWithdraw
               ? 'Submitting...'
-              : Number(u.bonus_needed || 0) > 0
+              : wagerRemaining > 0
               ? '🔒 Withdrawal locked'
-              : withdrawalAmount > 0 ? `Request withdrawal · ₹${f(withdrawalPayout)} net` : 'Request withdrawal'}
+              : withdrawalAmount > 0 ? `Request withdrawal · ₹${f(withdrawalAmount)}` : 'Request withdrawal'}
           </button>
         </div>
       )}
@@ -609,12 +620,7 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
           const status = playerRequestStatus(request.status)
           const isWithdrawal = String(request.type || '').toLowerCase() === 'withdraw'
           const amount = Number(request.amount || 0)
-          const fee = isWithdrawal
-            ? Number(request.withdrawal_fee ?? calculateWithdrawalFee(amount))
-            : 0
-          const netAmount = isWithdrawal
-            ? Number(request.payout_amount ?? (amount - fee))
-            : amount
+          const netAmount = amount
           const requestDate = request.created_at ? new Date(request.created_at) : null
           const hasRequestDate = Boolean(requestDate && Number.isFinite(requestDate.getTime()))
           const dateLabel = hasRequestDate ? requestDate.toLocaleDateString() : '—'
@@ -626,7 +632,7 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
                   <strong className="wallet-request-amount">₹{f(amount)}</strong>
                   <div className="wallet-request-preview-meta">
                     <span><small>Date</small><b>{dateLabel}</b></span>
-                    <span><small>Platform fee</small><b>₹{f(fee)}</b></span>
+                    <span><small>{isWithdrawal ? 'Payout' : 'Amount'}</small><b>₹{f(amount)}</b></span>
                   </div>
                 </div>
                 <span className={`wallet-request-status status-${status.className}`}>{status.label}</span>
@@ -1071,9 +1077,6 @@ export function ActivityHistory({ u, initialTab = 'bets' }) {
               </div>
               <div className="history-record-details">
                 <div><span>Detail</span><b>{row.upi_id || 'No reference provided'}</b></div>
-                {tab === 'withdraw' && Number(row.withdrawal_fee || 0) > 0 && (
-                  <div><span>Platform fee</span><b>₹{f(row.withdrawal_fee)} · payout ₹{f(row.payout_amount)}</b></div>
-                )}
                 <div><span>Time</span><b>{new Date(row.created_at).toLocaleString()}</b></div>
                 <div><span>Status</span><b className={`history-status status-${status.className}`}>{status.label}</b></div>
               </div>
@@ -1941,15 +1944,13 @@ export function NotificationCenter({ u, announcements = [], initialTab = 'notifi
       const type = String(request.type).toLowerCase()
       const status = String(request.status).toLowerCase()
       const amount = Number(request.amount || 0)
-      const fee = Number(request.withdrawal_fee || 0)
-      const payout = Number(request.payout_amount || (amount - fee))
       const isDeposit = type === 'deposit'
       const statusLabel = status === 'approved' ? 'completed' : status
       const heading = `${isDeposit ? 'Deposit' : 'Withdrawal'} ${statusLabel}`
       const body = status === 'approved'
         ? isDeposit
         ? `Your deposit of ₹${f(amount)} was completed.`
-        : `Your withdrawal of ₹${f(amount)} was completed. ₹${f(fee)} platform fee; ₹${f(payout)} paid.`
+        : `Your withdrawal of ₹${f(amount)} was completed.`
         : `Your ${isDeposit ? 'deposit' : 'withdrawal'} request for ₹${f(amount)} was rejected.`
       return { id: `request-${request.id}`, heading, body, created_at: request.updated_at || request.created_at }
     })
