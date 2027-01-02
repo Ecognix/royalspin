@@ -1289,16 +1289,6 @@ function Main() {
             </div>
           </section>
 
-          <section className="home-section">
-            <div className="home-section-heading home-section-heading-with-actions">
-              <h3>Originals</h3>
-              <button type="button" className="home-view-more" onClick={() => go('all-games')}>View more <span aria-hidden="true">→</span></button>
-            </div>
-            <div className="home-game-grid">
-              {mainGames.map((item, index) => <HomeGameCard key={item.gameKey || item.image + index} item={item} cfg={cfg} onOpen={openGame} />)}
-            </div>
-          </section>
-
           <section className="home-section jili-showcase-section">
             <div className="home-section-heading home-section-heading-with-actions">
               <h3 className="slots-section-title"><span className="slots-crown-pill">JILI</span>Games</h3>
@@ -1308,6 +1298,16 @@ function Main() {
               {JILI_HOME_GAMES.map((item) => (
                 <HomeGameCard key={item.label} item={item} cfg={cfg} onOpen={openGame} variant="jili-home-card" hideLabel />
               ))}
+            </div>
+          </section>
+
+          <section className="home-section">
+            <div className="home-section-heading home-section-heading-with-actions">
+              <h3>Originals</h3>
+              <button type="button" className="home-view-more" onClick={() => go('all-games')}>View more <span aria-hidden="true">→</span></button>
+            </div>
+            <div className="home-game-grid">
+              {mainGames.map((item, index) => <HomeGameCard key={item.gameKey || item.image + index} item={item} cfg={cfg} onOpen={openGame} />)}
             </div>
           </section>
 
