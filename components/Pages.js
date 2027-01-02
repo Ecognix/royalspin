@@ -514,7 +514,7 @@ export function Wallet({ u, me, initialTab = 'd', onSupport }) {
                     <button type="button" onClick={() => setShowBackWarn(false)} aria-label="Close">×</button>
                   </div>
                   <div className="slot-modal-body">
-                    <p style={{ marginTop: 0, color: '#f3f4f6' }}>
+                    <p style={{ marginTop: 0, color: '#475569' }}>
                       You have not submitted your <b className="wallet-gold-inline">12-digit UTR</b> yet. If you already completed the UPI payment, please stay and enter the UTR so your deposit is not delayed.
                     </p>
                     <div className="wallet-warn-actions">

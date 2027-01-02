@@ -985,9 +985,9 @@ function Main() {
 
   if (me && !u) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, background: '#0d0d11' }}>
+      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, background: '#f7f8ff' }}>
         <SpinMasterLogo size="md" centered />
-        <div style={{ color: '#d8d8e2', fontSize: 13 }}>Loading account...</div>
+        <div style={{ color: '#768096', fontSize: 13 }}>Loading account...</div>
       </div>
     )
   }
@@ -1063,11 +1063,11 @@ function Main() {
   }
   if (view === 'game' && game === 'color') {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, padding: 24, background: '#0d0d11', color: '#fff', textAlign: 'center' }}>
+      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, padding: 24, background: '#f7f8ff', color: '#1e2637', textAlign: 'center' }}>
         <img src="/games/logos/color-logo.svg" alt="WIN GO" style={{ maxWidth: 200, maxHeight: 72, objectFit: 'contain' }} />
-        <h2 style={{ margin: 0, fontSize: 22, color: '#f5c542', letterSpacing: 1 }}>COMING SOON</h2>
-        <p style={{ margin: 0, color: '#d4d4dc', fontSize: 13 }}>Win Go is temporarily unavailable and will be back shortly.</p>
-        <button type="button" className="p" style={{ minWidth: 160 }} onClick={() => go('home', null)}>← Back to Home</button>
+        <h2 style={{ margin: 0, fontSize: 22, color: '#f95959', letterSpacing: 1 }}>COMING SOON</h2>
+        <p style={{ margin: 0, color: '#768096', fontSize: 13 }}>Win Go is temporarily unavailable and will be back shortly.</p>
+        <button type="button" className="p" style={{ minWidth: 160, background: 'linear-gradient(90deg, #f95959, #ff7a74)', color: '#fff' }} onClick={() => go('home', null)}>← Back to Home</button>
       </div>
     )
   }

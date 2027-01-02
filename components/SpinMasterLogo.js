@@ -15,7 +15,7 @@ export function SpinMasterLogo({ size = 'md', centered = false }) {
         <span className="sm-word-master">MASTER</span>
       </div>
 
-      {/* Miniature luxury golden slot-machine 1-2-3 graphic */}
+      {/* Miniature 91club-style red & silver slot-machine 1-2-3 graphic */}
       <svg
         className="sm-slot-svg"
         viewBox="0 0 180 48"
@@ -25,17 +25,17 @@ export function SpinMasterLogo({ size = 'md', centered = false }) {
       >
         <defs>
           <linearGradient id="smGoldFrame" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#fff7bd" />
-            <stop offset="40%" stopColor="#f5b727" />
-            <stop offset="78%" stopColor="#a66300" />
-            <stop offset="100%" stopColor="#ffe27a" />
+            <stop offset="0%" stopColor="#ff8a8a" />
+            <stop offset="40%" stopColor="#f95959" />
+            <stop offset="82%" stopColor="#b91c1c" />
+            <stop offset="100%" stopColor="#ff7b75" />
           </linearGradient>
           <linearGradient id="smDrumBg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#94a3b8" />
+            <stop offset="0%" stopColor="#cbd5e1" />
             <stop offset="22%" stopColor="#ffffff" />
             <stop offset="50%" stopColor="#ffffff" />
-            <stop offset="78%" stopColor="#e2e8f0" />
-            <stop offset="100%" stopColor="#64748b" />
+            <stop offset="78%" stopColor="#f1f5f9" />
+            <stop offset="100%" stopColor="#94a3b8" />
           </linearGradient>
           <linearGradient id="smLever" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor="#cbd5e1" />
@@ -51,24 +51,24 @@ export function SpinMasterLogo({ size = 'md', centered = false }) {
 
         {/* Slot lever on the right */}
         <path d="M150 26 L160 26 L164 13" fill="none" stroke="url(#smLever)" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="164" cy="10" r="6" fill="url(#smKnob)" stroke="#ffd66b" strokeWidth="1.5" />
+        <circle cx="164" cy="10" r="6" fill="url(#smKnob)" stroke="#ffffff" strokeWidth="1.5" />
 
-        {/* Outer metallic gold cabinet */}
-        <rect x="14" y="4" width="138" height="40" rx="11" fill="url(#smGoldFrame)" stroke="#3d1e00" strokeWidth="2.5" />
-        {/* Inner dark obsidian recess */}
-        <rect x="20" y="9" width="126" height="30" rx="7" fill="#0d0d12" stroke="#ffe580" strokeWidth="1.2" />
+        {/* Outer metallic red cabinet */}
+        <rect x="14" y="4" width="138" height="40" rx="11" fill="url(#smGoldFrame)" stroke="#7f1d1d" strokeWidth="2.2" />
+        {/* Inner deep crimson recess */}
+        <rect x="20" y="9" width="126" height="30" rx="7" fill="#2b090c" stroke="#fecaca" strokeWidth="1.2" />
 
         {/* Top LED indicator studs */}
-        <circle cx="32" cy="6.5" r="1.4" fill="#fff9c4" />
-        <circle cx="58" cy="6.5" r="1.4" fill="#fff9c4" />
-        <circle cx="83" cy="6.5" r="1.4" fill="#fff9c4" />
-        <circle cx="108" cy="6.5" r="1.4" fill="#fff9c4" />
-        <circle cx="134" cy="6.5" r="1.4" fill="#fff9c4" />
+        <circle cx="32" cy="6.5" r="1.4" fill="#ffffff" />
+        <circle cx="58" cy="6.5" r="1.4" fill="#ffffff" />
+        <circle cx="83" cy="6.5" r="1.4" fill="#ffffff" />
+        <circle cx="108" cy="6.5" r="1.4" fill="#ffffff" />
+        <circle cx="134" cy="6.5" r="1.4" fill="#ffffff" />
 
         {/* 3 cylindrical curved white reels */}
-        <rect x="25" y="12" width="36" height="24" rx="4" fill="url(#smDrumBg)" stroke="#334155" strokeWidth="1" />
-        <rect x="65" y="12" width="36" height="24" rx="4" fill="url(#smDrumBg)" stroke="#334155" strokeWidth="1" />
-        <rect x="105" y="12" width="36" height="24" rx="4" fill="url(#smDrumBg)" stroke="#334155" strokeWidth="1" />
+        <rect x="25" y="12" width="36" height="24" rx="4" fill="url(#smDrumBg)" stroke="#94a3b8" strokeWidth="1" />
+        <rect x="65" y="12" width="36" height="24" rx="4" fill="url(#smDrumBg)" stroke="#94a3b8" strokeWidth="1" />
+        <rect x="105" y="12" width="36" height="24" rx="4" fill="url(#smDrumBg)" stroke="#94a3b8" strokeWidth="1" />
 
         {/* Reel numbers 1 · 2 · 3 */}
         <text x="43" y="31" textAnchor="middle" fontFamily="Georgia,serif" fontSize="22" fontWeight="900" fill="#e11d48" stroke="#4c0519" strokeWidth="1" paintOrder="stroke">1</text>
@@ -76,10 +76,10 @@ export function SpinMasterLogo({ size = 'md', centered = false }) {
         <text x="123" y="31" textAnchor="middle" fontFamily="Georgia,serif" fontSize="22" fontWeight="900" fill="#1d4ed8" stroke="#1e3a8a" strokeWidth="1" paintOrder="stroke">3</text>
 
         {/* Glass shine bar */}
-        <rect x="25" y="13" width="116" height="5" rx="2.5" fill="#ffffff" opacity="0.4" />
-        {/* Thin golden payline indicator */}
-        <line x1="20" y1="24" x2="25" y2="24" stroke="#ffd04d" strokeWidth="2.5" />
-        <line x1="141" y1="24" x2="146" y2="24" stroke="#ffd04d" strokeWidth="2.5" />
+        <rect x="25" y="13" width="116" height="5" rx="2.5" fill="#ffffff" opacity="0.45" />
+        {/* Thin white/coral payline indicator */}
+        <line x1="20" y1="24" x2="25" y2="24" stroke="#fca5a5" strokeWidth="2.5" />
+        <line x1="141" y1="24" x2="146" y2="24" stroke="#fca5a5" strokeWidth="2.5" />
       </svg>
     </div>
   )

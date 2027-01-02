@@ -4568,3 +4568,747 @@ body{
   padding:0 !important;
   line-height:1 !important;
 }
+
+
+/* =========================================================================
+   91CLUB-INSPIRED WHITE & RED THEME OVERRIDE
+   (Preserves dark .admin-shell and per-game slot/arcade visuals)
+   ========================================================================= */
+
+/* 1. Brand Logo Wordmark (Dark/Red on light surfaces, White on red/dark surfaces) */
+.sm-word-spin{
+  color:#1e2637;
+  text-shadow:none;
+}
+.sm-word-master{
+  background:linear-gradient(180deg,#ff6b6b 0%,#f95959 55%,#d92d3a 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:none;
+}
+.sm-site-splash .sm-word-spin,
+.auth-brand .sm-word-spin,
+.rewards-hero .sm-word-spin,
+.agency-hero .sm-word-spin,
+.support-header .sm-word-spin,
+.slot-splash .sm-word-spin,
+.arcade-slot-splash .sm-word-spin{
+  color:#ffffff;
+  text-shadow:0 2px 6px rgba(0,0,0,.22);
+}
+.sm-site-splash .sm-word-master,
+.auth-brand .sm-word-master,
+.rewards-hero .sm-word-master,
+.agency-hero .sm-word-master,
+.support-header .sm-word-master,
+.slot-splash .sm-word-master,
+.arcade-slot-splash .sm-word-master{
+  background:linear-gradient(180deg,#ffffff 0%,#ffe4e6 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 1px 4px rgba(0,0,0,.2));
+}
+.sm-slot-svg{filter:drop-shadow(0 2px 6px rgba(30,38,55,.16))}
+
+/* 2. Website Startup Splash (91club Vibrant Red & White) */
+.sm-site-splash{
+  background:linear-gradient(160deg,#ff6b6b 0%,#f95959 48%,#d92d3a 100%) !important;
+  color:#ffffff !important;
+}
+.sm-site-splash-glow{
+  background:radial-gradient(circle,rgba(255,255,255,.24),transparent 70%) !important;
+}
+.sm-site-splash-tagline{color:#fff5f5 !important}
+.sm-site-splash-bar{
+  border:2px solid rgba(255,255,255,.88) !important;
+  background:rgba(127,29,29,.35) !important;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.25) !important;
+}
+.sm-site-splash-fill{
+  background:linear-gradient(90deg,#ffffff,#ffe4e6,#ffffff) !important;
+  box-shadow:0 0 12px rgba(255,255,255,.65) !important;
+}
+.sm-site-splash-pct{color:#ffffff !important}
+
+/* 3. Player Shell Base Palette */
+body:has(.player-shell){
+  background:linear-gradient(180deg,#f1f3f8 0%,#e5e8f0 100%) !important;
+}
+.player-shell:not(.admin-shell){
+  --bg:#f7f8ff;
+  --c1:#ffffff;
+  --c2:#f2f4f8;
+  --tx:#1e2637;
+  --mut:#768096;
+  --ac:#f95959;
+  --bad:#ef4444;
+  --win:#18b660;
+  --ln:#e6e8f0;
+  background:#f7f8ff !important;
+  color:#1e2637 !important;
+  box-shadow:0 0 42px rgba(30,38,55,.09) !important;
+}
+
+/* 4. Header & Wallet Pill */
+.player-shell:not(.admin-shell) .player-header{
+  background:#ffffff !important;
+  border-bottom:1px solid #eceef4 !important;
+  box-shadow:0 2px 10px rgba(30,38,55,.05) !important;
+  color:#1e2637 !important;
+}
+.player-shell:not(.admin-shell) .player-header .logo{color:#1e2637 !important}
+.player-shell:not(.admin-shell) .player-balance{
+  border:1.5px solid #ffd5d5 !important;
+  background:#fff5f5 !important;
+  color:#1e2637 !important;
+  box-shadow:0 2px 8px rgba(249,89,89,.1) !important;
+}
+.player-shell:not(.admin-shell) .wallet-pill-icon{
+  background:linear-gradient(135deg,#ff7a74,#f95959) !important;
+  color:#ffffff !important;
+}
+.player-shell:not(.admin-shell) .wallet-pill-amount{
+  color:#1e2637 !important;
+}
+.player-shell:not(.admin-shell) .wallet-pill-plus{
+  background:linear-gradient(180deg,#ff7a74,#f95959) !important;
+  color:#ffffff !important;
+}
+.player-shell:not(.admin-shell) .player-account-button{
+  background:#fff0f0 !important;
+  border:1.5px solid #ffd5d5 !important;
+  color:#f95959 !important;
+}
+
+/* 5. Bottom Navigation Bar */
+.player-nav.sm-floating-nav{
+  border-top:1px solid #eceef4 !important;
+  background:#ffffff !important;
+  box-shadow:0 -4px 16px rgba(30,38,55,.06) !important;
+}
+.player-shell:not(.admin-shell) .player-nav.sm-floating-nav button:not(.active):not(.nav-center-home){
+  color:#7c8798 !important;
+}
+.player-nav.sm-floating-nav button.active{
+  color:#f95959 !important;
+}
+.player-nav.sm-floating-nav button.nav-center-home{
+  color:#f95959 !important;
+}
+.player-nav.sm-floating-nav button.nav-center-home>span,
+.player-nav.sm-floating-nav button.nav-center-home.active>span{
+  background:linear-gradient(180deg,#ff7b75 0%,#f95959 100%) !important;
+  color:#ffffff !important;
+  border:2px solid #ffffff !important;
+  box-shadow:0 4px 14px rgba(249,89,89,.36) !important;
+}
+
+/* 6. Headings, Cards & Surfaces */
+.player-shell:not(.admin-shell) .player-main h3,
+.player-shell:not(.admin-shell) .all-games-title h2,
+.player-shell:not(.admin-shell) .page-title h2{
+  color:#1e2637 !important;
+}
+.player-shell:not(.admin-shell) .card,
+.player-shell:not(.admin-shell) .account-section,
+.player-shell:not(.admin-shell) .account-shortcuts,
+.player-shell:not(.admin-shell) .account-history-grid button,
+.player-shell:not(.admin-shell) .account-systems button,
+.player-shell:not(.admin-shell) .activity-tabs,
+.player-shell:not(.admin-shell) .history-record,
+.player-shell:not(.admin-shell) .wallet-section,
+.player-shell:not(.admin-shell) .activity-list,
+.player-shell:not(.admin-shell) .rewards-shortcuts,
+.player-shell:not(.admin-shell) .rewards-shortcuts.sm-rewards-grid,
+.player-shell:not(.admin-shell) .reward-feature,
+.player-shell:not(.admin-shell) .agency-summary,
+.player-shell:not(.admin-shell) .agency-menu,
+.player-shell:not(.admin-shell) .agency-invite,
+.player-shell:not(.admin-shell) .agency-stat,
+.player-shell:not(.admin-shell) .statistics-games,
+.player-shell:not(.admin-shell) .statistics-game,
+.player-shell:not(.admin-shell) .statistics-total,
+.player-shell:not(.admin-shell) .profile-kpi-card,
+.player-shell:not(.admin-shell) .profile-pnl-card,
+.player-shell:not(.admin-shell) .profile-info-card,
+.player-shell:not(.admin-shell) .wager-note-card,
+.player-shell:not(.admin-shell) .notification-card,
+.player-shell:not(.admin-shell) .notification-tabs,
+.player-shell:not(.admin-shell) .bonus-claim-card,
+.player-shell:not(.admin-shell) .wallet-qr-box,
+.player-shell:not(.admin-shell) .wallet-instructions,
+.player-shell:not(.admin-shell) .wallet-lock,
+.player-shell:not(.admin-shell) .game-statistics-title>button,
+.player-shell:not(.admin-shell) .dice-stage,
+.player-shell:not(.admin-shell) .promotion-grid button,
+.player-shell:not(.admin-shell) .page-title button,
+.player-shell:not(.admin-shell) .activity-pagination button{
+  background:#ffffff !important;
+  color:#1e2637 !important;
+  border:1px solid #eceef4 !important;
+  box-shadow:0 2px 10px rgba(30,38,55,.05) !important;
+}
+
+/* 7. Muted Text & Secondary Labels */
+.player-shell:not(.admin-shell) .card .small,
+.player-shell:not(.admin-shell) .small,
+.player-shell:not(.admin-shell) label,
+.player-shell:not(.admin-shell) .page-title p,
+.player-shell:not(.admin-shell) .account-list-row small,
+.player-shell:not(.admin-shell) .account-history-grid button small,
+.player-shell:not(.admin-shell) .account-balance span,
+.player-shell:not(.admin-shell) .account-chevron,
+.player-shell:not(.admin-shell) .wallet-section p,
+.player-shell:not(.admin-shell) .wallet-field-label,
+.player-shell:not(.admin-shell) .wallet-channel small,
+.player-shell:not(.admin-shell) .wallet-instructions,
+.player-shell:not(.admin-shell) .activity-tabs button:not(.selected),
+.player-shell:not(.admin-shell) .history-record-details span,
+.player-shell:not(.admin-shell) .notification-card p,
+.player-shell:not(.admin-shell) .notification-card small,
+.player-shell:not(.admin-shell) .notification-card time,
+.player-shell:not(.admin-shell) .statistics-game small,
+.player-shell:not(.admin-shell) .statistics-game>div,
+.player-shell:not(.admin-shell) .statistics-total span,
+.player-shell:not(.admin-shell) .agency-stat span,
+.player-shell:not(.admin-shell) .agency-invite small,
+.player-shell:not(.admin-shell) .agency-summary-row span,
+.player-shell:not(.admin-shell) .agency-section-label,
+.player-shell:not(.admin-shell) .agency-page small,
+.player-shell:not(.admin-shell) .agency-page p,
+.player-shell:not(.admin-shell) .lottery-section-heading p,
+.player-shell:not(.admin-shell) .slot-disclaimer,
+.player-shell:not(.admin-shell) .profile-kpi-card small,
+.player-shell:not(.admin-shell) .profile-pnl-card small,
+.player-shell:not(.admin-shell) .profile-info-row span,
+.player-shell:not(.admin-shell) .wager-note-card p,
+.player-shell:not(.admin-shell) .bonus-claim-card p,
+.player-shell:not(.admin-shell) .bonus-claim-card small,
+.player-shell:not(.admin-shell) .bonus-claim-note,
+.player-shell:not(.admin-shell) .reward-feature small,
+.player-shell:not(.admin-shell) .rewards-page small,
+.player-shell:not(.admin-shell) .rewards-page p,
+.player-shell:not(.admin-shell) .promotion-grid button small,
+.player-shell:not(.admin-shell) .activity-row small,
+.player-shell:not(.admin-shell) .wallet-request-row small,
+.player-shell:not(.admin-shell) .wallet-request-preview-meta small,
+.player-shell:not(.admin-shell) .wallet-request-details>div>span{
+  color:#768096 !important;
+}
+
+/* 8. Primary Text Inside Rows, Tables & Cards */
+.player-shell:not(.admin-shell) .account-shortcuts button,
+.player-shell:not(.admin-shell) .account-list-row,
+.player-shell:not(.admin-shell) .account-list-row b,
+.player-shell:not(.admin-shell) .account-service button,
+.player-shell:not(.admin-shell) .account-service button small,
+.player-shell:not(.admin-shell) .sm-rewards-grid .reward-shortcut b,
+.player-shell:not(.admin-shell) .history-record-details b,
+.player-shell:not(.admin-shell) .activity-row b,
+.player-shell:not(.admin-shell) .wallet-request b,
+.player-shell:not(.admin-shell) .wallet-request-row b,
+.player-shell:not(.admin-shell) .wallet-request-preview-meta b,
+.player-shell:not(.admin-shell) .wallet-request-details>div>b,
+.player-shell:not(.admin-shell) .profile-info-row b,
+.player-shell:not(.admin-shell) .agency-summary-row b,
+.player-shell:not(.admin-shell) .agency-menu button,
+.player-shell:not(.admin-shell) .promotion-grid button b,
+.player-shell:not(.admin-shell) .reward-feature b,
+.player-shell:not(.admin-shell) .statistics-game>div strong,
+.player-shell:not(.admin-shell) table th,
+.player-shell:not(.admin-shell) table td{
+  color:#1e2637 !important;
+}
+.player-shell:not(.admin-shell) .account-list-row,
+.player-shell:not(.admin-shell) .profile-info-row,
+.player-shell:not(.admin-shell) .activity-row{
+  background:transparent !important;
+  border-bottom:1px solid #f0f2f7 !important;
+}
+.player-shell:not(.admin-shell) .account-list-row:last-child,
+.player-shell:not(.admin-shell) .profile-info-row:last-child,
+.player-shell:not(.admin-shell) .activity-row:last-child{
+  border-bottom:0 !important;
+}
+
+/* 9. Inputs, Selects & Placeholders */
+.player-shell:not(.admin-shell) input,
+.player-shell:not(.admin-shell) select,
+.player-shell:not(.admin-shell) textarea,
+.player-shell:not(.admin-shell) .agency-invite input{
+  background:#f8f9fc !important;
+  color:#1e2637 !important;
+  border:1px solid #dce0ea !important;
+}
+.player-shell:not(.admin-shell) input::placeholder,
+.player-shell:not(.admin-shell) textarea::placeholder,
+.auth-screen input::placeholder{
+  color:#9aa3b4 !important;
+  opacity:1;
+}
+
+/* 10. Hero Banners (Vibrant 91club Red Gradient + Crisp White Text) */
+.player-shell:not(.admin-shell) .account-hero,
+.player-shell:not(.admin-shell) .wallet-balance-card,
+.player-shell:not(.admin-shell) .history-record-heading,
+.player-shell:not(.admin-shell) .home-welcome,
+.player-shell:not(.admin-shell) .rewards-hero,
+.player-shell:not(.admin-shell) .agency-hero,
+.player-shell:not(.admin-shell) .wager-hero,
+.player-shell:not(.admin-shell) .bonus-hero-v2,
+.player-shell:not(.admin-shell) .profile-stats-hero{
+  background:linear-gradient(135deg,#f95959 0%,#ff857a 100%) !important;
+  border:0 !important;
+  color:#ffffff !important;
+  box-shadow:0 6px 20px rgba(249,89,89,.22) !important;
+}
+.player-shell:not(.admin-shell) .account-hero .account-user small{color:rgba(255,255,255,.88) !important}
+.player-shell:not(.admin-shell) .account-balance{
+  background:#ffffff !important;
+  border:0 !important;
+  color:#1e2637 !important;
+}
+.player-shell:not(.admin-shell) .account-balance strong{color:#f95959 !important}
+.player-shell:not(.admin-shell) .rewards-brand-sub,
+.player-shell:not(.admin-shell) .agency-white-word,
+.player-shell:not(.admin-shell) .rewards-totals small,
+.player-shell:not(.admin-shell) .rewards-totals strong,
+.player-shell:not(.admin-shell) .agency-hero>p,
+.player-shell:not(.admin-shell) .agency-yesterday span,
+.player-shell:not(.admin-shell) .agency-yesterday strong,
+.player-shell:not(.admin-shell) .wager-hero>small,
+.player-shell:not(.admin-shell) .wager-hero>strong,
+.player-shell:not(.admin-shell) .wager-stats-row small,
+.player-shell:not(.admin-shell) .wager-stats-row b,
+.player-shell:not(.admin-shell) .bonus-hero-v2>small,
+.player-shell:not(.admin-shell) .bonus-hero-v2>strong,
+.player-shell:not(.admin-shell) .bonus-hero-v2>p,
+.player-shell:not(.admin-shell) .bonus-hero-v2 .bonus-claim-note,
+.player-shell:not(.admin-shell) .profile-stats-id b,
+.player-shell:not(.admin-shell) .profile-stats-id small,
+.player-shell:not(.admin-shell) .reward-event b,
+.player-shell:not(.admin-shell) .reward-event small,
+.player-shell:not(.admin-shell) .reward-event strong{
+  color:#ffffff !important;
+}
+.player-shell:not(.admin-shell) .agency-yesterday{
+  background:rgba(255,255,255,.16) !important;
+  border:1px solid rgba(255,255,255,.32) !important;
+}
+.player-shell:not(.admin-shell) .wager-status-pill{
+  background:rgba(255,255,255,.22) !important;
+  border-color:rgba(255,255,255,.45) !important;
+  color:#ffffff !important;
+}
+.player-shell:not(.admin-shell) .wager-status-pill.is-open{
+  background:#dcfce7 !important;
+  border-color:#86efac !important;
+  color:#15803d !important;
+}
+.player-shell:not(.admin-shell) .wager-progress-track{
+  background:rgba(255,255,255,.28) !important;
+  border-color:rgba(255,255,255,.38) !important;
+}
+.player-shell:not(.admin-shell) .wager-progress-fill{
+  background:#ffffff !important;
+}
+.player-shell:not(.admin-shell) .bonus-hero-v2 .bonus-claim-icon{
+  background:rgba(255,255,255,.22) !important;
+  color:#ffffff !important;
+}
+.player-shell:not(.admin-shell) .profile-stats-avatar{
+  background:#ffffff !important;
+  color:#f95959 !important;
+}
+
+/* 11. Primary Buttons */
+.player-shell:not(.admin-shell) .account-balance button,
+.player-shell:not(.admin-shell) .wallet-submit,
+.player-shell:not(.admin-shell) .auth-submit,
+.player-shell:not(.admin-shell) button.p{
+  background:linear-gradient(90deg,#f95959 0%,#ff7a74 100%) !important;
+  color:#ffffff !important;
+  border:0 !important;
+  box-shadow:0 4px 14px rgba(249,89,89,.25) !important;
+}
+.player-shell:not(.admin-shell) .wallet-submit:disabled{
+  background:#e2e5ee !important;
+  color:#94a3b8 !important;
+  box-shadow:none !important;
+}
+
+/* 12. Icon Tiles, Accents & Home Slots Showcase */
+.player-shell:not(.admin-shell) .account-shortcuts button span,
+.player-shell:not(.admin-shell) .account-option-icon,
+.player-shell:not(.admin-shell) .account-service button span,
+.player-shell:not(.admin-shell) .account-history-grid button span,
+.player-shell:not(.admin-shell) .sm-rewards-grid .reward-shortcut .sm-reward-tile,
+.player-shell:not(.admin-shell) .promotion-grid button span{
+  background:#fff0f0 !important;
+  color:#f95959 !important;
+  border:1px solid #ffd8d8 !important;
+  box-shadow:none !important;
+}
+.player-shell:not(.admin-shell) .activity-tabs button.selected{
+  background:#fff0f0 !important;
+  color:#f95959 !important;
+  font-weight:700 !important;
+}
+.player-shell:not(.admin-shell) .notification-tabs button.selected{
+  background:#f95959 !important;
+  color:#ffffff !important;
+}
+.player-shell:not(.admin-shell) .account-systems button span,
+.player-shell:not(.admin-shell) .account-systems button strong,
+.player-shell:not(.admin-shell) .agency-code,
+.player-shell:not(.admin-shell) .reward-feature strong,
+.player-shell:not(.admin-shell) .statistics-total strong,
+.player-shell:not(.admin-shell) .profile-kpi-card strong,
+.player-shell:not(.admin-shell) .wallet-request-amount,
+.player-shell:not(.admin-shell) .wager-note-card b{
+  color:#f95959 !important;
+}
+.player-shell:not(.admin-shell) .account-admin,
+.player-shell:not(.admin-shell) .account-logout{
+  border-color:#f95959 !important;
+  background:#fff5f5 !important;
+  color:#f95959 !important;
+}
+.player-shell:not(.admin-shell) .home-view-more,
+.player-shell:not(.admin-shell) .home-scroll-button{
+  background:#ffffff !important;
+  color:#f95959 !important;
+  border:1px solid #e6e8f0 !important;
+}
+.slots-showcase-section{
+  background:#ffffff !important;
+  border:1px solid #ffe0e0 !important;
+  box-shadow:0 4px 16px rgba(30,38,55,.05) !important;
+}
+.slots-section-title{color:#1e2637 !important}
+.slots-crown-pill{
+  background:linear-gradient(135deg,#ff7a74,#f95959) !important;
+  color:#ffffff !important;
+}
+.slots-section-badge{
+  background:#fff0f0 !important;
+  border:1px solid #ffc9c9 !important;
+  color:#f95959 !important;
+}
+.home-game-card.slot-home-card{
+  border:1.5px solid #eceef4 !important;
+  box-shadow:0 4px 12px rgba(30,38,55,.08) !important;
+  background:#ffffff !important;
+}
+.home-game-card.slot-home-card:hover{border-color:#f95959 !important}
+
+/* 13. History Details, Wallet Requests & Wager Status */
+.player-shell:not(.admin-shell) .history-record-details,
+.player-shell:not(.admin-shell) .wallet-request-details{
+  background:#ffffff !important;
+  border-color:#eceef4 !important;
+}
+.player-shell:not(.admin-shell) .history-record-details>div,
+.player-shell:not(.admin-shell) .wallet-request-details>div{
+  background:#f6f7fb !important;
+  color:#1e2637 !important;
+}
+.player-shell:not(.admin-shell) .wallet-request-row{
+  background:#ffffff !important;
+  border:1px solid #eceef4 !important;
+}
+.player-shell:not(.admin-shell) .wallet-request-toggle{
+  background:#fff0f0 !important;
+  border:1px solid #ffd5d5 !important;
+  color:#f95959 !important;
+}
+.player-shell:not(.admin-shell) .wallet-request-status.status-completed{
+  background:#e8f8ef !important;
+  color:#16a34a !important;
+}
+.player-shell:not(.admin-shell) .wallet-request-status.status-pending,
+.player-shell:not(.admin-shell) .wallet-request-status.status-processing{
+  background:#fff7e6 !important;
+  color:#d97706 !important;
+}
+.player-shell:not(.admin-shell) .wallet-request-status.status-rejected{
+  background:#fff0f0 !important;
+  color:#ef4444 !important;
+}
+.player-shell:not(.admin-shell) .wallet-wager-status{
+  background:#fff8f0 !important;
+  border:1px solid #fed7aa !important;
+  color:#9a3412 !important;
+}
+.player-shell:not(.admin-shell) .wallet-wager-status.is-unlocked{
+  background:#ecfdf5 !important;
+  border:1px solid #86efac !important;
+  color:#166534 !important;
+}
+.player-shell:not(.admin-shell) .wallet-wager-status p,
+.player-shell:not(.admin-shell) .wallet-wager-status small{
+  color:#475569 !important;
+}
+.player-shell:not(.admin-shell) .wallet-wager-status-heading strong{color:#ea580c !important}
+.player-shell:not(.admin-shell) .wallet-wager-status.is-unlocked .wallet-wager-status-heading strong{color:#16a34a !important}
+.player-shell:not(.admin-shell) .wallet-wager-progress{
+  background:#f1f5f9 !important;
+  border-color:#cbd5e1 !important;
+}
+.player-shell:not(.admin-shell) .wallet-upi-logo-chip{
+  background:#f95959 !important;
+  border-color:#f95959 !important;
+}
+
+/* 14. Auth Screen (91club Red Header + Clean White Form) */
+.auth-screen{
+  background:#f2f4f8 !important;
+}
+.auth-panel{
+  background:#ffffff !important;
+  border:1px solid #e6e8f0 !important;
+  color:#1e2637 !important;
+  box-shadow:0 12px 36px rgba(30,38,55,.08) !important;
+}
+.auth-brand,
+.auth-intro{
+  background:linear-gradient(135deg,#f95959 0%,#ff857a 100%) !important;
+  border-bottom:0 !important;
+  color:#ffffff !important;
+}
+.auth-intro h1{color:#ffffff !important}
+.auth-intro p{color:rgba(255,255,255,.92) !important}
+.auth-form{background:#ffffff !important}
+.auth-switch{
+  background:#f3f4f8 !important;
+  border:1px solid #e6e8f0 !important;
+}
+.auth-switch button{color:#64748b !important}
+.auth-switch button.selected{
+  background:linear-gradient(90deg,#f95959,#ff7a74) !important;
+  color:#ffffff !important;
+  box-shadow:0 4px 12px rgba(249,89,89,.24) !important;
+}
+.auth-label{color:#1e2637 !important}
+.auth-label span{color:#64748b !important}
+.auth-phone span{
+  background:#fff0f0 !important;
+  border:1px solid #ffd5d5 !important;
+  color:#f95959 !important;
+}
+.auth-phone input,
+.auth-input,
+.auth-password{
+  background:#f8f9fc !important;
+  border:1px solid #dce0ea !important;
+  color:#1e2637 !important;
+}
+.auth-password input{color:#1e2637 !important}
+.auth-password button{
+  background:#fff0f0 !important;
+  color:#f95959 !important;
+}
+.auth-phone input:focus,
+.auth-input:focus,
+.auth-password:focus-within{
+  border-color:#f95959 !important;
+  outline:2px solid rgba(249,89,89,.18) !important;
+}
+.auth-submit{
+  background:linear-gradient(90deg,#f95959 0%,#ff7a74 100%) !important;
+  color:#ffffff !important;
+  box-shadow:0 6px 18px rgba(249,89,89,.26) !important;
+}
+.auth-footnote{color:#64748b !important}
+.auth-footnote button{color:#f95959 !important}
+
+/* 15. Fullscreen Dedicated Deposit Payment Page */
+.wallet-pay-fullscreen{
+  background:#f7f8ff !important;
+  color:#1e2637 !important;
+}
+.wallet-pay-topbar{
+  background:#ffffff !important;
+  border-bottom:1px solid #eceef4 !important;
+}
+.wallet-pay-topbar b{color:#f95959 !important}
+.wallet-pay-back,
+.wallet-pay-help{
+  background:#f3f4f8 !important;
+  border:1px solid #e2e5ee !important;
+  color:#1e2637 !important;
+}
+.wallet-pay-help{color:#f95959 !important;background:#fff0f0 !important;border-color:#ffd5d5 !important}
+.wallet-pay-amount-card{
+  background:linear-gradient(135deg,#f95959,#ff857a) !important;
+  border:0 !important;
+}
+.wallet-pay-amount-card small,
+.wallet-pay-amount-card strong{color:#ffffff !important}
+.wallet-pay-timer,
+.wallet-pay-qr-only,
+.wallet-pay-utr-box,
+.wallet-pay-instructions,
+.wallet-faq-box{
+  background:#ffffff !important;
+  border:1px solid #eceef4 !important;
+  color:#1e2637 !important;
+}
+.wallet-pay-timer b{color:#16a34a !important}
+.wallet-pay-timer.is-urgent{border-color:#ef4444 !important}
+.wallet-pay-timer.is-urgent b{color:#ef4444 !important}
+.wallet-pay-upi-head,
+.wallet-pay-list,
+.wallet-faq-box p{color:#475569 !important}
+.wallet-gold-heading,
+.wallet-gold-inline,
+.wallet-pay-list li b,
+.wallet-pay-list li strong,
+.wallet-faq-box b{color:#f95959 !important}
+.wallet-timer-refresh,
+.wallet-pay-fullscreen .wallet-submit{
+  background:linear-gradient(90deg,#f95959,#ff7a74) !important;
+  color:#ffffff !important;
+}
+.wallet-support-cta,
+.wallet-faq-toggle{
+  background:#fff0f0 !important;
+  border:1px solid #ffd5d5 !important;
+  color:#f95959 !important;
+}
+.wallet-pay-utr-box input{
+  background:#f8f9fc !important;
+  color:#1e2637 !important;
+  border:1px solid #dce0ea !important;
+}
+.wallet-warn-modal{
+  background:#ffffff !important;
+  color:#1e2637 !important;
+  border:1px solid #eceef4 !important;
+}
+.wallet-warn-modal .slot-modal-head h3{color:#1e2637 !important}
+.wallet-warn-leave{
+  background:#fff0f0 !important;
+  color:#ef4444 !important;
+  border:1px solid #fca5a5 !important;
+}
+
+/* 16. Fullscreen Customer Support (White Chat + Red Header) */
+.player-shell.support-fullscreen .support-page,
+.player-shell.support-fullscreen .support-chat-card,
+.player-shell.support-fullscreen .support-messages{
+  background:#f5f6fa !important;
+  color:#1e2637 !important;
+}
+.player-shell.support-fullscreen .support-header{
+  background:linear-gradient(120deg,#f95959 0%,#ff7a74 100%) !important;
+  border-bottom:0 !important;
+  box-shadow:0 4px 14px rgba(249,89,89,.22) !important;
+  color:#ffffff !important;
+}
+.player-shell.support-fullscreen .support-header-copy small{color:rgba(255,255,255,.88) !important}
+.player-shell.support-fullscreen .support-back{
+  background:rgba(255,255,255,.2) !important;
+  border:1px solid rgba(255,255,255,.38) !important;
+  color:#ffffff !important;
+}
+.player-shell.support-fullscreen .support-history-toggle{
+  background:rgba(255,255,255,.18) !important;
+  border:1px solid rgba(255,255,255,.35) !important;
+  color:#ffffff !important;
+}
+.player-shell.support-fullscreen .support-new-chat{
+  background:#ffffff !important;
+  color:#f95959 !important;
+  border-color:#ffffff !important;
+}
+.player-shell.support-fullscreen .support-compose{
+  background:#ffffff !important;
+  border-top:1px solid #eceef4 !important;
+}
+.player-shell.support-fullscreen .support-compose textarea{
+  background:#f5f6fa !important;
+  color:#1e2637 !important;
+  border:1px solid #dce0ea !important;
+}
+.player-shell.support-fullscreen .support-send{
+  background:linear-gradient(135deg,#ff7a74,#f95959) !important;
+  color:#ffffff !important;
+  box-shadow:0 4px 12px rgba(249,89,89,.3) !important;
+}
+.player-shell.support-fullscreen .support-history-drawer{
+  background:#ffffff !important;
+  border-bottom:1px solid #eceef4 !important;
+}
+.player-shell.support-fullscreen .support-conversation{
+  background:#f8f9fc !important;
+  color:#1e2637 !important;
+  border:1px solid #eceef4 !important;
+}
+.player-shell.support-fullscreen .support-conversation span,
+.player-shell.support-fullscreen .support-conversation time{
+  color:#768096 !important;
+}
+
+/* 17. Fullscreen Arcade Shell (White & Red Chrome, Dark Canvas Preserved) */
+.arcade-fullscreen{
+  --bg:#f7f8ff;
+  --c1:#ffffff;
+  --c2:#f1f3f8;
+  --tx:#1e2637;
+  --mut:#768096;
+  --ac:#f95959;
+  --bad:#ef4444;
+  --win:#18b660;
+  --ln:#e6e8f0;
+  background:#f1f3f8 !important;
+  color:#1e2637 !important;
+}
+.arcade-shell{
+  background:#f7f8ff !important;
+  box-shadow:0 0 42px rgba(30,38,55,.1) !important;
+}
+.arcade-topbar{
+  background:#ffffff !important;
+  border-bottom:1px solid #eceef4 !important;
+}
+.arcade-top-wallet{
+  border:1.5px solid #ffd5d5 !important;
+  background:#fff5f5 !important;
+  color:#1e2637 !important;
+}
+.arcade-coin{
+  background:linear-gradient(135deg,#ff7a74,#f95959) !important;
+  color:#ffffff !important;
+}
+.arcade-bet-panel,
+.arcade-game-mount{
+  background:#ffffff !important;
+  border:1px solid #eceef4 !important;
+  color:#1e2637 !important;
+}
+.arcade-bet-head label{color:#475569 !important}
+.arcade-edge-pill{
+  background:#fff0f0 !important;
+  color:#f95959 !important;
+}
+.arcade-bet-panel input{
+  background:#f8f9fc !important;
+  color:#1e2637 !important;
+  border:1px solid #dce0ea !important;
+}
+.arcade-quick-bets button{
+  background:#f3f4f8 !important;
+  border:1px solid #e2e5ee !important;
+  color:#1e2637 !important;
+}
+.arcade-game-mount button.p{
+  background:linear-gradient(90deg,#f95959,#ff7a74) !important;
+  color:#ffffff !important;
+}
+.arcade-game-mount .small{color:#768096 !important}
+canvas{
+  background:radial-gradient(circle at 50% 100%,#17303f,#0b1219) !important;
+}
