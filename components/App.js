@@ -206,7 +206,45 @@ const LOTTERY_HOME_GAMES = [
   { label: 'TRX WINGO', image: '/games/trx-wingo.png' }
 ]
 
-function HomeGameCard({ item, cfg, onOpen, variant = '' }) {
+const JILI_HOME_GAMES = [
+  { label: 'Super Ace', image: '/games/jili/super-ace.jpg' },
+  { label: 'Fortune Gems', image: '/games/jili/fortune-gems.jpg' },
+  { label: 'Fortune Gems 2', image: '/games/jili/fortune-gems-2.jpg' },
+  { label: 'Golden Empire', image: '/games/jili/golden-empire.jpg' },
+  { label: 'Fortune Gems 500', image: '/games/jili/fortune-gems-500.jpg' },
+  { label: 'Fortune Garuda 500', image: '/games/jili/fortune-garuda-500.jpg' },
+  { label: 'Fortune Gems 3', image: '/games/jili/fortune-gems-3.jpg' },
+  { label: 'Super Ace Deluxe', image: '/games/jili/super-ace-deluxe.jpg' },
+  { label: 'Jackpot Fishing', image: '/games/jili/jackpot-fishing.jpg' },
+  { label: 'Ali Baba', image: '/games/jili/ali-baba.jpg' },
+  { label: '7up 7down', image: '/games/jili/7up-7down.jpg' },
+  { label: 'Mines', image: '/games/jili/mines.jpg' },
+  { label: 'Go Rush', image: '/games/jili/go-rush.jpg' },
+  { label: 'Royal Fishing', image: '/games/jili/royal-fishing.jpg' },
+  { label: '777', image: '/games/jili/777.jpg' },
+  { label: 'Mega Fishing', image: '/games/jili/mega-fishing.jpg' },
+  { label: 'Happy Fishing', image: '/games/jili/happy-fishing.jpg' },
+  { label: 'Dinosaur Tycoon', image: '/games/jili/dinosaur-tycoon.jpg' },
+  { label: 'Golden Bank', image: '/games/jili/golden-bank.jpg' },
+  { label: 'Boom Legend', image: '/games/jili/boom-legend.jpg' },
+  { label: 'Bombing Fishing', image: '/games/jili/bombing-fishing.jpg' },
+  { label: 'Super Rich', image: '/games/jili/super-rich.jpg' },
+  { label: 'Lucky Coming', image: '/games/jili/lucky-coming.jpg' },
+  { label: 'All-Star Fishing', image: '/games/jili/all-star-fishing.jpg' },
+  { label: 'Dinosaur Tycoon II', image: '/games/jili/dinosaur-tycoon-2.jpg' },
+  { label: 'Dragon Fortune', image: '/games/jili/dragon-fortune.jpg' },
+  { label: 'Lucky Goldbricks', image: '/games/jili/lucky-goldbricks.jpg' },
+  { label: 'Lucky Jaguar', image: '/games/jili/lucky-jaguar.jpg' },
+  { label: 'Jungle King', image: '/games/jili/jungle-king.jpg' },
+  { label: 'Candy Baby', image: '/games/jili/candy-baby.jpg' },
+  { label: 'Gold Rush', image: '/games/jili/gold-rush.jpg' },
+  { label: 'Twin Wins', image: '/games/jili/twin-wins.jpg' },
+  { label: '3 Coin Treasures 2', image: '/games/jili/3-coin-treasures-2.jpg' },
+  { label: 'Pharaoh Treasure', image: '/games/jili/pharaoh-treasure.jpg' },
+  { label: 'Shōgun', image: '/games/jili/shogun.jpg' }
+]
+
+function HomeGameCard({ item, cfg, onOpen, variant = '', hideLabel = false }) {
   const active = Boolean(item.gameKey && cfg.on?.[item.gameKey])
   return (
     <button
@@ -216,7 +254,7 @@ function HomeGameCard({ item, cfg, onOpen, variant = '' }) {
       aria-label={active ? `Open ${item.label}` : `${item.label}, coming soon`}
     >
       <img src={item.image} alt="" loading="lazy" />
-      <span className="home-game-name">{item.label}</span>
+      {!hideLabel && <span className="home-game-name">{item.label}</span>}
     </button>
   )
 }
@@ -288,7 +326,7 @@ export function Notifications() {
 
       {toasts.map((t) => (
 
-        <div key={t.id} className="msg">
+        <div key={t.id} className={`msg${/coming soon/i.test(String(t.text || '')) ? ' msg-center' : ''}`}>
 
           {t.text}
 
@@ -1158,6 +1196,74 @@ function Main() {
       <main className={view === 'admin' ? '' : 'player-main'}>
 
         {view === 'home' && <div className="home-page">
+          <div className="home-top-hub">
+            <button type="button" className="home-notice-bar" onClick={() => openMessages('announcements')}>
+              <span className="home-notice-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                  <path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+                </svg>
+              </span>
+              <span className="home-notice-marquee">
+                <span>
+                  {cfg.announcements?.[0]?.body || 'Players registered on this platform enjoy instant UPI deposits, 24/7 customer support, and fast withdrawals.'}
+                </span>
+              </span>
+            </button>
+
+            <button type="button" className="home-promo-banner" onClick={() => go('bonus')}>
+              <div className="home-promo-sparkles" aria-hidden="true">✦ ❄ ✦</div>
+              <div className="home-promo-badge">SPINMASTER 123</div>
+              <div className="home-promo-title">Festival &amp; New Year Bonus</div>
+              <div className="home-promo-sub">Daily Cumulative Recharge Bonus</div>
+            </button>
+
+            <div className="home-wallet-actions">
+              <button type="button" className="home-wallet-btn is-withdraw" onClick={() => openWallet('w')}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" width="16" height="16" aria-hidden="true">
+                  <path d="M12 19V5M5 12l7-7 7 7" />
+                </svg>
+                <span>Withdraw</span>
+              </button>
+              <button type="button" className="home-wallet-btn is-deposit" onClick={() => openWallet('d')}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" width="16" height="16" aria-hidden="true">
+                  <path d="M12 5v14M5 12l7 7 7-7" />
+                </svg>
+                <span>Deposit</span>
+              </button>
+            </div>
+
+            <div className="home-feature-cards">
+              <button type="button" className="home-feature-card is-wheel" onClick={() => toast('Wheel of Fortune coming soon')}>
+                <span className="home-feature-art" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" width="48" height="48">
+                    <circle cx="32" cy="32" r="28" fill="#ffe066" stroke="#fff" strokeWidth="3" />
+                    <path d="M32 32 L32 6 A26 26 0 0 1 55 19 Z" fill="#f95959" />
+                    <path d="M32 32 L55 19 A26 26 0 0 1 55 45 Z" fill="#fbbf24" />
+                    <path d="M32 32 L55 45 A26 26 0 0 1 32 58 Z" fill="#a855f7" />
+                    <path d="M32 32 L32 58 A26 26 0 0 1 9 45 Z" fill="#f95959" />
+                    <path d="M32 32 L9 45 A26 26 0 0 1 9 19 Z" fill="#fbbf24" />
+                    <path d="M32 32 L9 19 A26 26 0 0 1 32 6 Z" fill="#ec4899" />
+                    <circle cx="32" cy="32" r="7" fill="#fff" stroke="#f95959" strokeWidth="2.5" />
+                  </svg>
+                </span>
+                <b>Wheel<br />of fortune</b>
+              </button>
+
+              <button type="button" className="home-feature-card is-vip" onClick={() => toast('VIP privilege coming soon')}>
+                <span className="home-feature-art" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" width="48" height="48">
+                    <path d="M10 46 L14 20 L25 32 L32 14 L39 32 L50 20 L54 46 Z" fill="#ffd43b" stroke="#fff5b8" strokeWidth="2" strokeLinejoin="round" />
+                    <rect x="10" y="46" width="44" height="7" rx="3.5" fill="#f59f00" />
+                    <circle cx="32" cy="13" r="3.5" fill="#fff" />
+                    <circle cx="13" cy="19" r="3" fill="#fff" />
+                    <circle cx="51" cy="19" r="3" fill="#fff" />
+                  </svg>
+                </span>
+                <b>VIP<br />privilege</b>
+              </button>
+            </div>
+          </div>
+
           <section className="home-section">
             <div className="home-section-heading home-section-heading-with-actions">
               <h3>Recent</h3>
@@ -1190,6 +1296,18 @@ function Main() {
             </div>
             <div className="home-game-grid">
               {mainGames.map((item, index) => <HomeGameCard key={item.gameKey || item.image + index} item={item} cfg={cfg} onOpen={openGame} />)}
+            </div>
+          </section>
+
+          <section className="home-section jili-showcase-section">
+            <div className="home-section-heading home-section-heading-with-actions">
+              <h3 className="slots-section-title"><span className="slots-crown-pill">JILI</span>Games</h3>
+              <span className="slots-section-badge">35 GAMES</span>
+            </div>
+            <div className="jili-home-grid">
+              {JILI_HOME_GAMES.map((item) => (
+                <HomeGameCard key={item.label} item={item} cfg={cfg} onOpen={openGame} variant="jili-home-card" hideLabel />
+              ))}
             </div>
           </section>
 
