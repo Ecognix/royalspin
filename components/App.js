@@ -940,6 +940,22 @@ function Main() {
     return 'home'
   })
   const recentListRef = useRef(null)
+  const bannerTouchX = useRef(0)
+  const [bannerIdx, setBannerIdx] = useState(0)
+  const [popupStep, setPopupStep] = useState(() => {
+    if (typeof window !== 'undefined' && getMe() && !sessionStorage.getItem('rs-popups-seen')) {
+      return 1
+    }
+    return 0
+  })
+
+  useEffect(() => {
+    if (view !== 'home') return
+    const timer = setInterval(() => {
+      setBannerIdx((prev) => (prev + 1) % 3)
+    }, 3800)
+    return () => clearInterval(timer)
+  }, [view])
   const [game, setGame] = useState(() => {
     if (typeof window !== 'undefined') {
       return sessionStorage.getItem('rs-game') || null
@@ -1030,7 +1046,7 @@ function Main() {
     )
   }
 
-  if (!u) return <Auth onIn={setM} />
+  if (!u) return <Auth onIn={(val) => { setM(val); if (typeof window !== 'undefined') sessionStorage.removeItem('rs-popups-seen'); setPopupStep(1) }} />
 
   
 
@@ -1210,12 +1226,72 @@ function Main() {
               </span>
             </button>
 
-            <button type="button" className="home-promo-banner" onClick={() => go('bonus')}>
-              <div className="home-promo-sparkles" aria-hidden="true">✦ ❄ ✦</div>
-              <div className="home-promo-badge">SPINMASTER 123</div>
-              <div className="home-promo-title">Festival &amp; New Year Bonus</div>
-              <div className="home-promo-sub">Daily Cumulative Recharge Bonus</div>
-            </button>
+            <div
+              className="home-banner-carousel"
+              onTouchStart={(e) => { bannerTouchX.current = e.touches[0]?.clientX || 0 }}
+              onTouchEnd={(e) => {
+                const dx = (e.changedTouches[0]?.clientX || 0) - bannerTouchX.current
+                if (Math.abs(dx) > 36) {
+                  setBannerIdx((prev) => (dx < 0 ? (prev + 1) % 3 : (prev + 2) % 3))
+                }
+              }}
+            >
+              <div className="home-banner-viewport">
+                <div className="home-banner-track" style={{ transform: `translateX(-${bannerIdx * 100}%)` }}>
+                  <button type="button" className="home-promo-banner is-festival" onClick={() => go('bonus')}>
+                    <div className="home-promo-sparkles" aria-hidden="true">✦ ❄ ✦</div>
+                    <div className="home-promo-badge">SPINMASTER 123</div>
+                    <div className="home-promo-title">Festival &amp; New Year Bonus</div>
+                    <div className="home-promo-sub">Daily Cumulative Recharge Bonus</div>
+                  </button>
+
+                  <button type="button" className="home-promo-banner is-mission" onClick={() => go('activity')}>
+                    <div className="home-promo-art" aria-hidden="true">
+                      <svg viewBox="0 0 64 64" width="54" height="54">
+                        <circle cx="32" cy="32" r="24" fill="#fff" opacity="0.95" />
+                        <circle cx="32" cy="32" r="17" fill="#f95959" />
+                        <circle cx="32" cy="32" r="10" fill="#fff" />
+                        <circle cx="32" cy="32" r="4.5" fill="#f95959" />
+                        <path d="M48 14 L34 28" stroke="#ffd43b" strokeWidth="3.5" strokeLinecap="round" />
+                        <polygon points="48,14 55,11 52,18" fill="#ffd43b" />
+                      </svg>
+                    </div>
+                    <div className="home-promo-copy">
+                      <div className="home-promo-badge">DAILY EVENT</div>
+                      <div className="home-promo-title">Mission Rewards</div>
+                      <div className="home-promo-sub">Play Daily &amp; Claim Cashback</div>
+                    </div>
+                  </button>
+
+                  <button type="button" className="home-promo-banner is-affiliate" onClick={() => go('referral')}>
+                    <div className="home-promo-art" aria-hidden="true">
+                      <svg viewBox="0 0 64 64" width="54" height="54">
+                        <circle cx="32" cy="22" r="9" fill="#ffd43b" />
+                        <path d="M16 48 C16 37 48 37 48 48" fill="#fff" opacity="0.92" />
+                        <circle cx="15" cy="27" r="6" fill="#ffe066" opacity="0.85" />
+                        <circle cx="49" cy="27" r="6" fill="#ffe066" opacity="0.85" />
+                      </svg>
+                    </div>
+                    <div className="home-promo-copy">
+                      <div className="home-promo-badge">PARTNER PROGRAM</div>
+                      <div className="home-promo-title">Affiliate Program</div>
+                      <div className="home-promo-sub">Invite &amp; Earn Up to 5% Bonus</div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+              <div className="home-banner-dots" aria-label="Banner slides">
+                {[0, 1, 2].map((idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    aria-label={`Show banner ${idx + 1}`}
+                    className={bannerIdx === idx ? 'active' : ''}
+                    onClick={() => setBannerIdx(idx)}
+                  />
+                ))}
+              </div>
+            </div>
 
             <div className="home-wallet-actions">
               <button type="button" className="home-wallet-btn is-withdraw" onClick={() => openWallet('w')}>
@@ -1412,6 +1488,125 @@ function Main() {
         <button type="button" className="support-launcher" onClick={openSupport} aria-label="Open customer support">
           <HubIcon name="support" />
         </button>
+      )}
+
+      {!isAdmin && view !== 'admin' && popupStep > 0 && (
+        <div
+          className="welcome-popup-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Platform announcement"
+          onClick={() => {
+            if (popupStep < 3) setPopupStep(popupStep + 1)
+            else {
+              setPopupStep(0)
+              if (typeof window !== 'undefined') sessionStorage.setItem('rs-popups-seen', '1')
+            }
+          }}
+        >
+          <div className="welcome-popup-card" onClick={(e) => e.stopPropagation()}>
+            <div className="welcome-popup-head">
+              {popupStep === 1 && 'SPECIAL RECHARGE BONUS 🎁'}
+              {popupStep === 2 && 'SpinMaster 123 Official Updates'}
+              {popupStep === 3 && 'SCAM ALERT'}
+            </div>
+
+            <div className="welcome-popup-body">
+              {popupStep === 1 && (
+                <div className="welcome-poster-recharge">
+                  <div className="welcome-poster-brand">SPINMASTER 123</div>
+                  <div className="welcome-poster-headline">SPECIAL<br />RECHARGE BONUS</div>
+                  <div className="welcome-poster-ribbon">Celebrate &amp; Win More</div>
+                  <div className="welcome-poster-medallion">
+                    <strong>5%</strong>
+                    <span>EXTRA</span>
+                  </div>
+                  <p className="welcome-poster-desc">Get 5% extra bonus on every recharge!</p>
+                  <button
+                    type="button"
+                    className="welcome-poster-cta"
+                    onClick={() => {
+                      setPopupStep(0)
+                      if (typeof window !== 'undefined') sessionStorage.setItem('rs-popups-seen', '1')
+                      openWallet('d')
+                    }}
+                  >
+                    DEPOSIT NOW
+                  </button>
+                  <div className="welcome-poster-strip">Instant UPI &amp; USDT Top-Up</div>
+                </div>
+              )}
+
+              {popupStep === 2 && (
+                <div className="welcome-info-sheet">
+                  <span className="welcome-info-pill">OFFICIAL INFORMATION</span>
+                  <h3>SpinMaster 123 Official Updates</h3>
+                  <p className="welcome-info-lead">Follow official channels for the latest news, security notices, and reward events.</p>
+
+                  <div className="welcome-info-box">
+                    <b>24/7 Official Support</b>
+                    <p>Contact our in-app customer support for instant help with deposits, withdrawals, and account updates.</p>
+                    <button
+                      type="button"
+                      className="welcome-info-action"
+                      onClick={() => {
+                        setPopupStep(0)
+                        if (typeof window !== 'undefined') sessionStorage.setItem('rs-popups-seen', '1')
+                        openSupport()
+                      }}
+                    >
+                      OPEN OFFICIAL SUPPORT
+                    </button>
+                  </div>
+
+                  <div className="welcome-info-box">
+                    <b>Beware of Fake Websites</b>
+                    <p>Fake websites and impersonators may pretend to be SpinMaster 123. Always verify you are on the official platform.</p>
+                    <span className="welcome-info-badge">VERIFIED OFFICIAL APP</span>
+                  </div>
+                </div>
+              )}
+
+              {popupStep === 3 && (
+                <div className="welcome-info-sheet">
+                  <span className="welcome-info-pill">SECURITY NOTICE</span>
+                  <h3>Scam Alert</h3>
+                  <p className="welcome-info-lead">Protect your account, OTP, and funds.</p>
+
+                  <div className="welcome-info-box">
+                    <b>Withdrawal Security Warning</b>
+                    <div className="welcome-scam-list">
+                      <div><span>1</span><p>SpinMaster 123 will <strong>never ask for your OTP</strong> to receive or process a UPI withdrawal.</p></div>
+                      <div><span>2</span><p>Never share your OTP, password, PIN, or security codes with anyone claiming to be staff.</p></div>
+                      <div><span>3</span><p>Ignore calls or messages asking for your OTP. Follow instructions only inside the official app.</p></div>
+                    </div>
+                  </div>
+
+                  <div className="welcome-info-box">
+                    <b>Beware of Calls &amp; Messages</b>
+                    <p>SpinMaster 123 will never contact you privately to ask you to transfer money. <strong>Do not follow their instructions — it is a scam.</strong></p>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="welcome-popup-foot">
+              <button
+                type="button"
+                className="welcome-popup-confirm"
+                onClick={() => {
+                  if (popupStep < 3) setPopupStep(popupStep + 1)
+                  else {
+                    setPopupStep(0)
+                    if (typeof window !== 'undefined') sessionStorage.setItem('rs-popups-seen', '1')
+                  }
+                }}
+              >
+                Confirm
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {view !== 'admin' && view !== 'support' && (

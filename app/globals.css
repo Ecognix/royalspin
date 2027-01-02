@@ -5715,3 +5715,328 @@ canvas{
   border:1px solid #fecaca !important;
   color:#dc2626 !important;
 }
+
+
+/* =========================================================================
+   AUTO-SWIPE 3-BANNER CAROUSEL & POST-LOGIN SEQUENTIAL POPUP POSTERS
+   ========================================================================= */
+
+/* 1. Auto-swiping Banner Carousel */
+.home-banner-carousel{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.home-banner-viewport{
+  width:100%;
+  overflow:hidden;
+  border-radius:16px;
+}
+.home-banner-track{
+  display:flex;
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+  will-change:transform;
+}
+.home-banner-track .home-promo-banner{
+  flex:0 0 100%;
+  min-width:100%;
+  min-height:132px;
+  margin:0;
+}
+.home-promo-banner.is-mission,
+.home-promo-banner.is-affiliate{
+  flex-direction:row !important;
+  justify-content:center !important;
+  gap:14px !important;
+  text-align:left !important;
+  padding:18px 18px !important;
+}
+.home-promo-banner.is-mission{
+  background:radial-gradient(circle at 82% 22%,rgba(255,214,102,.32),transparent 45%),linear-gradient(125deg,#ff4d5a 0%,#e11d48 52%,#9f1239 100%) !important;
+}
+.home-promo-banner.is-affiliate{
+  background:radial-gradient(circle at 82% 22%,rgba(255,224,130,.28),transparent 45%),linear-gradient(125deg,#d92d3a 0%,#b91c1c 52%,#7f1d1d 100%) !important;
+}
+.home-promo-art{
+  flex:none;
+  display:grid;
+  place-items:center;
+  filter:drop-shadow(0 6px 12px rgba(0,0,0,.28));
+}
+.home-promo-copy{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+}
+.home-banner-dots{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.home-banner-dots button{
+  width:7px;
+  height:7px;
+  padding:0 !important;
+  border-radius:999px;
+  border:0;
+  background:#d5d9e4 !important;
+  transition:width .2s ease,background .2s ease;
+}
+.home-banner-dots button.active{
+  width:18px;
+  background:#f95959 !important;
+}
+
+/* 2. Sequential Post-Login / Signup Popups */
+.welcome-popup-overlay{
+  position:fixed;
+  inset:0;
+  z-index:400;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  background:rgba(15,23,42,.68);
+  backdrop-filter:blur(3px);
+}
+.welcome-popup-card{
+  width:min(360px,92vw);
+  max-height:86dvh;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border-radius:18px;
+  background:#ffffff;
+  color:#1e2637;
+  box-shadow:0 22px 54px rgba(15,23,42,.38);
+  animation:winGoModalIn .24s cubic-bezier(.2,1.25,.4,1);
+}
+.welcome-popup-head{
+  flex:none;
+  padding:13px 16px;
+  background:linear-gradient(90deg,#f95959,#ff7a74);
+  color:#ffffff;
+  font-size:15px;
+  font-weight:800;
+  text-align:center;
+  letter-spacing:.3px;
+}
+.welcome-popup-body{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  padding:12px;
+  background:#f7f8ff;
+}
+.welcome-poster-recharge{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  padding:18px 14px 14px;
+  border-radius:14px;
+  background:radial-gradient(circle at 50% 30%,rgba(255,214,102,.28),transparent 58%),linear-gradient(160deg,#d92d3a 0%,#9b111e 65%,#5c0811 100%);
+  border:2px solid #ffd166;
+  color:#ffffff;
+  text-align:center;
+}
+.welcome-poster-brand{
+  padding:2px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,224,102,.65);
+  color:#fff3b0;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.2px;
+}
+.welcome-poster-headline{
+  font-size:24px;
+  font-weight:900;
+  line-height:1.1;
+  background:linear-gradient(180deg,#fff9db 0%,#ffd43b 65%,#f59f00 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.4));
+}
+.welcome-poster-ribbon{
+  padding:3px 14px;
+  border-radius:999px;
+  background:linear-gradient(90deg,#f95959,#ff8787,#f95959);
+  border:1px solid rgba(255,255,255,.45);
+  color:#ffffff;
+  font-size:11px;
+  font-weight:700;
+}
+.welcome-poster-medallion{
+  width:92px;
+  height:92px;
+  margin:4px 0;
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at 35% 28%,#fff5b8,#ffd43b 52%,#f59f00 100%);
+  border:4px solid #fff9db;
+  box-shadow:0 6px 20px rgba(0,0,0,.35);
+  color:#5c2000;
+}
+.welcome-poster-medallion strong{
+  font-size:34px;
+  font-weight:900;
+  line-height:1;
+}
+.welcome-poster-medallion span{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.welcome-poster-desc{
+  margin:2px 0 0;
+  font-size:12px;
+  color:#fff5f5;
+  font-weight:600;
+}
+.welcome-poster-cta{
+  padding:7px 20px !important;
+  border-radius:999px !important;
+  background:linear-gradient(180deg,#ffe066,#f59f00) !important;
+  color:#3d1600 !important;
+  font-size:13px !important;
+  font-weight:900 !important;
+  border:1.5px solid #fff9db !important;
+  box-shadow:0 4px 12px rgba(0,0,0,.28) !important;
+}
+.welcome-poster-strip{
+  margin-top:4px;
+  padding:4px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.92);
+  color:#b91c1c;
+  font-size:11px;
+  font-weight:800;
+}
+.welcome-info-sheet{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  padding:14px 12px;
+  border-radius:14px;
+  background:linear-gradient(180deg,#d92d3a 0%,#9b111e 100%);
+  color:#ffffff;
+  text-align:center;
+}
+.welcome-info-pill{
+  padding:3px 12px;
+  border-radius:999px;
+  border:1px solid #ffd43b;
+  background:rgba(0,0,0,.22);
+  color:#ffe066;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.welcome-info-sheet h3{
+  margin:0 !important;
+  font-size:18px;
+  font-weight:800;
+  color:#ffffff !important;
+}
+.welcome-info-lead{
+  margin:0;
+  font-size:11.5px;
+  color:rgba(255,255,255,.88);
+  line-height:1.4;
+}
+.welcome-info-box{
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  background:#ffffff;
+  color:#1e2637;
+  text-align:left;
+  box-shadow:0 4px 12px rgba(0,0,0,.14);
+}
+.welcome-info-box b{
+  display:block;
+  font-size:14px;
+  color:#1e2637;
+  margin-bottom:4px;
+}
+.welcome-info-box p{
+  margin:0;
+  font-size:12px;
+  color:#475569;
+  line-height:1.45;
+}
+.welcome-info-box p strong{
+  color:#dc2626;
+}
+.welcome-info-action{
+  width:100%;
+  margin-top:9px;
+  padding:9px 12px !important;
+  border-radius:8px !important;
+  background:linear-gradient(90deg,#f95959,#ff7a74) !important;
+  color:#ffffff !important;
+  font-size:12px !important;
+  font-weight:800 !important;
+}
+.welcome-info-badge{
+  display:block;
+  width:100%;
+  margin-top:9px;
+  padding:8px 10px;
+  border-radius:8px;
+  background:#fff0f0;
+  color:#f95959;
+  font-size:11px;
+  font-weight:800;
+  text-align:center;
+}
+.welcome-scam-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:6px;
+}
+.welcome-scam-list>div{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+}
+.welcome-scam-list>div>span{
+  width:20px;
+  height:20px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#f95959;
+  color:#ffffff;
+  font-size:11px;
+  font-weight:800;
+  margin-top:1px;
+}
+.welcome-popup-foot{
+  flex:none;
+  padding:10px 16px 14px;
+  background:#ffffff;
+  border-top:1px solid #eceef4;
+}
+.welcome-popup-confirm{
+  width:100%;
+  min-height:42px;
+  border-radius:999px !important;
+  background:linear-gradient(90deg,#f95959,#ff7a74) !important;
+  color:#ffffff !important;
+  font-size:15px !important;
+  font-weight:800 !important;
+  box-shadow:0 4px 14px rgba(249,89,89,.28) !important;
+}
